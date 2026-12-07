@@ -33,6 +33,20 @@
   --make-soft:  #FBE9E2;
   --spark:      #E0A93A;   /* mustard · tips, highlights, big idea */
   --spark-soft: #FBF1D6;
+
+  /* TEXT INKS. The six colours above are drawn at full strength for fills, bars, borders,
+     chart strokes and accent-color, where WCAG asks 3:1 and they all clear it. As TEXT on
+     the cream surfaces they do NOT: --learn measures 3.57:1 on its own soft tint, --make
+     2.92:1 and --spark 1.88:1, against the 4.5:1 AA needs for normal text. Each family
+     therefore has an ink, and TEXT USES THE INK WHILE EVERYTHING ELSE USES THE COLOUR.
+     These four values are not new - they were already in this file, applied to some
+     elements and not others, which is the bug. Measured on the worst surface (the matching
+     soft tint): learn 6.52, make 5.64, spark 4.77, wonder 7.26. The one deliberate
+     exception is .hero .crumb, which is --make on the DARK hero and must stay bright. */
+  --learn-ink:  #145F54;
+  --make-ink:   #9E3E24;
+  --spark-ink:  #8A6414;
+  --wonder-ink: #4E3A6B;
   --wonder:     #7A5C9E;   /* plum · reflection, wonder, opinion */
   --wonder-soft:#EFE9F6;
   --caution:    #B5322A;   /* red · AI-awareness callout ONLY */
@@ -60,7 +74,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--learn); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a { color: var(--learn-ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; margin: 0; color: var(--ink); }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
@@ -84,7 +98,9 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 
 /* ---------- hero ---------- */
 .hero { padding: 34px 0 10px; }
-.hero .crumb { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--make); margin-bottom: 8px; }
+.hero .crumb { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--make-ink); /* The reading page overrides this with --look-crumb on its
+   dark hero (themes.css); the base value is only ever seen on the LIGHT guide page, where
+   raw --make measures 3.19:1 on --paper. */ margin-bottom: 8px; }
 .hero h1 { font-size: clamp(30px, 4.5vw, 44px); font-weight: 700; }
 .hero h1 .squiggle { display: block; width: 120px; height: 10px; margin-top: 8px; }
 .hero .lede { font-size: 1.15em; color: var(--ink-soft); max-width: 60ch; margin-top: 14px; }
@@ -95,7 +111,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
   padding: 5px 13px; font-size: 13px; font-weight: 700; color: var(--ink-soft);
 }
 .chip svg { width: 14px; height: 14px; }
-.chip.time { border-color: var(--spark); color: #8A6414; background: var(--spark-soft); }
+.chip.time { border-color: var(--spark); color: var(--spark-ink); background: var(--spark-soft); }
 
 /* progress dots (where am I in this studio / module) */
 .path { display: flex; align-items: center; gap: 6px; margin: 18px 0 6px; flex-wrap: wrap; }
@@ -104,7 +120,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
   font-size: 13px; font-weight: 800; background: var(--card); border: 2px solid var(--line); color: var(--ink-soft);
   text-decoration: none;
 }
-.path .dot.done { background: var(--learn-soft); border-color: var(--learn); color: var(--learn); }
+.path .dot.done { background: var(--learn-soft); border-color: var(--learn); color: var(--learn-ink); }
 .path .dot.now  { background: var(--make); border-color: var(--make); color: #fff; transform: scale(1.1); }
 .path .seg { flex: 0 0 18px; height: 2px; background: var(--line); }
 .path .label { margin-left: 8px; font-size: 13px; color: var(--ink-soft); font-weight: 700; }
@@ -117,10 +133,10 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
   padding: 4px 12px 4px 8px; border-radius: 999px; margin-bottom: 12px;
 }
 .kicker svg { width: 16px; height: 16px; }
-.kicker.learn  { background: var(--learn-soft);  color: var(--learn); }
-.kicker.make   { background: var(--make-soft);   color: var(--make); }
-.kicker.spark  { background: var(--spark-soft);  color: #8A6414; }
-.kicker.wonder { background: var(--wonder-soft); color: var(--wonder); }
+.kicker.learn  { background: var(--learn-soft);  color: var(--learn-ink); }
+.kicker.make   { background: var(--make-soft);   color: var(--make-ink); }
+.kicker.spark  { background: var(--spark-soft);  color: var(--spark-ink); }
+.kicker.wonder { background: var(--wonder-soft); color: var(--wonder-ink); }
 .kicker.caution{ background: var(--caution-soft);color: var(--caution); }
 
 .section h2 { font-size: clamp(24px, 3vw, 30px); margin-bottom: 10px; }
@@ -158,7 +174,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 }
 .fig .tape.l { left: 12%; transform: rotate(-9deg); } .fig .tape.r { left: auto; right: 6%; transform: rotate(7deg); }
 .fig figcaption { font-size: 13.5px; color: var(--ink-soft); margin-top: 12px; text-align: center; line-height: 1.5; }
-.fig figcaption a { color: var(--learn); }
+.fig figcaption a { color: var(--learn-ink); }
 
 /* 2-up / 4-up galleries */
 .gallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 16px 0; }
@@ -167,7 +183,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 .stage .img { aspect-ratio: 1; overflow: hidden; background: #f1ebe0; }
 .stage .img img { width: 100%; height: 100%; object-fit: cover; }
 .stage .meta { padding: 12px 14px 14px; }
-.stage .n { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: var(--make); text-transform: uppercase; }
+.stage .n { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: var(--make-ink); text-transform: uppercase; }
 .stage h3 { margin: 2px 0 6px; font-size: 19px; }
 .stage p { font-size: 14px; color: var(--ink-soft); }
 .stage .credit { font-size: 11.5px; color: var(--ink-soft); margin-top: 6px; }
@@ -189,14 +205,14 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 }
 .opts button:hover { border-color: var(--ink-soft); transform: translateY(-1px); }
 .opts button.selected { background: var(--ink); color: #fff; border-color: var(--ink); }
-.opts button.correct { background: var(--learn-soft); border-color: var(--learn); color: var(--learn); }
-.opts button.incorrect { background: var(--make-soft); border-color: var(--make); color: #9E3E24; animation: wiggle .3s; }
+.opts button.correct { background: var(--learn-soft); border-color: var(--learn); color: var(--learn-ink); }
+.opts button.incorrect { background: var(--make-soft); border-color: var(--make); color: var(--make-ink); animation: wiggle .3s; }
 @keyframes wiggle { 25% { transform: translateX(-3px);} 75% { transform: translateX(3px);} }
 .fb { display: none; border-radius: var(--radius-sm); padding: 10px 14px; font-size: .95em; }
 .fb.show { display: block; }
-.fb.correct { background: var(--learn-soft); color: #145F54; }
-.fb.incorrect { background: var(--make-soft); color: #9E3E24; }
-.fb.neutral { background: var(--wonder-soft); color: #4E3A6B; }
+.fb.correct { background: var(--learn-soft); color: var(--learn-ink); }
+.fb.incorrect { background: var(--make-soft); color: var(--make-ink); }
+.fb.neutral { background: var(--wonder-soft); color: var(--wonder-ink); }
 .reset { background: none; border: 1.5px solid var(--line); color: var(--ink-soft); border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 700; }
 .reset:hover { border-color: var(--ink-soft); }
 
@@ -241,7 +257,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
   text-align: left; font: inherit; display: flex; flex-direction: column; gap: 6px;
 }
 .sort .bucket:hover, .sort .bucket.target { border-color: var(--make); }
-.sort .bucket .bname { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--make); }
+.sort .bucket .bname { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--make-ink); }
 .sort .bucket .token { font-size: 13.5px; border-width: 1.5px; }
 .sort .token.right { border-color: var(--learn); background: var(--learn-soft); }
 .sort .token.wrong { border-color: var(--make); background: var(--make-soft); }
@@ -253,7 +269,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 .todo input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--learn); margin-top: 2px; }
 .todo li.done { opacity: .6; } .todo li.done .t { text-decoration: line-through; }
 .todo .t strong { display: block; }
-.todo .timer { border: 1.5px solid var(--spark); background: var(--spark-soft); color: #8A6414; border-radius: 999px; padding: 4px 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.todo .timer { border: 1.5px solid var(--spark); background: var(--spark-soft); color: var(--spark-ink); border-radius: 999px; padding: 4px 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .todo .timer.running { background: var(--spark); color: #fff; }
 
 /* ---------- interactive: sketch pad ---------- */
@@ -265,7 +281,11 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 .pad .tools .spacer { flex: 1; }
 .btn { border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 800; background: var(--ink); color: #fff; }
 .btn.ghost { background: none; border: 1.5px solid var(--line); color: var(--ink); }
-.btn.make { background: var(--make); }
+/* The primary action button carries WHITE text, and white on --make measures 3.43:1 -
+   under the 4.5:1 AA needs. --make-ink takes the same button to 6.63:1. This is the one
+   place the contrast pass changes a colour a student actually sees: the button is a
+   deeper terracotta than it was. The outline/hover borders stay --make. */
+.btn.make { background: var(--make-ink); }
 .btn:hover { filter: brightness(1.08); }
 
 /* ---------- interactive: sticky note (saved in this browser) ---------- */
@@ -276,7 +296,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 .sticky::before { content: ''; position: absolute; top: -10px; left: 24px; width: 70px; height: 20px; background: rgba(224,169,58,.45); transform: rotate(-4deg); }
 .sticky label { font-family: var(--display); font-weight: 600; font-size: 1.1em; display: block; margin-bottom: 8px; }
 .sticky textarea { width: 100%; min-height: 96px; border: 0; background: transparent; font: inherit; resize: vertical; line-height: 1.5; }
-.sticky .saved { font-size: 12px; color: #8A6414; font-weight: 700; }
+.sticky .saved { font-size: 12px; color: var(--spark-ink); font-weight: 700; }
 
 /* ---------- vocab ---------- */
 .vocab { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
@@ -287,10 +307,10 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 .next a, .next div.ni { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 16px; text-decoration: none; color: var(--ink); }
 .next a:hover { border-color: var(--make); }
 .next .tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-.next .tag.submit { background: var(--make-soft); color: var(--make); }
-.next .tag.lesson { background: var(--learn-soft); color: var(--learn); }
-.next .tag.quiz { background: var(--spark-soft); color: #8A6414; }
-.next .tag.vr { background: var(--wonder-soft); color: var(--wonder); }
+.next .tag.submit { background: var(--make-soft); color: var(--make-ink); }
+.next .tag.lesson { background: var(--learn-soft); color: var(--learn-ink); }
+.next .tag.quiz { background: var(--spark-soft); color: var(--spark-ink); }
+.next .tag.vr { background: var(--wonder-soft); color: var(--wonder-ink); }
 .next small { display: block; color: var(--ink-soft); }
 
 /* ---------- big idea + footer ---------- */
@@ -299,6 +319,8 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
   padding: 30px 32px; position: relative; overflow: hidden;
 }
 .bigidea::after { content: ''; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--spark); opacity: .18; }
+/* The big-idea panel is DARK navy, so this chip keeps the BRIGHT --spark: the ink would
+   measure 3.1:1 here. Bright on dark is correct; do not sweep this one. */
 .bigidea .kicker { background: rgba(255,255,255,.12); color: var(--spark); }
 .bigidea p { font-family: var(--display); font-size: 1.35em; line-height: 1.4; max-width: 46ch; }
 .bigidea p em { color: #FFD98A; font-style: normal; }
@@ -326,12 +348,12 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 .voice.playing .play .ic-play { display: none; }
 .voice.playing .play .ic-pause { display: block; }
 .voice .who { font-size: 13px; color: var(--ink-soft); font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
-.voice .who strong { color: var(--wonder); }
+.voice .who strong { color: var(--wonder-ink); }
 .voice .hook { font-family: var(--display); font-size: 1.12em; line-height: 1.35; margin-top: 2px; }
 .voice .bar { grid-column: 2; height: 4px; background: var(--wonder-soft); border-radius: 99px; overflow: hidden; }
 .voice .bar i { display: block; height: 100%; width: 0; background: var(--wonder); transition: width .25s linear; }
 .voice .meta { grid-column: 2; display: flex; gap: 12px; align-items: center; font-size: 12.5px; color: var(--ink-soft); font-weight: 700; }
-.voice .meta button { background: none; border: 0; color: var(--wonder); font-weight: 800; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.voice .meta button { background: none; border: 0; color: var(--wonder-ink); font-weight: 800; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
 .voice .script { grid-column: 1 / -1; display: none; font-size: .95em; color: var(--ink); border-top: 1px dashed var(--line); padding-top: 10px; }
 .voice.open .script { display: block; }
 .voice .preview { display: none; }
@@ -390,11 +412,11 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 .rubric { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .rubric table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .88em; line-height: 1.45; }
 .rubric th, .rubric td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.rubric thead th { background: var(--learn-soft); color: var(--learn); font-family: var(--body); font-size: 12px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+.rubric thead th { background: var(--learn-soft); color: var(--learn-ink); font-family: var(--body); font-size: 12px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
 .rubric tbody th { font-family: var(--display); font-weight: 600; color: var(--ink); width: 22%; }
 .rubric tbody tr:nth-child(even) { background: rgba(250,246,238,.6); }
 .rubric tfoot th { text-align: right; font-weight: 800; }
-.rubric tfoot td { background: var(--spark-soft); color: #8A6414; font-weight: 800; white-space: nowrap; }
+.rubric tfoot td { background: var(--spark-soft); color: var(--spark-ink); font-weight: 800; white-space: nowrap; }
 .rubric tfoot th, .rubric tfoot td { border-bottom: 0; }
 
 /* ---------- science models (v1.3, 2026-10-01): .model[data-model] shares the sketch pad's look ---------- */
@@ -407,20 +429,20 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 .model .mvars { display: grid; gap: 8px; background: var(--paper); border-radius: var(--radius-sm); padding: 12px 14px; }
 .model .mrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 15px; }
 .model .mtag { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; flex: 0 0 auto; }
-.model .mtag.iv { background: var(--make-soft); color: var(--make); }
-.model .mtag.dv { background: var(--learn-soft); color: var(--learn); }
-.model .mtag.cv { background: var(--wonder-soft); color: var(--wonder); }
+.model .mtag.iv { background: var(--make-soft); color: var(--make-ink); }
+.model .mtag.dv { background: var(--learn-soft); color: var(--learn-ink); }
+.model .mtag.cv { background: var(--wonder-soft); color: var(--wonder-ink); }
 .model .mswitches { display: flex; flex-wrap: wrap; gap: 6px; }
 .model .msw { background: #fff; border: 2px dashed var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
-.model .msw.on { border-style: solid; border-color: var(--make); background: var(--make-soft); color: #9E3E24; text-decoration: line-through; }
+.model .msw.on { border-style: solid; border-color: var(--make); background: var(--make-soft); color: var(--make-ink); text-decoration: line-through; }
 .model .mtable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .model .mtable th { text-align: left; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); padding: 6px 8px; border-bottom: 2px solid var(--line); }
 .model .mtable td { padding: 8px; border-bottom: 1px solid var(--line); }
 .model .mtable .mnum { font-weight: 800; font-variant-numeric: tabular-nums; }
-.model .mtable .mdiff { color: #9E3E24; font-size: 13.5px; }
+.model .mtable .mdiff { color: var(--make-ink); font-size: 13.5px; }
 .model .mverdict { border-radius: var(--radius-sm); padding: 12px 14px; font-weight: 600; }
-.model .mverdict.good { background: var(--learn-soft); color: #145F54; }
-.model .mverdict.bad { background: var(--make-soft); color: #9E3E24; }
+.model .mverdict.good { background: var(--learn-soft); color: var(--learn-ink); }
+.model .mverdict.bad { background: var(--make-soft); color: var(--make-ink); }
 /* reference pages print clean: chrome hidden, cards flat */
 @media print { .brand, .voice, .path, .next, .foot { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; } }
 
@@ -455,7 +477,7 @@ button { font-family: inherit; font-size: inherit; cursor: pointer; color: var(-
 }
 .skin-field .fig figcaption::before, .skin-field .fig figcaption::before, .skin-field .fig figcaption::before {
   content: 'SPECIMEN'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center;
-  font-size: 8px; font-weight: 800; letter-spacing: 1.5px; color: var(--learn); width: 40px; margin-left: -8px; text-align: center;
+  font-size: 8px; font-weight: 800; letter-spacing: 1.5px; color: var(--learn-ink); width: 40px; margin-left: -8px; text-align: center;
 }
 /* ---- specimen tags: reveal cards hang from a punched hole instead of a dashed border ---- */
 .skin-field .reveal, .skin-field .reveal, .skin-field .reveal {
@@ -660,13 +682,13 @@ body.di-lock { overflow: hidden; }
 .model .mstage svg, .model .mstage canvas { display: block; width: 100%; height: auto; }
 .model .mnav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .model .mcount { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--ink-soft); }
-.model .mdone { padding: 14px 16px; border-radius: 14px; background: var(--learn-soft); color: #145F54; font-weight: 700; animation: mdonein .5s ease-out; }
-.model .mhint { padding: 10px 14px; border-radius: 12px; background: var(--spark-soft); color: #6b4e12; font-weight: 600; }
+.model .mdone { padding: 14px 16px; border-radius: 14px; background: var(--learn-soft); color: var(--learn-ink); font-weight: 700; animation: mdonein .5s ease-out; }
+.model .mhint { padding: 10px 14px; border-radius: 12px; background: var(--spark-soft); color: var(--spark-ink); font-weight: 600; }
 @keyframes mdonein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ---- adaptive layer (adaptive.js) ---- */
 .check .opts button.tried { opacity: .5; text-decoration: line-through; }
-.fb .goto { margin-left: 4px; background: none; border: 0; padding: 0; font-weight: 800; color: var(--learn); text-decoration: underline; text-underline-offset: 3px; }
+.fb .goto { margin-left: 4px; background: none; border: 0; padding: 0; font-weight: 800; color: var(--learn-ink); text-decoration: underline; text-underline-offset: 3px; }
 .flash { animation: flashit 1.6s ease-out; border-radius: 10px; }
 @keyframes flashit { 0%, 40% { box-shadow: 0 0 0 6px rgba(224, 169, 58, .55); background: var(--spark-soft); } 100% { box-shadow: 0 0 0 0 rgba(224, 169, 58, 0); } }
 .adapt { margin-top: 14px; }
@@ -680,14 +702,14 @@ body.di-lock { overflow: hidden; }
 .predict .popts button:disabled { cursor: default; }
 .predict .pout { border-top: 1px dashed var(--line); padding-top: 10px; animation: mdonein .5s ease-out; }
 .predict .pverdict { font-weight: 800; margin-bottom: 6px; }
-.predict .pverdict.match { color: var(--learn); } .predict .pverdict.miss { color: var(--wonder); }
+.predict .pverdict.match { color: var(--learn-ink); } .predict .pverdict.miss { color: var(--wonder-ink); }
 .ladder { display: grid; gap: 8px; margin-top: 10px; }
 .ladder .lstep { padding: 10px 14px; border-radius: 12px; background: var(--spark-soft); border-left: 4px solid var(--spark); }
 .ladder .lstep.in { animation: mdonein .4s ease-out; }
 .ladder .lnext { justify-self: start; }
 .confid { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
 .confid button { background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 4px 12px; font-weight: 700; }
-.confid button.on { border-color: var(--wonder); background: var(--wonder-soft); color: var(--wonder); }
+.confid button.on { border-color: var(--wonder); background: var(--wonder-soft); color: var(--wonder-ink); }
 
 </style>
 </head>
@@ -1317,6 +1339,19 @@ body.di-lock { overflow: hidden; }
        Plays once per device (localStorage key), skippable from frame one, full-screen button, "Replay intro" in the
        header, calm 2-second title card under reduced motion.
 
+   <body data-intro-journey="galaxy|atom|cell|helix|web">   what the camera approaches before the destination scene.
+       "galaxy" (the default, and what every page built before 2026-12-06 renders): a spiral vortex, as in SCI8.
+       "atom": a nucleus of nucleons ringed by three tilted electron shells, dived into instead -- for chemistry
+       "cell": a phospholipid membrane, organelles, and a nucleus at the centre -- the general biology journey
+       "helix": a DNA double helix seen side-on, base pairs between two twisting backbones
+       "web": a branching network of nodes -- a tree of life, or a food web
+       Every one of them grows past the frame, so the camera falls THROUGH it rather than up to it.
+       and other matter-scale courses. Same 10.6 s timeline either way; only the approaching object changes.
+
+   LIGHT LOOKS: data-look="field" and "paper" run no living background (section 1 is skipped), but the intro
+       still needs colours, so they have intro-only palettes below. Without them a light notebook page opened
+       on a dark cosmos starfield.
+
    CUSTOM DESTINATIONS: put an inline script BEFORE this file:
      window.LessonIntro = { dests: { volcano: function (ctx, p, t, k) { … } } };   (build_lesson.py: LESSON['intro_js'])
    p goes 0→1 over the destination (about 1.6 s), t is seconds since the intro began, and
@@ -1340,6 +1375,12 @@ body.di-lock { overflow: hidden; }
     circuit: { bg: '#04110f', kind: 'glyph',  pc: ['#7dffcf', '#5fd1ff', '#d6fff1'], glow: ['rgba(20,150,110,', 'rgba(30,110,190,'], accent: '#7dffcf', streaks: true,  lens: 'SCANNER',        map: 'Vocabulary circuit · power every node',    done: 'Circuit complete: every node is powered.' },
     archive: { bg: '#140e08', kind: 'mote',   pc: ['#f3dcaa', '#e8c27a', '#fff4dc'], glow: ['rgba(150,100,40,', 'rgba(110,60,40,'],  accent: '#f0c96a', streaks: false, lens: 'MAGNIFIER',      map: 'Vocabulary trail · tap every seal',        done: 'Trail complete: every term is sealed.' },
     canopy:  { bg: '#061409', kind: 'leaf',   pc: ['#b9f27c', '#7fd16b', '#f2f7b0'], glow: ['rgba(40,140,60,', 'rgba(120,160,40,'],  accent: '#e4f57a', streaks: false, lens: 'FIELD LENS',     map: 'Vocabulary vine · tap every bud',          done: 'Vine in bloom: every term has opened.' }
+  };
+  /* Intro-only palettes for the light looks. Deliberately NOT in LOOKS: membership there is what
+     switches the living background canvas on, and field/paper are CSS-only pages. */
+  var INTRO_ONLY = {
+    field: { bg: '#0b1420', kind: 'spark', pc: ['#dff3f8', '#9bd9ce', '#ffffff'], glow: ['rgba(30,140,124,', 'rgba(34,48,74,'], accent: '#3fbfa8', streaks: true },
+    paper: { bg: '#17120c', kind: 'mote',  pc: ['#f6e7c8', '#e2c793', '#ffffff'], glow: ['rgba(150,110,50,', 'rgba(90,70,45,'],  accent: '#e8c476', streaks: false }
   };
   var L = LOOKS[LOOK];
   var GLYPHS = (B.getAttribute('data-look-glyphs') || '01{}<>/=+').split('');
@@ -1450,18 +1491,50 @@ body.di-lock { overflow: hidden; }
 
   /* ---------- 3 · the dive intro ---------- */
   if (B.getAttribute('data-intro') !== 'dive') return;
-  var P = L || LOOKS.cosmos;
+  var P = L || INTRO_ONLY[LOOK] || LOOKS.cosmos;
+  var JOURNEY = B.getAttribute('data-intro-journey') || 'galaxy';
+  if (!/^(galaxy|atom|cell|helix|web)$/.test(JOURNEY)) JOURNEY = 'galaxy';
+  /* Stars belong to the galaxy. On every other journey they read as matter, not as space. */
+  var PK = (JOURNEY !== 'galaxy' && P.kind === 'star') ? 'spark' : P.kind;
   var TITLE = B.getAttribute('data-intro-title') || document.title, EYEBROW = B.getAttribute('data-intro-eyebrow') || '';
   var WORDS = (B.getAttribute('data-intro-words') || '').split('|').map(function (s) { return s.trim(); }).filter(Boolean);
   var DEST = B.getAttribute('data-intro-dest') || 'core', EMBLEM = B.getAttribute('data-intro-emblem') || '';
   var KEY = B.getAttribute('data-intro-key') || ('dive-intro-' + location.pathname);
   var CUSTOM = (window.LessonIntro && window.LessonIntro.dests) || {};
   var T_END = 10.6, seenIt = false; try { seenIt = !!localStorage.getItem(KEY); } catch (e) {}
-  var ov = null, raf = 0, t0 = 0, cv, ctx, W, H, dpr, U, pts = [], vort = [], titleEl, wordsEl, svgL, mode = 'full';
+  var ov = null, raf = 0, t0 = 0, cv, ctx, W, H, dpr, U, pts = [], vort = [], nucl = [], shells = [],
+      orgs = [], wnodes = [], titleEl, wordsEl, svgL, mode = 'full';
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function build() {
     pts = []; for (var i = 0; i < 420; i++) pts.push({ x: (rnd(i) - 0.5) * 2, y: (rnd(i + 99) - 0.5) * 2, z: rnd(i + 7) + 0.02, c: P.pc[rnd(i + 3) > 0.9 ? 1 + (rnd(i) > 0.5 ? 1 : 0) : 0], sp: rnd(i + 5) });
     vort = []; for (var arm = 0; arm < 3; arm++) for (var k = 0; k < 300; k++) { var t = k / 300; vort.push({ a: arm * 2.094 + t * 5.2 + (rnd(arm * 999 + k) - 0.5) * 0.3, r: 0.05 + t * 0.95, s: 0.6 + (1 - t) * 1.6 * rnd(k + arm), c: P.pc[k % 3], o: 0.4 + 0.6 * (1 - t) }); }
+    /* the atom: a packed nucleus, and three tilted shells each carrying one electron */
+    nucl = []; for (var i = 0; i < 46; i++) { var na = rnd(i * 3 + 1) * 6.283, nr = Math.sqrt(rnd(i * 5 + 2)) * 0.155; nucl.push({ x: Math.cos(na) * nr, y: Math.sin(na) * nr * 0.94, s: 0.026 + rnd(i + 11) * 0.015, p: rnd(i + 23) > 0.5, w: rnd(i + 31) * 6.283 }); }
+    shells = []; for (var sI = 0; sI < 3; sI++) shells.push({ tilt: sI * 1.047 + 0.25, rx: 0.52 + sI * 0.18, ry: 0.185 + sI * 0.05, sp: 1.55 - sI * 0.38, ph: sI * 2.1 });
+    /* the cell: organelles scattered through the cytoplasm, at fixed polar positions so they
+       hold still relative to the membrane while the whole cell swells toward the camera */
+    orgs = []; for (var oI = 0; oI < 30; oI++) {
+      orgs.push({ a: rnd(oI * 7 + 3) * 6.283, r: 0.40 + rnd(oI * 11 + 5) * 0.46,
+                  k: oI % 6 === 0 ? 'mito' : (oI % 3 === 0 ? 'ves' : 'ribo'),
+                  s: 0.030 + rnd(oI + 17) * 0.045, w: rnd(oI + 29) * 6.283 });
+    }
+    /* the web: a little tree, root at the vanishing point, three levels of branching */
+    wnodes = [{ lv: 0, a: 0, p: -1, s: 1 }];
+    var prev = [0], lv, pi, ci;
+    for (lv = 1; lv <= 3; lv++) {
+      var next = [];
+      for (pi = 0; pi < prev.length; pi++) {
+        var kids = lv === 1 ? 5 : 2, pa = wnodes[prev[pi]].a;
+        for (ci = 0; ci < kids; ci++) {
+          var spread = 1.5 / Math.pow(2.2, lv - 1);
+          var ang = lv === 1 ? (ci / 5) * 6.283
+                             : pa + (ci - (kids - 1) / 2) * spread + (rnd(wnodes.length * 3) - 0.5) * 0.22;
+          next.push(wnodes.length);
+          wnodes.push({ lv: lv, a: ang, p: prev[pi], s: 0.55 + rnd(wnodes.length + 5) * 0.75 });
+        }
+      }
+      prev = next;
+    }
   }
   function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); W = ov.clientWidth; H = ov.clientHeight; U = Math.min(W, H); cv.width = W * dpr; cv.height = H * dpr; }
   function drawField(t, speed) {
@@ -1470,8 +1543,12 @@ body.di-lock { overflow: hidden; }
       var s = pts[i], z = ((s.z - t * speed) % 1 + 1) % 1 + 0.02, x = cx + s.x / z * f, y = cy + s.y / z * f;
       if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
       var r = Math.min(3.2, 0.5 / z), a = Math.min(1, (1 - z) * 1.4);
-      if (speed > 0.1 && P.kind === 'star') { var px = cx + s.x / (z + speed * 0.08) * f, py = cy + s.y / (z + speed * 0.08) * f; ctx.globalAlpha = a; ctx.strokeStyle = s.c; ctx.lineWidth = r; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); }
-      else particle(ctx, P.kind, x, y, r, s.c, a, s.sp + t * 0.3);
+      /* Warp streaks are a hyperspace jump. They belong to the galaxy and to nothing else on
+         this course: a cell, a molecule or a food web flown into at light speed is the very
+         thing we are trying to stop the intro from saying. The look keeps its streaks flag,
+         which still drives the living background behind the page. */
+      if (speed > 0.1 && JOURNEY === 'galaxy' && P.kind === 'star') { var px = cx + s.x / (z + speed * 0.08) * f, py = cy + s.y / (z + speed * 0.08) * f; ctx.globalAlpha = a; ctx.strokeStyle = s.c; ctx.lineWidth = r; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); }
+      else particle(ctx, PK, x, y, r, s.c, a, s.sp + t * 0.3);
     }
     ctx.globalAlpha = 1;
   }
@@ -1482,6 +1559,200 @@ body.di-lock { overflow: hidden; }
     for (var i = 0; i < vort.length; i++) { var v = vort[i], an = v.a + rot, x = cx + Math.cos(an) * v.r * R, y = cy + Math.sin(an) * v.r * R * 0.62; ctx.globalAlpha = a * v.o; ctx.fillStyle = v.c; ctx.fillRect(x, y, v.s, v.s); }
     ctx.globalAlpha = 1;
   }
+  function hexA(h, a) { var n = parseInt(h.slice(1), 16); return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+  function drawAtom(cx, cy, R, rot, a) {
+    /* Same contract as drawVortex: R grows past the frame, so the camera falls through the shells
+       into the nucleus. Shells first, then the nucleus over them. */
+    if (a <= 0) return;
+    for (var k = 0; k < shells.length; k++) {
+      var sh = shells[k];
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(sh.tilt + rot * 0.12);
+      ctx.globalAlpha = a * 0.5; ctx.strokeStyle = P.pc[k % P.pc.length]; ctx.lineWidth = Math.max(1, R * 0.011);
+      ctx.beginPath(); ctx.ellipse(0, 0, R * sh.rx, R * sh.ry, 0, 0, 6.283); ctx.stroke();
+      var an = rot * sh.sp + sh.ph, ex = Math.cos(an) * R * sh.rx, ey = Math.sin(an) * R * sh.ry;
+      ctx.globalAlpha = a; ctx.fillStyle = P.accent; ctx.shadowColor = P.accent; ctx.shadowBlur = Math.min(40, R * 0.06);
+      ctx.beginPath(); ctx.arc(ex, ey, Math.max(1.5, R * 0.024), 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.restore();
+    }
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, R * 0.34));
+    g.addColorStop(0, 'rgba(255,255,255,' + a + ')'); g.addColorStop(0.35, hexA(P.accent, a * 0.7)); g.addColorStop(1, hexA(P.accent, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, R * 0.34), 0, 6.283); ctx.fill();
+    /* Once R outgrows the frame we are inside the nucleus: hold the nucleons at a readable size and
+       let them dissolve into the core glow, so the dive ends in light rather than in flat discs. */
+    var deep = R > U * 0.9 ? Math.max(0, 1 - (R / (U * 0.9) - 1) * 0.6) : 1;
+    for (var i = 0; i < nucl.length; i++) {
+      var n = nucl[i], j = 1 + 0.035 * Math.sin(rot * 2.2 + n.w);
+      ctx.globalAlpha = a * 0.92 * deep; ctx.fillStyle = n.p ? P.pc[0] : P.pc[1];
+      ctx.beginPath(); ctx.arc(cx + n.x * R * j, cy + n.y * R * j, Math.max(0.8, Math.min(U * 0.055, n.s * R)), 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function drawCell(cx, cy, R, rot, a) {
+    /* Same contract as drawVortex. The camera falls through the membrane, past the organelles,
+       and ends inside the nucleus - so this is drawn outside-in: cytoplasm, bilayer, organelles,
+       nucleus last and on top. */
+    if (a <= 0) return;
+    var deep = R > U * 0.9 ? Math.max(0, 1 - (R / (U * 0.9) - 1) * 0.6) : 1;
+    var i, an, c, sn;
+
+    var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, R));
+    cg.addColorStop(0, hexA(P.accent, a * 0.12 * deep));
+    cg.addColorStop(0.72, hexA(P.pc[1], a * 0.08 * deep));
+    cg.addColorStop(1, hexA(P.pc[1], 0));
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, R), 0, 6.283); ctx.fill();
+
+    /* the phospholipid bilayer. The head count follows the circumference, so the spacing stays
+       readable the whole way in instead of smearing as the cell swells past the frame. */
+    var n = Math.max(30, Math.min(320, Math.round(R * 0.40)));
+    var tail = Math.max(1.4, R * 0.030), hr = Math.max(0.8, R * 0.0130);
+    for (i = 0; i < n; i++) {
+      an = (i / n) * 6.283 + rot * 0.12; c = Math.cos(an); sn = Math.sin(an) * 0.9;
+      var ox = cx + c * R, oy = cy + sn * R;
+      var ix = cx + c * (R - tail * 2), iy = cy + sn * (R - tail * 2);
+      if (ox < -40 || ox > W + 40 || oy < -40 || oy > H + 40) continue;
+      ctx.globalAlpha = a * 0.34 * deep; ctx.strokeStyle = P.pc[2];
+      ctx.lineWidth = Math.max(0.5, hr * 0.75);
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ix, iy); ctx.stroke();
+      ctx.globalAlpha = a * 0.92 * deep; ctx.fillStyle = P.pc[i % 2 ? 0 : 1];
+      ctx.beginPath(); ctx.arc(ox, oy, hr, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(ix, iy, hr, 0, 6.283); ctx.fill();
+    }
+
+    for (i = 0; i < orgs.length; i++) {
+      var o = orgs[i], orad = o.r * R;
+      an = o.a + rot * 0.12;
+      var x = cx + Math.cos(an) * orad, y = cy + Math.sin(an) * orad * 0.9;
+      if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+      var sz = Math.max(0.8, o.s * R);
+      ctx.globalAlpha = a * 0.85 * deep;
+      if (o.k === 'mito') {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(o.w + rot * 0.05);
+        ctx.fillStyle = hexA(P.pc[1], a * 0.75 * deep);
+        ctx.beginPath(); ctx.ellipse(0, 0, sz * 2.1, sz * 0.95, 0, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = hexA(P.accent, a * 0.8 * deep); ctx.lineWidth = Math.max(0.5, sz * 0.16);
+        ctx.beginPath();
+        for (var m = -2; m <= 2; m++) { ctx.moveTo(m * sz * 0.72, -sz * 0.6); ctx.lineTo(m * sz * 0.72 + sz * 0.36, sz * 0.6); }
+        ctx.stroke(); ctx.restore();
+      } else if (o.k === 'ves') {
+        ctx.strokeStyle = hexA(P.pc[2], a * 0.7 * deep); ctx.lineWidth = Math.max(0.6, sz * 0.22);
+        ctx.beginPath(); ctx.arc(x, y, sz * 1.15, 0, 6.283); ctx.stroke();
+      } else {
+        ctx.fillStyle = P.pc[2];
+        ctx.beginPath(); ctx.arc(x, y, Math.max(0.6, sz * 0.4), 0, 6.283); ctx.fill();
+      }
+    }
+
+    /* the nucleus: envelope, chromatin, and a core that is still burning after the rest has
+       gone past - so the dive ends in light, the way the atom journey does */
+    var NR = Math.max(1, R * 0.30);
+    var ng = ctx.createRadialGradient(cx, cy, 0, cx, cy, NR);
+    ng.addColorStop(0, 'rgba(255,255,255,' + (a * 0.92) + ')');
+    ng.addColorStop(0.42, hexA(P.accent, a * 0.55));
+    ng.addColorStop(1, hexA(P.accent, 0));
+    ctx.globalAlpha = 1; ctx.fillStyle = ng;
+    ctx.beginPath(); ctx.arc(cx, cy, NR, 0, 6.283); ctx.fill();
+    ctx.globalAlpha = a * 0.75 * deep; ctx.strokeStyle = P.pc[0];
+    ctx.lineWidth = Math.max(0.8, R * 0.009);
+    ctx.beginPath(); ctx.arc(cx, cy, NR * 0.78, 0, 6.283); ctx.stroke();
+    ctx.globalAlpha = a * 0.5 * deep; ctx.lineWidth = Math.max(0.6, R * 0.006);
+    for (i = 0; i < 7; i++) {
+      var ca = i * 0.897 + rot * 0.3;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(ca) * NR * 0.3, cy + Math.sin(ca) * NR * 0.3,
+              NR * (0.17 + 0.1 * ((i % 3) / 3)), ca, ca + 4.1);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawHelix(cx, cy, R, rot, a) {
+    /* A double helix seen SIDE-ON, running down the screen -- not down its axis. End-on, a
+       helix is a wheel of spokes: honest, and unreadable. The whole molecule scales with R,
+       so the camera still ends up travelling between the two strands and out the far side. */
+    if (a <= 0) return;
+    var A = R * 0.62;                            /* half the width of the molecule */
+    var pz = Math.max(10, R * 1.05);             /* one full turn of the helix, in pixels */
+    var step = Math.max(3, pz / 24);
+    var span = Math.min((W + H) * 0.5 + R * 1.3, step * 450);
+    var S = [], n = 0, i, pass, u, ph, dx;
+    for (u = -span; u <= span; u += step) {
+      ph = (u / pz) * 6.283 + rot; dx = Math.sin(ph) * A;
+      S.push({ x1: cx + dx, x2: cx - dx, y: cy + u, z: Math.cos(ph) });
+      n++;
+    }
+    ctx.lineCap = 'round';
+    /* the base pairs, behind both backbones: two segments meeting in the middle, one colour
+       each, and brightest where the strands are furthest apart and facing us */
+    for (i = 0; i < n; i += 2) {
+      var b = S[i];
+      if (b.y < -60 || b.y > H + 60) continue;
+      var sep = Math.abs(b.x1 - b.x2) / (2 * A + 0.001);
+      ctx.globalAlpha = a * (0.10 + 0.55 * sep);
+      ctx.lineWidth = Math.max(0.8, R * 0.019);
+      ctx.strokeStyle = P.pc[i % 4 ? 1 : 0];
+      ctx.beginPath(); ctx.moveTo(b.x1, b.y); ctx.lineTo(cx, b.y); ctx.stroke();
+      ctx.strokeStyle = P.pc[i % 4 ? 2 : 1];
+      ctx.beginPath(); ctx.moveTo(cx, b.y); ctx.lineTo(b.x2, b.y); ctx.stroke();
+    }
+    /* the two backbones. Two passes, so the strand that is in front of the page this half-turn
+       really is drawn on top of the one behind it. */
+    function strand(p, q, k, z, col) {
+      var near = 0.5 + 0.5 * z;
+      ctx.globalAlpha = a * (0.4 + 0.6 * near);
+      ctx.lineWidth = Math.max(1.3, R * 0.034 * (0.5 + 0.5 * near));
+      ctx.strokeStyle = col;
+      ctx.beginPath(); ctx.moveTo(p[k], p.y); ctx.lineTo(q[k], q.y); ctx.stroke();
+    }
+    for (pass = 0; pass < 2; pass++) {
+      for (i = 1; i < n; i++) {
+        var p = S[i - 1], q = S[i];
+        if (q.y < -60 || p.y > H + 60) continue;
+        var z1 = (p.z + q.z) / 2;
+        if ((z1 >= 0) === (pass === 1)) strand(p, q, 'x1', z1, P.accent);
+        if ((z1 < 0) === (pass === 1)) strand(p, q, 'x2', -z1, P.pc[0]);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawWeb(cx, cy, R, rot, a) {
+    /* A branching network flown into root-first: a tree of life, or a food web. */
+    if (a <= 0) return;
+    function pos(nd) {
+      var r = R * Math.pow(nd.lv / 3, 1.55), an = nd.a + rot * 0.12;
+      return [cx + Math.cos(an) * r, cy + Math.sin(an) * r * 0.88, r];
+    }
+    var i, p, q, nd;
+    ctx.lineCap = 'round';
+    for (i = 0; i < wnodes.length; i++) {
+      nd = wnodes[i]; if (nd.p < 0) continue;
+      p = pos(nd); q = pos(wnodes[nd.p]);
+      if (p[2] > U * 2.6) continue;
+      ctx.globalAlpha = a * (0.16 + 0.52 * (nd.lv / 3));
+      ctx.strokeStyle = P.pc[nd.lv % 3];
+      ctx.lineWidth = Math.max(0.8, R * 0.016 * (1 - nd.lv * 0.18));
+      ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    }
+    for (i = 0; i < wnodes.length; i++) {
+      nd = wnodes[i]; p = pos(nd);
+      if (p[2] > U * 2.6) continue;
+      ctx.globalAlpha = a * (0.42 + 0.58 * (nd.lv / 3));
+      ctx.fillStyle = nd.lv === 3 ? P.accent : P.pc[nd.lv % 3];
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], Math.max(1, R * 0.028 * nd.s * (1 - nd.lv * 0.13)), 0, 6.283);
+      ctx.fill();
+    }
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(2, R * 0.3));
+    g.addColorStop(0, 'rgba(255,255,255,' + (a * 0.78) + ')');
+    g.addColorStop(0.45, hexA(P.accent, a * 0.42)); g.addColorStop(1, hexA(P.accent, 0));
+    ctx.globalAlpha = 1; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, Math.max(2, R * 0.3), 0, 6.283); ctx.fill();
+  }
+
+  /* Each journey and how fast it turns as the camera comes down on it. */
+  var JOURNEYS = { galaxy: drawVortex, atom: drawAtom, cell: drawCell, helix: drawHelix, web: drawWeb };
+  var JROT = { galaxy: 0.5, atom: 0.9, cell: 0.34, helix: 0.55, web: 0.3 };
+
   function kit() { return { W: W, H: H, U: U, seg: seg, ease: ease, rnd: rnd, look: P }; }
   /* built-in destinations */
   function destCore(p, t) { /* the lesson's words orbit a glowing core that swells */
@@ -1489,7 +1760,7 @@ body.di-lock { overflow: hidden; }
     var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 3); g.addColorStop(0, '#ffffff'); g.addColorStop(0.25, P.accent); g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 3, 0, 6.283); ctx.fill();
     for (var i = 0; i < 3; i++) { ctx.strokeStyle = P.pc[i]; ctx.globalAlpha = 0.5; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(cx, cy, R * (2 + i * 1.1), R * (0.8 + i * 0.45), 0.3 * i - 0.3, 0, 6.283); ctx.stroke();
-      var an = t * (1.4 - i * 0.3) + i * 2; particle(ctx, P.kind === 'glyph' ? 'spark' : P.kind, cx + Math.cos(an) * R * (2 + i * 1.1), cy + Math.sin(an) * R * (0.8 + i * 0.45), 3, P.pc[i], 1, an); }
+      var an = t * (1.4 - i * 0.3) + i * 2; particle(ctx, PK === 'glyph' ? 'spark' : PK, cx + Math.cos(an) * R * (2 + i * 1.1), cy + Math.sin(an) * R * (0.8 + i * 0.45), 3, P.pc[i], 1, an); }
     ctx.globalAlpha = 1;
   }
   function destEmblem(p) { /* a big glowing symbol, number, or short word settles into place */
@@ -1506,7 +1777,7 @@ body.di-lock { overflow: hidden; }
     if (mode === 'calm') { drawField(0, 0); if (t > 2.6) return finish(); raf = requestAnimationFrame(frame); return; }
     drawField(t, 0.02 + 0.5 * ease(seg(t, 2.4, 4.0)) * (1 - seg(t, 4.1, 4.7)) + 0.02 * seg(t, 4.7, 5));
     var vA = seg(t, 1.2, 2.0) * (1 - seg(t, 4.0, 4.5)), vS = U * 0.08 * Math.exp(2.1 * Math.max(0, t - 1.2));
-    drawVortex(W / 2, H / 2, Math.min(vS, U * 4), t * 0.5, vA);
+    (JOURNEYS[JOURNEY] || drawVortex)(W / 2, H / 2, Math.min(vS, U * 4), t * (JROT[JOURNEY] || 0.5), vA);
     var fl = seg(t, 3.7, 4.2) * (1 - seg(t, 4.2, 4.9));
     if (fl > 0) { ctx.globalAlpha = fl; ctx.fillStyle = '#fff8e8'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
     var dp = seg(t, 4.6, 7.6), da = seg(t, 4.4, 4.9) * (1 - 0.55 * seg(t, 7.4, 8.2));
