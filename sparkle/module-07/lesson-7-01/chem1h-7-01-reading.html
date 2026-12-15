@@ -2173,6 +2173,23 @@ window.LessonIntro.dests.disperse = function (ctx, p, t, k) {
     }
   }
   function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); W = ov.clientWidth; H = ov.clientHeight; U = Math.min(W, H); cv.width = W * dpr; cv.height = H * dpr; }
+  /* Inside an LMS the page sits in an iframe as tall as the whole lesson (Canvas: 4000px), so the
+     frame's "viewport" is thousands of pixels high and a fixed, inset:0 overlay puts the title and
+     the Skip button far below the fold. Fit the overlay to the slice of the frame that is on screen:
+     a screen-height guess at once, then the exact slice from an IntersectionObserver, which reports
+     against the top-level viewport even across origins. An ordinary window is left alone. */
+  function place(top, h) { ov.style.top = Math.round(top) + 'px'; ov.style.bottom = 'auto'; ov.style.height = Math.round(h) + 'px'; resize(); layoutWords(); }
+  function fit() {
+    var vh = window.innerHeight, scr = Math.max(320, (window.screen && window.screen.availHeight) || 800);
+    if (vh <= scr * 1.15 || document.fullscreenElement === ov) { ov.style.top = ov.style.bottom = ov.style.height = ''; return; }
+    place(0, Math.min(vh, scr * 0.78));
+    if (!window.IntersectionObserver) return;
+    var me = ov, io = new IntersectionObserver(function (es) {
+      io.disconnect(); if (ov !== me || document.fullscreenElement === me) return;
+      var r = es[0] && es[0].intersectionRect; if (r && r.height >= 240) place(r.top, r.height);
+    });
+    io.observe(document.documentElement);
+  }
   function drawField(t, speed) {
     var cx = W / 2, cy = H / 2, f = U * 0.3;
     for (var i = 0; i < pts.length; i++) {
@@ -2457,7 +2474,7 @@ window.LessonIntro.dests.disperse = function (ctx, p, t, k) {
     skip.addEventListener('click', function () { finish(); });
     if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) fs.hidden = true;
     ctl.appendChild(fs); ctl.appendChild(skip); ov.appendChild(ctl);
-    B.appendChild(ov); B.classList.add('di-lock'); resize(); build(); layoutWords(); skip.focus({ preventScroll: true });
+    B.appendChild(ov); B.classList.add('di-lock'); fit(); resize(); build(); layoutWords(); skip.focus({ preventScroll: true });
   }
   function play() {
     if (raf) cancelAnimationFrame(raf); raf = 0; if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
@@ -2475,7 +2492,7 @@ window.LessonIntro.dests.disperse = function (ctx, p, t, k) {
     var head = document.querySelector('header.brand') || document.querySelector('header'); if (!head || head.querySelector('.di-replay')) return;
     var b = el('button', 'di-replay', '▸ Replay intro'); b.type = 'button'; b.addEventListener('click', function () { window.scrollTo(0, 0); play(); }); head.appendChild(b);
   })();
-  window.addEventListener('resize', function () { if (ov) { resize(); layoutWords(); } });
+  window.addEventListener('resize', function () { if (ov) { fit(); resize(); layoutWords(); } });
   document.addEventListener('keydown', function (e) { if (ov && e.key === 'Escape') finish(); });
   window.LessonIntroPlayer = { replay: play, reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} } };
   if (!seenIt) play();
