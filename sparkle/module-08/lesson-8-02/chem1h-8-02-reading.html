@@ -829,6 +829,165 @@ body.di-lock { overflow: hidden; }
   }
 }
 
+/* ---- "Make It Run": the game layer on the same stage ----------------------------------- */
+.model[data-model="cell"] [hidden] {
+  display: none !important;
+}
+
+.model[data-model="cell"] .mstage {
+  position: relative;
+}
+
+.model[data-model="cell"] .mstage.covered svg {
+  filter: brightness(0.22) blur(5px);
+}
+
+.model[data-model="cell"] .mr-cloth {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  color: #d6fff1;
+  font-weight: 700;
+}
+
+.model[data-model="cell"] .mpick {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.model[data-model="cell"] .mr-pips {
+  letter-spacing: 2px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.model[data-model="cell"] .mr-pips.big {
+  font-size: 1.15em;
+  margin-right: 4px;
+}
+
+.model[data-model="cell"] .mr-brief {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.model[data-model="cell"] .mr-panel {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line, #d9d2c3);
+  border-radius: 12px;
+  background: var(--card, #fffdf8);
+  color: var(--ink, #1f2a44);
+}
+
+.model[data-model="cell"] .mr-panel:empty {
+  display: none;
+}
+
+.model[data-model="cell"] .mr-ask {
+  margin: 0 0 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.model[data-model="cell"] .mr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.model[data-model="cell"] .btn.on {
+  box-shadow: 0 0 0 2px var(--spark, #7dffcf) inset;
+}
+
+.model[data-model="cell"] .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.model[data-model="cell"] .mr-goalhead {
+  margin: 14px 0 4px;
+  font-weight: 600;
+}
+
+.model[data-model="cell"] .mr-goals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.7;
+}
+
+.model[data-model="cell"] .mr-goals .got {
+  font-weight: 700;
+}
+
+.model[data-model="cell"] .mr-log {
+  margin: 0 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.model[data-model="cell"] .mr-read {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--line, #d9d2c3);
+  border-radius: 8px;
+  font-weight: 700;
+  background: #fff;
+  color: #1f2a44;
+}
+
+.model[data-model="cell"] .mr-line {
+  min-height: 2em;
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border: 1px dashed var(--line, #d9d2c3);
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.model[data-model="cell"] .mr-tile {
+  min-width: 3em;
+  font-weight: 700;
+}
+
+.model[data-model="cell"] .mr-tile.used {
+  visibility: hidden;
+}
+
+.model[data-model="cell"] .mr-tile.next {
+  box-shadow: 0 0 0 3px var(--spark, #7dffcf);
+}
+
+.model[data-model="cell"] .mr-hint {
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.model[data-model="cell"] .mr-hint:empty {
+  display: none;
+}
+
+.model[data-model="cell"] .mr-score {
+  margin: 0 0 8px;
+}
+
+.model[data-model="cell"] .mr-teach {
+  margin: 0 0 8px;
+}
+
+.model[data-model="cell"] .mr-after {
+  margin-top: 12px;
+}
+
 </style>
 </head>
 <body class="band-high" data-lesson-key="chem1h-8-02" data-look="circuit" data-guide-voice="deep" data-intro="dive" data-intro-eyebrow="Quarter 4 · Module 8 · Lesson" data-intro-title="Making the Electrons Take the Long Way Round" data-intro-words="SEPARATE|ROUTE|WIRE|BRIDGE|CURRENT" data-intro-dest="longway" data-intro-key="chem1h-8-02-intro" data-intro-journey="atom" data-look-glyphs="e⁻+−⇄|‖V">
@@ -930,7 +1089,7 @@ body.di-lock { overflow: hidden; }
       <h2 id="sec-bridge">The problem the separation creates</h2>
       <p>But separating the halves makes a new problem. As zinc dissolves into Zn<sup>2+</sup>, its half-cell builds up positive charge; as copper(II) ions plate out, the other half-cell builds up negative charge. That charge imbalance would halt the electron flow within moments. The fix is a <strong>salt bridge</strong> — a tube of inert ions connecting the two half-cells, letting ions drift between them and keeping each side electrically neutral.</p>
       <div class="two"><div class="card tint-learn"><span class="kicker learn">The wire carries</span><strong>Electrons.</strong> Out of the anode, round the external circuit, into the cathode. This flow <em>is</em> the current.<p class="muted">Take it away and nothing starts.</p></div><div class="card tint-learn"><span class="kicker learn">The salt bridge carries</span><strong>Ions.</strong> Drifting between the half-cells to cancel the charge that would otherwise build up on each side.<p class="muted">Take it away and what started stops.</p></div></div>
-      <p>That is worth saying as plainly as the source does: <strong>both paths are needed, or the current stops.</strong> They are a team, and the two broken runs on the bench below exist so you can watch each half of that sentence fail.</p>
+      <p>That is worth saying as plainly as the source does: <strong>both paths are needed, or the current stops.</strong> They are a team, and on the bench below you will break the cell both ways and watch each half of that sentence fail.</p>
       <h2 id="sec-anox">Anode, cathode, and which way things go</h2>
       <p>Each half-cell holds an <strong>electrode</strong> — a strip of metal dipping into a solution — and the two electrodes are named for the chemistry happening at them, not for where they sit:</p>
       <ul class="goals"><li>The <strong>anode</strong> is where <strong>oxidation</strong> happens. Electrons are <em>produced</em> here as the metal gives them up.</li><li>The <strong>cathode</strong> is where <strong>reduction</strong> happens. Electrons are <em>consumed</em> here as ions take them up.</li></ul>
@@ -956,7 +1115,7 @@ body.di-lock { overflow: hidden; }
         </div>
         <div class="q" data-correct="b" data-hint="Ask what each electron crossing the wire leaves behind in the solution." data-hint2="One of the two broken runs on the bench did exactly this." data-ref="#sec-bridge">
           <div class="prompt">A cell is running. You remove the <em>salt bridge</em> but leave the wire connected. Which description is right?</div>
-          <div class="opts"><button data-choice="a" data-fb="It is not optional, and the cell will tell you so within moments. Watch the second run on the bench.">The current continues unchanged; the bridge is optional</button><button data-choice="b" data-fb="Exactly. Every electron that crosses leaves a positive ion behind on the anode side and removes one on the cathode side, so the two halves charge up in opposite directions and push back until the flow stops. The bridge exists to cancel that build-up.">The current runs briefly, then stops as charge builds up</button><button data-choice="c" data-fb="That is what happens when the &lt;em&gt;wire&lt;/em&gt; is removed. With the bridge gone the electrons do have a path, so a current starts — it just cannot last. The difference between those two failures is worth holding on to.">The current never starts at all</button><button data-choice="d" data-fb="Nothing here makes zinc want to take electrons back. The reaction does not reverse; it simply stops.">The reaction reverses</button></div>
+          <div class="opts"><button data-choice="a" data-fb="It is not optional, and the cell will tell you so within moments. Take the bridge off the bench and close the switch.">The current continues unchanged; the bridge is optional</button><button data-choice="b" data-fb="Exactly. Every electron that crosses leaves a positive ion behind on the anode side and removes one on the cathode side, so the two halves charge up in opposite directions and push back until the flow stops. The bridge exists to cancel that build-up.">The current runs briefly, then stops as charge builds up</button><button data-choice="c" data-fb="That is what happens when the &lt;em&gt;wire&lt;/em&gt; is removed. With the bridge gone the electrons do have a path, so a current starts — it just cannot last. The difference between those two failures is worth holding on to.">The current never starts at all</button><button data-choice="d" data-fb="Nothing here makes zinc want to take electrons back. The reaction does not reverse; it simply stops.">The reaction reverses</button></div>
         </div>
         <div class="q" data-correct="a" data-hint="Which side of a cell notation is always the anode?" data-hint2="Oxidation turns a solid metal into ions in solution. What happens to the strip?" data-ref="#sec-notation">
           <div class="prompt">A cell is written Mg(s) | Mg<sup>2+</sup>(aq) &#8214; Ag<sup>+</sup>(aq) | Ag(s). Which metal is being oxidised, and which electrode will slowly disappear?</div>
@@ -967,11 +1126,12 @@ body.di-lock { overflow: hidden; }
     </section>
 
     <section class="section">
-      <h2 id="sec-model">Try it · four runs, two of them broken on purpose</h2>
-      <p>Four set-ups on the same bench. One is the complete cell; one has the salt bridge removed; one has the wire removed; and the last one writes out the cell notation a symbol at a time, lighting up the part of the apparatus each symbol names. Do the broken ones. They are where the parts stop being vocabulary.</p>
+      <h2 id="sec-model">Try it · make it run</h2>
+      <p>This time the bench is yours. Four stages: build the cell and break it both ways; work out what is wrong with a cell you cannot see; name what is happening at each electrode; and write the cell down the way chemists do. Do not skip the breaking. It is where the parts stop being vocabulary.</p>
       <div class="confid" data-k="c802-pre"><span>Before you run them — how sure are you that you could say what each part of a cell is <em>for</em>, not just what it is called?</span><button data-v="1">Guessing</button><button data-v="2">Fairly sure</button><button data-v="3">Certain</button></div>
       <div class="predict" data-answer="b" data-k="cell-predict"><div class="pq">You build the cell, then quietly lift the salt bridge out while it is running. What does the meter do?</div><div class="popts"><button data-k="a">Nothing — the wire is still connected</button><button data-k="b">It falls to zero almost at once</button><button data-k="c">It rises, because there is less resistance now</button></div><div class="pout">It falls to zero almost at once. The wire is still there, and so are both half-reactions, but the charge building up on each side pushes back on the electrons until they stop. <em>Both paths are needed, or the current stops.</em> Option c is worth naming: the bridge is not an obstacle in the circuit, it is a second circuit.</div></div>
-      <div class="model" data-model="cell" data-label="Close the circuit" data-scene="cellbench" data-restalt="The bench at rest: both metal strips blank, the meter showing nothing, no current in the wire and nothing moving in the bridge." data-done="Four runs, and the one worth carrying away is not the one that worked. A cell is not a wire with chemistry at the ends; it is two circuits that have to run together — electrons the long way round outside, ions the short way through the bridge. Remove either and the other stops within moments." data-cases="[{&quot;k&quot;: &quot;full&quot;, &quot;name&quot;: &quot;The complete Daniell cell&quot;, &quot;mode&quot;: &quot;run&quot;, &quot;volts&quot;: 1.1, &quot;lmetal&quot;: &quot;Zn&quot;, &quot;rmetal&quot;: &quot;Cu&quot;, &quot;lsol&quot;: &quot;Zn²⁺(aq)&quot;, &quot;rsol&quot;: &quot;Cu²⁺(aq)&quot;, &quot;lhalf&quot;: &quot;Zn → Zn²⁺ + 2 e−&quot;, &quot;rhalf&quot;: &quot;Cu²⁺ + 2 e− → Cu&quot;, &quot;bridget&quot;: &quot;salt bridge · ions drift&quot;, &quot;earrow&quot;: &quot;electrons: anode → cathode&quot;, &quot;note&quot;: &quot;Zn(s) | Zn²⁺(aq) ‖ Cu²⁺(aq) | Cu(s)&quot;, &quot;res&quot;: [&quot;the cell runs&quot;, &quot;meter steady at 1.10 V&quot;, &quot;zinc dissolving · copper plating&quot;, &quot;both paths open&quot;], &quot;alt&quot;: &quot;The zinc strip is named as the anode, negative, with oxidation written under it, and the copper strip as the cathode, positive, with reduction under it. Electrons circulate steadily along the wire from zinc to copper while ions drift the other way through the bridge, and the meter holds at 1.10 volts.&quot;, &quot;t&quot;: &quot;Watch both populations at once, because that is the thing to take away. The electrons go the long way round outside, anode to cathode; the ions go the short way through the bridge, the other way. Neither is the circuit on its own. And notice what is happening to the metal: the zinc strip is going into solution and the copper strip is being built up, which means a cell that has run for long enough is visibly a different object from the one you started with.&quot;}, {&quot;k&quot;: &quot;nobridge&quot;, &quot;name&quot;: &quot;Lift out the salt bridge&quot;, &quot;mode&quot;: &quot;dies&quot;, &quot;volts&quot;: 1.1, &quot;missing&quot;: &quot;bridge&quot;, &quot;lmetal&quot;: &quot;Zn&quot;, &quot;rmetal&quot;: &quot;Cu&quot;, &quot;lsol&quot;: &quot;Zn²⁺(aq)&quot;, &quot;rsol&quot;: &quot;Cu²⁺(aq)&quot;, &quot;lhalf&quot;: &quot;going positive · Zn²⁺ piling up&quot;, &quot;rhalf&quot;: &quot;going negative · Cu²⁺ used up&quot;, &quot;bridget&quot;: &quot;bridge removed&quot;, &quot;earrow&quot;: &quot;electrons: slowing&quot;, &quot;note&quot;: &quot;no ion path · no steady current&quot;, &quot;res&quot;: [&quot;the cell stops&quot;, &quot;meter falls to 0.00 V&quot;, &quot;charge has built up on both sides&quot;, &quot;the wire alone is not a circuit&quot;], &quot;alt&quot;: &quot;The bridge fades out of the drawing. The current runs for a moment and then slows and dies, the ions stop moving, and the meter falls from 1.10 volts to zero while the chip under each beaker reports the charge piling up.&quot;, &quot;t&quot;: &quot;This is the run to remember. Nothing is wrong with the chemistry: zinc still wants to give electrons away and copper(II) still wants them. The wire is still connected. But every electron that crosses leaves a positive ion behind on the left and removes one on the right, so the two halves charge up in opposite directions and push back until the flow stops. Within moments. The salt bridge is not an accessory — it is the second half of the circuit.&quot;}, {&quot;k&quot;: &quot;nowire&quot;, &quot;name&quot;: &quot;Disconnect the wire&quot;, &quot;mode&quot;: &quot;never&quot;, &quot;volts&quot;: null, &quot;wire&quot;: false, &quot;lmetal&quot;: &quot;Zn&quot;, &quot;rmetal&quot;: &quot;Cu&quot;, &quot;lsol&quot;: &quot;Zn²⁺(aq)&quot;, &quot;rsol&quot;: &quot;Cu²⁺(aq)&quot;, &quot;lhalf&quot;: &quot;ready, and going nowhere&quot;, &quot;rhalf&quot;: &quot;ready, and going nowhere&quot;, &quot;bridget&quot;: &quot;bridge in place · nothing to carry&quot;, &quot;earrow&quot;: &quot;no path for electrons&quot;, &quot;note&quot;: &quot;no electron path · no reaction&quot;, &quot;res&quot;: [&quot;nothing happens&quot;, &quot;meter reads 0.00 V&quot;, &quot;the bridge alone is not a circuit&quot;, &quot;both paths, or neither&quot;], &quot;alt&quot;: &quot;The wire carries nothing at all. The bridge is in place but nothing moves in it either, the meter reads zero, and neither electrode changes.&quot;, &quot;t&quot;: &quot;The mirror image, and the quieter of the two failures. Here the ion path is open and the chemistry is still willing, but the electrons have nowhere to go, so nothing goes anywhere — including the ions, which have nothing to balance. Note the difference between this run and the last one. Removing the bridge lets a current start and then kills it; removing the wire means it never starts. Both end at zero, and they fail in different ways.&quot;}, {&quot;k&quot;: &quot;notation&quot;, &quot;name&quot;: &quot;Read the notation against the bench&quot;, &quot;mode&quot;: &quot;notation&quot;, &quot;volts&quot;: 1.1, &quot;lmetal&quot;: &quot;Zn&quot;, &quot;rmetal&quot;: &quot;Cu&quot;, &quot;lsol&quot;: &quot;Zn²⁺(aq)&quot;, &quot;rsol&quot;: &quot;Cu²⁺(aq)&quot;, &quot;lhalf&quot;: &quot;Zn → Zn²⁺ + 2 e−&quot;, &quot;rhalf&quot;: &quot;Cu²⁺ + 2 e− → Cu&quot;, &quot;bridget&quot;: &quot;salt bridge · ions drift&quot;, &quot;earrow&quot;: &quot;electrons: anode → cathode&quot;, &quot;pieces&quot;: [[&quot;Zn(s)&quot;, &quot;Zn(s)&quot;, &quot;the anode itself · the solid metal strip&quot;, &quot;l&quot;], [&quot;Zn(s) |&quot;, &quot;the single bar&quot;, &quot;a boundary between solid and solution&quot;, &quot;l&quot;], [&quot;Zn(s) | Zn²⁺(aq)&quot;, &quot;Zn²⁺(aq)&quot;, &quot;the solution the anode stands in&quot;, &quot;l&quot;], [&quot;Zn(s) | Zn²⁺(aq) ‖&quot;, &quot;the double bar&quot;, &quot;the salt bridge&quot;, &quot;b&quot;], [&quot;Zn(s) | Zn²⁺(aq) ‖ Cu²⁺(aq)&quot;, &quot;Cu²⁺(aq)&quot;, &quot;the solution the cathode stands in&quot;, &quot;r&quot;], [&quot;Zn(s) | Zn²⁺(aq) ‖ Cu²⁺(aq) | Cu(s)&quot;, &quot;Cu(s)&quot;, &quot;the cathode · anode left, cathode right, always&quot;, &quot;r&quot;]], &quot;alt&quot;: &quot;The cell notation builds up one symbol at a time along the bottom of the bench, and as each symbol arrives the part of the apparatus it names brightens: first the zinc strip, then the boundary, then its solution, then the bridge, then the copper solution, then the copper strip.&quot;, &quot;t&quot;: &quot;Cell notation is not a code to decrypt. It is a map, written in the order the electrons travel, and once you have watched it assemble against the apparatus it stops being something to memorise. Left is always the anode, always oxidation, always where the electrons start. The double bar in the middle is the one symbol that is not a substance at all — it is the bridge, and a notation without it would be describing a cell that cannot run.&quot;}]"></div>
+      <div class="model" data-model="cell" data-label="Make It Run" data-scene="cellbench" data-restalt="The bench ready for work: a zinc strip in one beaker, a copper strip in the other, a meter between them, and nothing moving." data-done="Four stages, and the one worth carrying away is the one where it did not work. A cell is not a wire with chemistry at the ends; it is two circuits that have to run together — electrons the long way round outside, ions the short way through the bridge. Remove either and the other stops within moments. Everything else you did here — the names, the signs, the notation — is a way of writing that down." data-stages="[{&quot;k&quot;: &quot;build&quot;, &quot;kind&quot;: &quot;build&quot;, &quot;name&quot;: &quot;1 · Build it, and break it&quot;, &quot;lmetal&quot;: &quot;Zn&quot;, &quot;rmetal&quot;: &quot;Cu&quot;, &quot;lsol&quot;: &quot;Zn²⁺(aq)&quot;, &quot;rsol&quot;: &quot;Cu²⁺(aq)&quot;, &quot;lhalf&quot;: &quot;Zn → Zn²⁺ + 2 e−&quot;, &quot;rhalf&quot;: &quot;Cu²⁺ + 2 e− → Cu&quot;, &quot;volts&quot;: 1.1, &quot;brief&quot;: &quot;A zinc strip stands in a zinc solution and a copper strip in a copper(II) solution. The wire and the salt bridge are on the table. Fit what you like, close the switch, and read the meter. Your job is to see the cell do three different things.&quot;, &quot;goalhead&quot;: &quot;Collect all three:&quot;, &quot;neither&quot;: &quot;Nothing happens — and with both parts missing you cannot tell which one is to blame. Put one of them back and close the switch again.&quot;, &quot;neitherres&quot;: [&quot;nothing happens&quot;, &quot;meter reads 0.00 V&quot;, &quot;&quot;, &quot;two parts missing&quot;], &quot;alt&quot;: &quot;The complete cell running: electrons circulating along the wire from zinc to copper, ions drifting the other way through the bridge, and the meter steady at 1.10 volts.&quot;, &quot;goals&quot;: [{&quot;k&quot;: &quot;run&quot;, &quot;label&quot;: &quot;a cell that runs, with the meter holding steady&quot;, &quot;head&quot;: &quot;It runs. The meter holds at 1.10 V.&quot;, &quot;res&quot;: [&quot;the cell runs&quot;, &quot;meter steady at 1.10 V&quot;, &quot;zinc dissolving · copper plating&quot;, &quot;both paths open&quot;], &quot;t&quot;: &quot;Watch both populations at once, because that is the thing to take away. The electrons go the long way round outside; the ions go the short way through the bridge, the other way. Neither is the circuit on its own. And notice what is happening to the metal: the zinc strip is going into solution and the copper strip is being built up, so a cell that has run for long enough is visibly a different object from the one you started with.&quot;}, {&quot;k&quot;: &quot;dies&quot;, &quot;label&quot;: &quot;a cell that starts, then dies&quot;, &quot;head&quot;: &quot;It started, and then it died. The meter fell to zero.&quot;, &quot;res&quot;: [&quot;the cell stops&quot;, &quot;meter falls to 0.00 V&quot;, &quot;charge has built up on both sides&quot;, &quot;the wire alone is not a circuit&quot;], &quot;t&quot;: &quot;This is the one to remember. Nothing is wrong with the chemistry: zinc still wants to give electrons away and copper(II) still wants them. The wire is connected. But every electron that crosses leaves a positive ion behind on the left and removes one on the right, so the two halves charge up in opposite directions and push back until the flow stops. Within moments. The salt bridge is not an accessory — it is the second half of the circuit.&quot;}, {&quot;k&quot;: &quot;never&quot;, &quot;label&quot;: &quot;a cell that never starts at all&quot;, &quot;head&quot;: &quot;Nothing. The meter never moved.&quot;, &quot;res&quot;: [&quot;nothing happens&quot;, &quot;meter reads 0.00 V&quot;, &quot;the bridge alone is not a circuit&quot;, &quot;both paths, or neither&quot;], &quot;t&quot;: &quot;The mirror image, and the quieter of the two failures. The ion path is open and the chemistry is still willing, but the electrons have nowhere to go, so nothing goes anywhere — including the ions, which have nothing to balance. Note the difference: without the bridge a current starts and then dies; without the wire it never starts. Both end at zero, and they fail in different ways.&quot;}]}, {&quot;k&quot;: &quot;fault&quot;, &quot;kind&quot;: &quot;fault&quot;, &quot;name&quot;: &quot;2 · Find the fault&quot;, &quot;lmetal&quot;: &quot;Zn&quot;, &quot;rmetal&quot;: &quot;Cu&quot;, &quot;lsol&quot;: &quot;Zn²⁺(aq)&quot;, &quot;rsol&quot;: &quot;Cu²⁺(aq)&quot;, &quot;lhalf&quot;: &quot;Zn → Zn²⁺ + 2 e−&quot;, &quot;rhalf&quot;: &quot;Cu²⁺ + 2 e− → Cu&quot;, &quot;volts&quot;: 1.1, &quot;brief&quot;: &quot;Now the same thing backwards. A cell has been built under a cloth, and all you get is what the meter did when the switch was closed. From that alone, say what is missing.&quot;, &quot;ask&quot;: &quot;What is missing from this cell?&quot;, &quot;opts&quot;: [[&quot;bridge&quot;, &quot;The salt bridge&quot;], [&quot;wire&quot;, &quot;The wire&quot;], [&quot;none&quot;, &quot;Nothing: it is complete&quot;]], &quot;alt&quot;: &quot;The cloth is off and the fault is showing: the missing part is faded out, and the meter reads zero.&quot;, &quot;cases&quot;: [{&quot;k&quot;: &quot;b&quot;, &quot;ans&quot;: &quot;bridge&quot;, &quot;log&quot;: [&quot;1.10 V&quot;, &quot;falling&quot;, &quot;0.00 V&quot;], &quot;hint&quot;: &quot;Look at the first reading. A current did start. Which path must have been there for that to happen?&quot;, &quot;hint2&quot;: &quot;The electrons had a way round, so the wire is there. What stops a current that has already started?&quot;, &quot;t&quot;: &quot;The reading jumped up and then fell, so the electrons had their path and something else gave out: charge piled up in the two half-cells with no ions to cancel it. That is the missing bridge.&quot;}, {&quot;k&quot;: &quot;w&quot;, &quot;ans&quot;: &quot;wire&quot;, &quot;log&quot;: [&quot;0.00 V&quot;, &quot;0.00 V&quot;, &quot;0.00 V&quot;], &quot;hint&quot;: &quot;The meter never moved at all. A complete cell would read something. What has to be there for a current even to start?&quot;, &quot;hint2&quot;: &quot;Without the bridge a current starts and then dies. This one never started.&quot;, &quot;t&quot;: &quot;Never a flicker. With no wire the electrons have no route from zinc to copper, so nothing begins, bridge or no bridge.&quot;}]}, {&quot;k&quot;: &quot;roles&quot;, &quot;kind&quot;: &quot;quiz&quot;, &quot;name&quot;: &quot;3 · Name what is happening&quot;, &quot;lmetal&quot;: &quot;Zn&quot;, &quot;rmetal&quot;: &quot;Cu&quot;, &quot;lsol&quot;: &quot;Zn²⁺(aq)&quot;, &quot;rsol&quot;: &quot;Cu²⁺(aq)&quot;, &quot;lhalf&quot;: &quot;Zn → Zn²⁺ + 2 e−&quot;, &quot;rhalf&quot;: &quot;Cu²⁺ + 2 e− → Cu&quot;, &quot;volts&quot;: 1.1, &quot;brief&quot;: &quot;The cell is complete and the meter reads 1.10 V. Five calls, and each one you get right is written onto the bench.&quot;, &quot;alt&quot;: &quot;The running cell fully labelled: zinc as the anode, oxidation, negative; copper as the cathode, reduction, positive; electrons travelling from anode to cathode.&quot;, &quot;qs&quot;: [{&quot;q&quot;: &quot;Zinc atoms are giving up electrons and going into solution as Zn²⁺. What does that make the zinc strip?&quot;, &quot;opts&quot;: [[&quot;The anode&quot;, 1], [&quot;The cathode&quot;, 0]], &quot;lit&quot;: &quot;name&quot;, &quot;hint&quot;: &quot;An electrode is named for the chemistry happening at it. Which word goes with giving electrons up?&quot;, &quot;why&quot;: &quot;The anode. Electrodes are named for the chemistry at them, not for where they sit.&quot;}, {&quot;q&quot;: &quot;Which change happens at the anode?&quot;, &quot;opts&quot;: [[&quot;Oxidation&quot;, 1], [&quot;Reduction&quot;, 0]], &quot;lit&quot;: &quot;ox&quot;, &quot;hint&quot;: &quot;An Ox, Red Cat.&quot;, &quot;why&quot;: &quot;Oxidation at the anode, reduction at the cathode: An Ox, Red Cat.&quot;}, {&quot;q&quot;: &quot;In a galvanic cell, which terminal is the anode?&quot;, &quot;opts&quot;: [[&quot;Negative (−)&quot;, 1], [&quot;Positive (+)&quot;, 0]], &quot;lit&quot;: &quot;sign&quot;, &quot;hint&quot;: &quot;The anode produces electrons and pushes them out into the wire. What charge do electrons carry?&quot;, &quot;why&quot;: &quot;Negative. The anode makes electrons and pushes them out; the cathode pulls them in, so it is positive.&quot;}, {&quot;q&quot;: &quot;Which way do the electrons travel through the wire?&quot;, &quot;opts&quot;: [[&quot;From zinc to copper&quot;, 1], [&quot;From copper to zinc&quot;, 0]], &quot;lit&quot;: &quot;flow&quot;, &quot;hint&quot;: &quot;They are made at one electrode and used up at the other. Where are they made?&quot;, &quot;why&quot;: &quot;Anode to cathode, zinc to copper: made at one, used up at the other, so it is the only direction open to them.&quot;}, {&quot;q&quot;: &quot;Leave the cell running for a long time. What happens to the copper strip?&quot;, &quot;opts&quot;: [[&quot;It gets heavier&quot;, 1], [&quot;It dissolves away&quot;, 0], [&quot;Nothing: it is only a contact&quot;, 0]], &quot;lit&quot;: &quot;half&quot;, &quot;hint&quot;: &quot;Read the half-reaction at the cathode: copper(II) ions take up electrons. What do they become?&quot;, &quot;why&quot;: &quot;It gets heavier. Copper(II) ions take up electrons and plate out as copper metal, while the zinc strip dissolves.&quot;}], &quot;t&quot;: &quot;Every label on that bench is now one you put there. Notice they are not five separate facts: the zinc gives up electrons, so it is the anode, so oxidation happens there, so it is the negative terminal, so the electrons leave from it. One idea, said five ways.&quot;}, {&quot;k&quot;: &quot;note&quot;, &quot;kind&quot;: &quot;tiles&quot;, &quot;name&quot;: &quot;4 · Write it down&quot;, &quot;lmetal&quot;: &quot;Zn&quot;, &quot;rmetal&quot;: &quot;Cu&quot;, &quot;lsol&quot;: &quot;Zn²⁺(aq)&quot;, &quot;rsol&quot;: &quot;Cu²⁺(aq)&quot;, &quot;lhalf&quot;: &quot;Zn → Zn²⁺ + 2 e−&quot;, &quot;rhalf&quot;: &quot;Cu²⁺ + 2 e− → Cu&quot;, &quot;volts&quot;: 1.1, &quot;brief&quot;: &quot;Chemists write this whole apparatus on one line. Build that line from the tiles, left to right, in the order the electrons travel. Each tile you place lights the part of the bench it stands for.&quot;, &quot;ask&quot;: &quot;Tap the tiles in order to write the cell notation.&quot;, &quot;hint2&quot;: &quot;Anode on the left, cathode on the right, and work inwards to the bridge.&quot;, &quot;alt&quot;: &quot;The complete cell with its notation written along the bottom of the bench: zinc solid, single bar, zinc ion solution, double bar, copper(II) ion solution, single bar, copper solid.&quot;, &quot;pieces&quot;: [[&quot;Zn(s)&quot;, &quot;Zn(s)&quot;, &quot;the anode itself · the solid metal strip&quot;, &quot;l&quot;, &quot;Start where the electrons start: with the anode itself, the solid metal.&quot;], [&quot;|&quot;, &quot;the single bar&quot;, &quot;a boundary between solid and solution&quot;, &quot;l&quot;, &quot;You have just written a solid, and next comes the solution it stands in. What marks a boundary between two phases?&quot;], [&quot;Zn²⁺(aq)&quot;, &quot;Zn²⁺(aq)&quot;, &quot;the solution the anode stands in&quot;, &quot;l&quot;, &quot;Still on the anode&#x27;s side: what is the zinc strip standing in?&quot;], [&quot;‖&quot;, &quot;the double bar&quot;, &quot;the salt bridge&quot;, &quot;b&quot;, &quot;The anode&#x27;s half-cell is finished. What joins it to the other one?&quot;], [&quot;Cu²⁺(aq)&quot;, &quot;Cu²⁺(aq)&quot;, &quot;the solution the cathode stands in&quot;, &quot;r&quot;, &quot;You have crossed the bridge. On this side the solution comes first and the metal last.&quot;], [&quot;|&quot;, &quot;the single bar&quot;, &quot;a boundary between solution and solid&quot;, &quot;r&quot;, &quot;Solution, then solid: another phase boundary.&quot;], [&quot;Cu(s)&quot;, &quot;Cu(s)&quot;, &quot;the cathode · anode left, cathode right, always&quot;, &quot;r&quot;, &quot;Only one thing is left: the electrode the electrons arrive at.&quot;]], &quot;t&quot;: &quot;Cell notation is not a code to decrypt. It is a map, written in the order the electrons travel. Left is always the anode, always oxidation, always where the electrons start. The double bar in the middle is the one symbol that is not a substance at all — it is the bridge, and a notation without it would be describing a cell that cannot run.&quot;}]"></div>
+      <p class="muted">A drawn model, not to scale. Your results stay in this browser and are not graded.</p>
       <h2 id="sec-sort">Sort · which path carries what?</h2>
       <p>Eight statements. Put each one with the part it belongs to. Two of them are about something that is not a path at all.</p>
       <div class="sort card" data-done="If any of those felt like a coin toss, it is almost certainly one of the sign items. Here is the test that settles them: the sign is about what the terminal does to the WIRE. The anode pushes electrons out, so to the wire it is negative — whatever is going on in the solution beside it."><div class="pool"><button class="token" data-a="wire">Carries electrons from the anode to the cathode</button><button class="token" data-a="wire">This flow of charge is the electric current</button><button class="token" data-a="bridge">Carries ions between the half-cells</button><button class="token" data-a="bridge">Keeps each half-cell electrically neutral</button><button class="token" data-a="wire">Remove it and the current never starts</button><button class="token" data-a="bridge">Remove it and the current starts, then dies</button><button class="token" data-a="anode">Oxidation happens here; the negative terminal</button><button class="token" data-a="cathode">Reduction happens here; the positive terminal</button></div><div class="buckets"><button class="bucket" data-b="wire"><span class="bname">The external wire</span></button><button class="bucket" data-b="bridge"><span class="bname">The salt bridge</span></button><button class="bucket" data-b="anode"><span class="bname">The anode</span></button><button class="bucket" data-b="cathode"><span class="bname">The cathode</span></button></div><div class="fb" aria-live="polite"></div><div class="actions"><button class="btn make sort-check">Check my sort</button><button class="reset sort-reset">Start over</button></div></div>
@@ -1894,47 +2054,41 @@ window.LessonIntro.dests.longway = function (ctx, p, t, k) {
 
 </script>
 <script>
-/* ---- Lesson 8.02 model · cell (the shared electrochemical bench, run four times):
-       <div class="model" data-model="cell" data-label="…" data-scene="cellbench" data-cases='[…]'
+/* ---- Lesson 8.02 model · cell, as a game: "Make It Run" (the shared electrochemical bench):
+       <div class="model" data-model="cell" data-label="…" data-scene="cellbench" data-stages='[…]'
             data-restalt="…" data-done="…"></div>
 
-   THE CURRENT IS A LOOP, NOT A GESTURE. Every other model in this course so far animates a
-   one-way journey: a drop falls, a marker travels, a curve is drawn. A cell does not do that. It
-   runs, and it keeps running, and the thing a student has to end up believing is that the
-   electrons in the wire and the ions in the bridge are two halves of one circuit that go round
-   together. So the dots here CYCLE -- a phase that advances while the current is on, with seven
-   electrons spaced evenly along the wire and six ions along the bridge -- and the amplitude of
-   that cycling is the current.
+   WHAT CHANGED, AND WHY. The first version ran the bench four times FOR the student: pick a
+   set-up, press a button, watch, read. Here the student has the parts in their hands.
 
-   That design choice is what makes the second and third runs possible, and they are the two the
-   lesson is really about:
+     1 · BUILD IT, AND BREAK IT. The wire and the salt bridge start on the table. The student
+         fits them, closes the switch and collects three outcomes: a cell that runs, one that
+         starts and dies (no bridge), one that never starts (no wire). The two failures are the
+         lesson, so the game asks for them rather than treating them as mistakes.
+     2 · FIND THE FAULT. The bench goes under a cloth and only the meter can be read. From how
+         the reading behaved, say which part is missing. This is stage 1 run backwards.
+     3 · NAME WHAT IS HAPPENING. Five quick calls on the running cell -- anode or cathode, which
+         change, which sign, which way the electrons go, what happens to the copper -- and each
+         right call lights that label on the bench.
+     4 · WRITE IT DOWN. Build the cell notation from tiles, in order; each tile lights the part
+         of the apparatus it names. Cell notation is a map, and it is assembled next to the
+         territory.
 
-       salt bridge removed  -> the current starts, falters and dies within a second
-       wire removed         -> the current never starts at all
+   THE CURRENT IS STILL A LOOP. Seven electrons cycle along the wire and six ions along the
+   bridge, and the amplitude of that cycling is the current, so a current can be watched dying.
+   A dot's position is asked of the path the scene publishes in data-geo, never measured off the
+   drawing.
 
-   A model that drew a static arrow labelled "electron flow" could not show either. The source
-   says plainly that "both paths are needed, or the current stops", and a reader who has watched
-   a current die because the ion path was taken away does not have to take that on trust.
+   THE SCENE IS SHARED with 8.03 and 8.04 and is not changed. Two things are done to this
+   model's own CLONE of it: the two wire paths are found by their stroke width and faded when
+   the wire is disconnected, and the stage is dimmed by CSS while the bench is "under a cloth".
 
-   WHERE A DOT IS, ASKED OF A PUBLISHED PATH. The scene carries the wire and the bridge in
-   data-geo as point lists, and ptAt() walks them by arc length. Nothing is measured off the
-   drawing with getBBox(), which inside a subtree that is not being rendered returns a box of all
-   zeros without throwing -- the fault that froze a marker in Lesson 7.08 for a whole lesson.
+   HINTS, THEN THE ANSWER. A wrong call gets a hint; where a question has enough options for a
+   third try, the third miss shows the answer with its reason (the course builder's rule from
+   Lesson 7.12).
 
-   ONE RUN, IN THE SOURCE'S OWN ORDER:
-
-       0.00 - 0.12   the two electrodes and their solutions are named
-       0.10 - 0.26   the role chips: anode or cathode, oxidation or reduction, the sign
-       0.22 - 0.34   what is missing, if anything, is struck through and said
-       0.28 - 0.74   the current runs -- electrons round the wire, ions through the bridge
-       0.58 - 0.76   and on the broken runs, it dies
-       0.74 - 0.88   the meter settles on its final reading
-       0.86 - 1.00   the cell notation, and the verdict
-
-   The fourth run, "notation", spends the whole of that last stretch instead: the notation is
-   written one symbol at a time and the part of the bench each symbol names lights up as it
-   arrives. Cell notation is a map of the apparatus, and a map is worth reading next to the
-   territory rather than underneath it.
+   ROBUSTNESS. One setInterval drives every animation, so a throttled frame cannot leave a run
+   half-finished. All data keys are lowercase.
    ---- */
 (function () {
   function h(tag, cls, text) {
@@ -2008,9 +2162,9 @@ window.LessonIntro.dests.longway = function (ctx, p, t, k) {
   }
 
   document.querySelectorAll('.model[data-model="cell"]').forEach(function (root) {
-    var cases;
-    try { cases = JSON.parse(root.dataset.cases || '[]'); } catch (e) { return; }
-    if (!cases.length) return;
+    var stages;
+    try { stages = JSON.parse(root.dataset.stages || '[]'); } catch (e) { return; }
+    if (!stages.length) return;
 
     var scene = cloneScene(root.dataset.scene || 'cellbench');
     if (!scene) return;
@@ -2021,53 +2175,109 @@ window.LessonIntro.dests.longway = function (ctx, p, t, k) {
       if (raw) geo = JSON.parse(raw);
     } catch (e) { geo = FALLBACK; }
 
-    var top = h('div', 'mtop');
-    top.appendChild(h('span', 'mlabel', root.dataset.label || 'Run the cell'));
-    var cnt = h('span', 'mcount');
-    top.appendChild(cnt);
+    function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
+    function btn(cls, text) { var b = h('button', cls, text); b.type = 'button'; return b; }
+    function pips(n) { var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '●' : '○'; return s; }
+    function shuffle(a) {
+      a = a.slice();
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
 
-    var picks = h('div', 'mpicks');
-    var stage = h('div', 'mstage');
-    stage.appendChild(scene.svg);
-
-    var nav = h('div', 'mnav');
-    var go = h('button', 'btn make', 'Close the circuit');
-    go.type = 'button';
-    nav.appendChild(go);
-    var back = h('button', 'btn ghost', 'Reset the bench');
-    back.type = 'button';
-    nav.appendChild(back);
-
-    var out = h('div', 'mverdict');
-    out.setAttribute('aria-live', 'polite');
-    var done = h('div', 'mdone');
-    done.hidden = true;
-
-    [top, picks, stage, nav, out, done].forEach(function (x) { root.appendChild(x); });
-
-    var state = { pick: null, tried: {}, raf: 0, watch: 0, settled: true };
-
-    cases.forEach(function (it) {
-      var b = h('button', 'mpick', it.name);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () {
-        state.pick = it;
-        picks.querySelectorAll('.mpick').forEach(function (x) {
-          x.classList.toggle('on', x === b);
-          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-        });
-        out.className = 'mverdict';
-        out.textContent = 'Ready. Watch the wire and the bridge together, not one at a time.';
-      });
-      picks.appendChild(b);
+    /* the two wire paths in this clone: the only strokes of that width with no fill */
+    var wires = Array.prototype.filter.call(scene.svg.querySelectorAll('path[stroke-width="2.4"]'), function (p) {
+      var d = p.getAttribute('d') || '';
+      return d.indexOf(geo.wire[1].join(' ')) >= 0 || d.indexOf(geo.wire[geo.wire.length - 2].join(' ')) >= 0;
     });
 
-    /* ---- the two travelling populations ------------------------------------------------- */
-    /* THE ELECTRONS GO ROUND, so their position is (phase + i/N) wrapped, not a one-way
-       interpolation. amp is the current: 0 is a dead cell and 1 is a running one, and the
-       broken runs ramp it back down to 0 rather than switching it off, because a current that
-       vanished between two frames would read as a drawing error rather than as a cell dying. */
+    /* ---- the page ------------------------------------------------------------------------- */
+    var top = h('div', 'mtop');
+    top.appendChild(h('span', 'mlabel', root.dataset.label || 'Make It Run'));
+    var cnt = h('span', 'mcount');
+    top.appendChild(cnt);
+    var picks = h('div', 'mpicks');
+    var brief = h('p', 'mr-brief');
+    var stage = h('div', 'mstage');
+    stage.appendChild(scene.svg);
+    var cloth = h('div', 'mr-cloth', 'The bench is under a cloth. Only the meter can be read.');
+    cloth.hidden = true;
+    stage.appendChild(cloth);
+    var panel = h('div', 'mr-panel');
+    var hint = h('div', 'mhint mr-hint');
+    hint.setAttribute('aria-live', 'polite');
+    var out = h('div', 'mverdict');
+    out.setAttribute('aria-live', 'polite');
+    var after = h('div', 'mnav mr-after');
+    after.hidden = true;
+    var bAgain = btn('btn ghost', 'Play this stage again');
+    var bNext = btn('btn make', 'Next stage');
+    after.appendChild(bAgain);
+    after.appendChild(bNext);
+    var done = h('div', 'mdone');
+    done.hidden = true;
+    [top, picks, brief, stage, panel, hint, out, after, done].forEach(function (x) { root.appendChild(x); });
+
+    var best = {};
+    try { best = JSON.parse(load('cell:best') || '{}') || {}; } catch (e) { best = {}; }
+    var state = { i: 0, st: null, misses: 0, wire: true, bridge: true,
+                  flow: null, role: {}, timers: [] };
+
+    function paintPicks() {
+      Array.prototype.forEach.call(picks.children, function (b, i) {
+        var s = stages[i], n = best[s.k] || 0;
+        b.classList.toggle('on', i === state.i);
+        b.setAttribute('aria-pressed', i === state.i ? 'true' : 'false');
+        b.lastChild.textContent = n ? (s.kind === 'build' ? '✓' : pips(n)) : '';
+        b.lastChild.setAttribute('aria-label', n ? (s.kind === 'build' ? 'done' : n + ' of 3') : '');
+      });
+      var c = stages.filter(function (s) { return best[s.k]; }).length;
+      cnt.textContent = 'Stages done ' + c + ' of ' + stages.length;
+      if (c === stages.length && root.dataset.done) {
+        done.textContent = root.dataset.done;
+        done.hidden = false;
+        save('cell:done', '1');
+      }
+    }
+    stages.forEach(function (s, i) {
+      var b = btn('mpick', '');
+      b.appendChild(h('span', 'mr-pname', s.name));
+      b.appendChild(h('span', 'mr-pips', ''));
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { loadStage(i); });
+      picks.appendChild(b);
+    });
+    function win(k, tick) {
+      var n = tick ? 3 : (state.misses === 0 ? 3 : (state.misses <= 2 ? 2 : 1));
+      if (!best[k] || n > best[k]) { best[k] = n; save('cell:best', JSON.stringify(best)); }
+      paintPicks();
+      return n;
+    }
+    function later(ms, fn) {
+      if (still) { fn(); return; }
+      state.timers.push(setTimeout(fn, ms));
+    }
+    function showOut(cls, n, text, teach) {
+      out.className = 'mverdict ' + (cls || '');
+      out.textContent = '';
+      if (!text && !teach) return;
+      var p = h('p', 'mr-score');
+      if (n) {
+        var pp = h('span', 'mr-pips big', pips(n));
+        pp.setAttribute('aria-label', n + ' of 3');
+        p.appendChild(pp);
+        p.appendChild(document.createTextNode(' '));
+      }
+      p.appendChild(document.createTextNode(text || ''));
+      out.appendChild(p);
+      if (teach) out.appendChild(h('p', 'mr-teach', teach));
+    }
+    function finish(alt) {
+      bNext.hidden = state.i >= stages.length - 1;
+      after.hidden = false;
+      scene.svg.setAttribute('aria-label', alt || 'The bench after the stage.');
+    }
+
+    /* ---- the bench ------------------------------------------------------------------------- */
     function setFlow(amp, phase) {
       var g = scene.layer('sc-eflow');
       if (!g) return;
@@ -2076,16 +2286,14 @@ window.LessonIntro.dests.longway = function (ctx, p, t, k) {
       for (var i = 0; i < 7; i++) {
         var d = scene.layer('sc-ef' + i);
         if (!d) continue;
-        var u = (phase + i / 7) % 1;
-        var p = ptAt(geo.wire, u);
+        var p = ptAt(geo.wire, (phase + i / 7) % 1);
         d.setAttribute('cx', p[0].toFixed(1));
         d.setAttribute('cy', p[1].toFixed(1));
         d.setAttribute('opacity', (0.95 * amp).toFixed(2));
       }
     }
-    /* The ions travel the bridge in the opposite sense to the electrons, because they do: the
-       negative ions drift towards the half-cell that is going positive. Drawing them both left
-       to right would quietly teach that the circuit is a conveyor belt. */
+    /* The ions travel the bridge in the opposite sense to the electrons, so the circuit does
+       not read as a conveyor belt. */
     function setIons(amp, phase) {
       var g = scene.layer('sc-ions');
       if (!g) return;
@@ -2094,24 +2302,12 @@ window.LessonIntro.dests.longway = function (ctx, p, t, k) {
       for (var i = 0; i < 6; i++) {
         var d = scene.layer('sc-ion' + i);
         if (!d) continue;
-        var u = 1 - ((phase * 0.8 + i / 6) % 1);
-        var p = ptAt(geo.bridge, u);
+        var p = ptAt(geo.bridge, 1 - ((phase * 0.8 + i / 6) % 1));
         d.setAttribute('cx', p[0].toFixed(1));
         d.setAttribute('cy', p[1].toFixed(1));
         d.setAttribute('opacity', (0.9 * amp).toFixed(2));
       }
     }
-
-    function setRole(side, title, sub, half, col, vis) {
-      var g = scene.layer('sc-' + side + 'role');
-      if (!g) return;
-      if (!vis) { op(g, 0); return; }
-      op(g, 1);
-      txt(scene.layer('sc-' + side + 'role-t'), title || DASH);
-      txt(scene.layer('sc-' + side + 'role-s'), sub || '');
-      txt(scene.layer('sc-' + side + 'role-h'), half || '');
-    }
-
     function setGlow(side, col, v) {
       var g = scene.layer('sc-el-' + side + '-glow');
       if (!g) return;
@@ -2119,7 +2315,6 @@ window.LessonIntro.dests.longway = function (ctx, p, t, k) {
       if (r && col) r.setAttribute('fill', col);
       op(g, v);
     }
-
     function setRes(lines) {
       var g = scene.layer('sc-res');
       if (!g) return;
@@ -2127,176 +2322,344 @@ window.LessonIntro.dests.longway = function (ctx, p, t, k) {
       op(g, 1);
       for (var i = 0; i < 4; i++) txt(scene.layer('sc-res' + i), lines[i] || '');
     }
-
-    /* EVERY RUN STARTS FROM A BLANK BENCH, not from wherever the last one stopped.
-       Driving the four runs in order found two faults that this fixes. The bridge, faded out by
-       the broken run, stayed faded through the next one -- so a cell with its bridge in place
-       was drawn as though it had none. And for the first two seconds of any run the PREVIOUS
-       run's chips were still showing, because the chips are only written when their beat lands.
-       Both are invisible if a model is ever only clicked once. */
-    function clearBoard() {
-      setFlow(0, 0); setIons(0, 0);
-      setRole('l', null, null, null, null, false);
-      setRole('r', null, null, null, null, false);
-      setGlow('l', null, 0); setGlow('r', null, 0);
-      setRes(null);
-      ['sc-earrow', 'sc-note'].forEach(function (id) { op(scene.layer(id), 0); });
-      ['sc-el-l-name', 'sc-el-r-name', 'sc-beak-l-sol', 'sc-beak-r-sol',
-       'sc-bridge-t', 'sc-meter-t', 'sc-note-t', 'sc-earrow-t'].forEach(function (id) {
-        txt(scene.layer(id), DASH);
-      });
-      ['sc-lrole-t', 'sc-lrole-s', 'sc-lrole-h', 'sc-rrole-t', 'sc-rrole-s', 'sc-rrole-h',
-       'sc-res0', 'sc-res1', 'sc-res2', 'sc-res3'].forEach(function (id) {
-        txt(scene.layer(id), '');
-      });
-      txt(scene.layer('sc-meter-k'), 'VOLTMETER');
-      /* the bridge is part of the apparatus, so a run that removed it must put it back --
-         the opacity, not just the caption */
+    function setNote(s) {
+      txt(scene.layer('sc-note-t'), s || DASH);
+      op(scene.layer('sc-note'), s ? 1 : 0);
+    }
+    function setParts(wire, bridge) {
+      state.wire = wire; state.bridge = bridge;
+      wires.forEach(function (p) { p.setAttribute('opacity', wire ? 0.75 : 0.1); p.setAttribute('stroke-dasharray', wire ? 'none' : '5 9'); });
       var b = scene.layer('sg-bridge');
-      if (b) { b.style.display = 'inline'; b.setAttribute('opacity', 1); }
+      if (b) { b.style.display = 'inline'; b.setAttribute('opacity', bridge ? 1 : 0.12); }
+      txt(scene.layer('sc-bridge-t'), bridge ? 'salt bridge' : 'no salt bridge');
+    }
+    /* The role chips are filled in a line at a time as stage 3 earns them. */
+    function paintRoles() {
+      var r = state.role, any = r.name || r.ox || r.sign || r.half;
+      ['l', 'r'].forEach(function (side) {
+        var L = side === 'l', g = scene.layer('sc-' + side + 'role');
+        if (!g) return;
+        if (!any) { op(g, 0); return; }
+        op(g, 1);
+        txt(scene.layer('sc-' + side + 'role-t'), r.name ? (L ? 'ANODE' : 'CATHODE') : DASH);
+        var sub = [];
+        if (r.ox) sub.push(L ? 'oxidation' : 'reduction');
+        if (r.sign) sub.push(L ? 'negative' : 'positive');
+        txt(scene.layer('sc-' + side + 'role-s'), sub.join(' · '));
+        txt(scene.layer('sc-' + side + 'role-h'), r.half ? (L ? state.st.lhalf : state.st.rhalf) : '');
+      });
+      setGlow('l', WARM, r.name ? 0.9 : 0);
+      setGlow('r', COOL, r.name ? 0.9 : 0);
+    }
+    function arrow(s) {
+      txt(scene.layer('sc-earrow-t'), s || DASH);
+      op(scene.layer('sc-earrow'), s ? 1 : 0);
+    }
+    function meter(s) { txt(scene.layer('sc-meter-t'), s || DASH); }
+
+    function clearBoard() {
+      state.timers.forEach(clearTimeout);
+      state.timers = [];
+      state.flow = null;
+      state.role = {};
+      setFlow(0, 0); setIons(0, 0);
+      paintRoles();
+      setRes(null);
+      setNote('');
+      arrow('');
+      meter('');
+      txt(scene.layer('sc-meter-k'), 'VOLTMETER');
+      var st = state.st || {};
+      txt(scene.layer('sc-el-l-name'), st.lmetal || DASH);
+      txt(scene.layer('sc-el-r-name'), st.rmetal || DASH);
+      txt(scene.layer('sc-beak-l-sol'), st.lsol || DASH);
+      txt(scene.layer('sc-beak-r-sol'), st.rsol || DASH);
+      setParts(true, true);
+      stage.classList.remove('covered');
+      cloth.hidden = true;
     }
 
-    function rest() {
-      if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
-      if (state.watch) { clearTimeout(state.watch); state.watch = 0; }
-      state.settled = true;
-      clearBoard();
-      scene.svg.setAttribute('aria-label', root.dataset.restalt
-        || 'The bench as it was, with both electrodes blank and the meter showing nothing.');
+    /* THE ONE CLOCK. state.flow says what the current is doing; this draws it.
+         run    the current comes up and stays
+         dies   it comes up, falters and falls to nothing
+         never  it does not start */
+    function ampAt(f, ms) {
+      if (f.mode === 'never') return 0;
+      var up = clamp(ms / 600, 0, 1);
+      if (f.mode === 'dies') return up * (1 - ease(clamp((ms - 1300) / 1500, 0, 1)));
+      return up;
     }
-
-    function run() {
-      if (!state.pick) {
-        out.className = 'mverdict bad';
-        out.textContent = 'Choose a set-up first, then close the circuit.';
-        return;
+    setInterval(function () {
+      var f = state.flow;
+      if (!f) return;
+      var ms = still ? 1e6 : Date.now() - f.t0;
+      var amp = ampAt(f, ms), phase = still ? 0 : (ms / 2600) % 1;
+      setFlow(f.wire ? amp : 0, phase);
+      setIons(f.bridge ? amp : 0, phase);
+      if (f.volts != null && !f.quiet) meter((f.volts * amp).toFixed(2) + ' V');
+      var end = f.mode === 'dies' ? 2900 : (f.mode === 'run' ? 1300 : 700);
+      if (!f.settled && ms >= end) {
+        f.settled = true;
+        if (f.mode !== 'run') meter('0.00 V');
+        if (f.done) f.done();
       }
-      var it = state.pick, t0 = null, DUR = 6400;
-      clearBoard();
-      go.disabled = true;
-      state.settled = false;
-      out.className = 'mverdict';
-      out.textContent = '';
-      if (state.raf) cancelAnimationFrame(state.raf);
+    }, 40);
+    function start(mode, opts) {
+      opts = opts || {};
+      state.flow = { mode: mode, t0: Date.now() - (opts.warm ? 5000 : 0), wire: state.wire, bridge: state.bridge,
+                     volts: state.st.volts, done: opts.done, quiet: opts.quiet, settled: false };
+    }
+    function modeOf(wire, bridge) { return !wire ? 'never' : (bridge ? 'run' : 'dies'); }
 
-      function step(now) {
-        if (t0 === null) t0 = now;
-        var ms = now - t0;
-        var p = still ? 1 : Math.min(1, ms / DUR);
-        var e = ease(p);
-
-        /* 1 · what each electrode is, and what it is standing in */
-        var b1 = seg(e, 0.00, 0.12);
-        txt(scene.layer('sc-el-l-name'), b1 > 0.3 ? it.lmetal : DASH);
-        txt(scene.layer('sc-el-r-name'), b1 > 0.3 ? it.rmetal : DASH);
-        txt(scene.layer('sc-beak-l-sol'), b1 > 0.3 ? it.lsol : DASH);
-        txt(scene.layer('sc-beak-r-sol'), b1 > 0.3 ? it.rsol : DASH);
-
-        /* 2 · the roles, with the sign on its own line */
-        var b2 = seg(e, 0.10, 0.26);
-        if (b2 > 0.3) {
-          setRole('l', 'ANODE', 'oxidation · negative', it.lhalf, WARM, true);
-          setRole('r', 'CATHODE', 'reduction · positive', it.rhalf, COOL, true);
-          setGlow('l', WARM, 0.9 * b2);
-          setGlow('r', COOL, 0.9 * b2);
-        }
-
-        /* 3 · what has been taken away, if anything */
-        var b3 = seg(e, 0.22, 0.34);
-        if (it.missing === 'bridge') {
-          var bg = scene.layer('sg-bridge');
-          if (bg) { bg.style.display = 'inline'; bg.setAttribute('opacity', (1 - 0.82 * b3).toFixed(2)); }
-        }
-        if (b3 > 0.3) txt(scene.layer('sc-bridge-t'), it.bridget || DASH);
-
-        /* 4 · the current. phase advances in REAL time, not in p, so the dots keep their speed
-               whatever the run's duration is and a reader comparing two runs is comparing
-               currents rather than frame rates. */
-        var phase = (ms / 2600) % 1;
-        var amp;
-        if (it.mode === 'dies') {
-          amp = seg(e, 0.28, 0.42) * (1 - seg(e, 0.52, 0.72));
-        } else if (it.mode === 'never') {
-          amp = 0;
-        } else {
-          amp = seg(e, 0.28, 0.44);
-        }
-        setFlow(it.wire === false ? 0 : amp, phase);
-        setIons(it.missing === 'bridge' ? amp * (1 - seg(e, 0.44, 0.60)) : amp, phase);
-        op(scene.layer('sc-earrow'), seg(e, 0.30, 0.44));
-        txt(scene.layer('sc-earrow-t'), it.earrow || DASH);
-
-        /* 5 · the meter, which follows the current rather than being told */
-        var mb = seg(e, 0.30, 0.46);
-        if (mb > 0.2) {
-          var shown = (it.volts == null) ? null : it.volts * (it.mode === 'dies' ? (1 - seg(e, 0.50, 0.70)) : 1);
-          txt(scene.layer('sc-meter-t'),
-              shown == null ? '0.00 V' : shown.toFixed(2) + ' V');
-        }
-
-        /* 6 · the notation. On the notation run it is written a symbol at a time; everywhere
-               else it simply arrives at the end. */
-        if (it.mode === 'notation' && it.pieces) {
-          var k = Math.min(it.pieces.length - 1,
-                           Math.floor(seg(e, 0.26, 0.98) * it.pieces.length));
-          op(scene.layer('sc-note'), seg(e, 0.26, 0.34));
-          txt(scene.layer('sc-note-t'), it.pieces[k][0]);
-          setRes([it.pieces[k][1], it.pieces[k][2] || '', '', '']);
-          /* The part of the bench the symbol names is lit and the rest is held back -- and then
-             everything comes back up in the last beat. A run that ended with two thirds of the
-             apparatus dimmed would leave the bench looking broken to whoever reads it next. */
-          var hold = 1 - seg(e, 0.94, 1.00);
-          var off = 0.25 + 0.70 * (1 - hold);
-          setGlow('l', WARM, it.pieces[k][3] === 'l' ? 0.95 : off);
-          setGlow('r', COOL, it.pieces[k][3] === 'r' ? 0.95 : off);
-          var bg2 = scene.layer('sg-bridge');
-          if (bg2) bg2.setAttribute('opacity',
-            it.pieces[k][3] === 'b' ? 1 : (0.45 + 0.55 * (1 - hold)).toFixed(2));
-        } else {
-          var b6 = seg(e, 0.86, 1.00);
-          op(scene.layer('sc-note'), b6);
-          if (b6 > 0.3) txt(scene.layer('sc-note-t'), it.note || DASH);
-          if (b6 > 0.3) setRes(it.res || null);
-        }
-
-        if (p < 1) { state.raf = requestAnimationFrame(step); return; }
-        state.raf = 0;
-        if (state.watch) { clearTimeout(state.watch); state.watch = 0; }
-        if (state.settled) return;
-        state.settled = true;
-        go.disabled = false;
-        scene.svg.setAttribute('aria-label', it.alt || 'The bench after the run.');
-        out.className = 'mverdict good';
-        out.textContent = it.t;
-        state.tried[it.k] = true;
-        var n = Object.keys(state.tried).length;
-        cnt.textContent = 'Tried ' + n + ' of ' + cases.length;
-        if (n === cases.length && root.dataset.done) {
-          done.textContent = root.dataset.done;
-          done.hidden = false;
-          save('cell:done', '1');
-        }
+    /* ---- stage kind: build ----------------------------------------------------------------- */
+    function setupBuild(st) {
+      var got = {};
+      setParts(false, false);
+      var row = h('div', 'mr-row');
+      var bW = btn('btn ghost', ''), bB = btn('btn ghost', ''), bGo = btn('btn make', 'Close the switch');
+      var list = h('ul', 'mr-goals');
+      function paint() {
+        bW.textContent = state.wire ? 'Wire: connected' : 'Wire: on the table';
+        bB.textContent = state.bridge ? 'Salt bridge: in place' : 'Salt bridge: on the table';
+        bW.setAttribute('aria-pressed', state.wire ? 'true' : 'false');
+        bB.setAttribute('aria-pressed', state.bridge ? 'true' : 'false');
+        bW.classList.toggle('on', state.wire);
+        bB.classList.toggle('on', state.bridge);
+        list.textContent = '';
+        st.goals.forEach(function (g) {
+          var li = h('li', got[g.k] ? 'got' : '', (got[g.k] ? '✓ ' : '○ ') + g.label);
+          list.appendChild(li);
+        });
       }
-      state.raf = requestAnimationFrame(step);
-      /* rafWatchdog: finish the run even if requestAnimationFrame never fires again. */
-      if (state.watch) clearTimeout(state.watch);
-      state.watch = setTimeout(function () {
-        if (state.settled) return;
-        if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
-        t0 = 0;            /* pin it first, or step treats this call as the START of the run */
-        step(DUR + 50);
-      }, DUR + 400);
+      function toggle(which) {
+        state.flow = null;
+        setFlow(0, 0); setIons(0, 0); meter(''); setRes(null); arrow('');
+        setParts(which === 'w' ? !state.wire : state.wire, which === 'b' ? !state.bridge : state.bridge);
+        showOut('', 0, '');
+        paint();
+      }
+      bW.addEventListener('click', function () { toggle('w'); });
+      bB.addEventListener('click', function () { toggle('b'); });
+      bGo.addEventListener('click', function () {
+        var mode = modeOf(state.wire, state.bridge);
+        var neither = !state.wire && !state.bridge;
+        var g = st.goals.filter(function (x) { return x.k === mode; })[0];
+        [bW, bB, bGo].forEach(function (b) { b.disabled = true; });
+        setRes(null);
+        showOut('', 0, '');
+        arrow(mode === 'never' ? 'no path for electrons' : 'electrons: zinc to copper');
+        start(mode, { done: function () {
+          [bW, bB, bGo].forEach(function (b) { b.disabled = false; });
+          if (mode === 'dies') arrow('electrons: stopped');
+          if (neither) {
+            setRes(st.neitherres || null);
+            showOut('bad', 0, st.neither);
+            return;
+          }
+          got[mode] = true;
+          setRes(g.res || null);
+          paint();
+          var all = st.goals.every(function (x) { return got[x.k]; });
+          showOut(mode === 'run' ? 'good' : 'bad', 0, g.head, g.t);
+          if (all) { win(st.k, true); finish(st.alt); }
+        } });
+      });
+      [bW, bB, bGo].forEach(function (b) { row.appendChild(b); });
+      panel.appendChild(row);
+      panel.appendChild(h('p', 'mr-goalhead', st.goalhead || 'Collect all three:'));
+      panel.appendChild(list);
+      paint();
     }
 
-    go.addEventListener('click', run);
-    back.addEventListener('click', function () {
-      rest();
-      out.className = 'mverdict';
-      out.textContent = 'Bench reset.';
+    /* ---- stage kind: fault ----------------------------------------------------------------- */
+    function setupFault(st) {
+      var order = shuffle(st.cases), at = 0;
+      function next() {
+        var c = order[at], tries = 0;
+        clearBoard();
+        panel.textContent = '';
+        hint.textContent = '';
+        showOut('', 0, '');
+        stage.classList.add('covered');
+        cloth.hidden = false;
+        panel.appendChild(h('p', 'mr-ask', 'Fault ' + (at + 1) + ' of ' + order.length + '. Someone built a cell, closed the switch and wrote down what the meter did:'));
+        var log = h('p', 'mr-log');
+        c.log.forEach(function (s, i) {
+          if (i) log.appendChild(document.createTextNode(' → '));
+          log.appendChild(h('span', 'mr-read', s));
+        });
+        panel.appendChild(log);
+        panel.appendChild(h('p', 'mr-ask', st.ask));
+        var row = h('div', 'mr-row');
+        shuffle(st.opts).forEach(function (o) {
+          var b = btn('btn ghost', o[1]);
+          b.addEventListener('click', function () {
+            if (o[0] === c.ans) { reveal(c); return; }
+            tries++; state.misses++;
+            b.disabled = true;
+            hint.textContent = tries === 1 ? c.hint : c.hint2;
+          });
+          row.appendChild(b);
+        });
+        panel.appendChild(row);
+      }
+      function reveal(c) {
+        Array.prototype.forEach.call(panel.querySelectorAll('button'), function (b) { b.disabled = true; });
+        hint.textContent = '';
+        stage.classList.remove('covered');
+        cloth.hidden = true;
+        setParts(c.ans !== 'wire', c.ans !== 'bridge');
+        start(modeOf(state.wire, state.bridge), { done: function () {
+          at++;
+          if (at < order.length) {
+            showOut('good', 0, 'Right. The cloth is off: watch it happen.', c.t);
+            var nb = btn('btn make', 'Next fault');
+            nb.addEventListener('click', next);
+            out.appendChild(nb);
+            nb.focus();
+            return;
+          }
+          var n = win(st.k);
+          showOut('good', n, 'Both faults found.', c.t);
+          finish(st.alt);
+        } });
+      }
+      next();
+    }
+
+    /* ---- stage kind: quiz · name what is happening ----------------------------------------- */
+    function setupQuiz(st) {
+      var at = 0;
+      /* The meter reads, but nothing is drawn moving until the direction has been called:
+         dots travelling along the wire would be the answer to the fourth question. */
+      meter(st.volts.toFixed(2) + ' V');
+      function light(key) {
+        if (key === 'flow') { arrow('electrons: anode → cathode'); start('run', { warm: true }); return; }
+        state.role[key] = true;
+        paintRoles();
+      }
+      /* the flow is running from the start but its direction label waits to be earned */
+      function next() {
+        var q = st.qs[at], tries = 0;
+        panel.textContent = '';
+        hint.textContent = '';
+        panel.appendChild(h('p', 'mr-ask', 'Call ' + (at + 1) + ' of ' + st.qs.length + '. ' + q.q));
+        var row = h('div', 'mr-row');
+        shuffle(q.opts).forEach(function (o) {
+          var b = btn('btn ghost', o[0]);
+          b.addEventListener('click', function () {
+            if (o[1]) {
+              light(q.lit);
+              at++;
+              if (at < st.qs.length) {
+                showOut('good', 0, q.why);
+                next();
+                var f = panel.querySelector('button');
+                if (f) f.focus();
+                return;
+              }
+              panel.textContent = '';
+              var n = win(st.k);
+              showOut('good', n, q.why, st.t);
+              finish(st.alt);
+              return;
+            }
+            tries++; state.misses++;
+            b.disabled = true;
+            hint.textContent = q.hint;
+          });
+          row.appendChild(b);
+        });
+        panel.appendChild(row);
+      }
+      next();
+    }
+
+    /* ---- stage kind: tiles · write the notation -------------------------------------------- */
+    function setupTiles(st) {
+      var at = 0, tries = 0;
+      start('run', { warm: true });   /* already running: no ramp up from zero */
+      state.role = { name: true, ox: true, sign: true };
+      paintRoles();
+      arrow('electrons: anode → cathode');
+      panel.appendChild(h('p', 'mr-ask', st.ask));
+      var line = h('p', 'mr-line', '');
+      line.setAttribute('aria-live', 'polite');
+      panel.appendChild(line);
+      var row = h('div', 'mr-row mr-tiles');
+      function built() { return st.pieces.slice(0, at).map(function (p) { return p[0]; }).join(' '); }
+      function focusPart(part) {
+        setGlow('l', WARM, part === 'l' ? 0.95 : 0.3);
+        setGlow('r', COOL, part === 'r' ? 0.95 : 0.3);
+        var bg = scene.layer('sg-bridge');
+        if (bg) bg.setAttribute('opacity', part === 'b' ? 1 : 0.5);
+      }
+      function place(b) {
+        var p = st.pieces[at];
+        b.disabled = true;
+        b.classList.add('used');
+        b.classList.remove('next');
+        at++; tries = 0;
+        line.textContent = built();
+        setNote(built());
+        setRes([p[1], p[2], '', '']);
+        focusPart(p[3]);
+        hint.textContent = '';
+        if (at < st.pieces.length) return;
+        setGlow('l', WARM, 0.9); setGlow('r', COOL, 0.9);
+        var bg = scene.layer('sg-bridge');
+        if (bg) bg.setAttribute('opacity', 1);
+        var n = win(st.k);
+        showOut('good', n, 'The notation is complete: ' + built(), st.t);
+        finish(st.alt);
+      }
+      shuffle(st.pieces.map(function (p) { return p[0]; })).forEach(function (sym) {
+        var b = btn('btn ghost mr-tile', sym);
+        b.addEventListener('click', function () {
+          var p = st.pieces[at];
+          if (sym === p[0]) { place(b); return; }
+          tries++; state.misses++;
+          if (tries >= 3) {
+            hint.textContent = 'The next symbol is ' + p[0] + ': ' + p[1] + ', ' + p[2] + '. It is outlined for you.';
+            Array.prototype.some.call(row.children, function (x) {
+              if (x.textContent === p[0] && !x.disabled) { x.classList.add('next'); return true; }
+              return false;
+            });
+          } else {
+            hint.textContent = tries === 1 ? p[4] : p[4] + ' ' + (st.hint2 || '');
+          }
+        });
+        row.appendChild(b);
+      });
+      panel.appendChild(row);
+      line.textContent = '';
+    }
+
+    /* ---- loading a stage ------------------------------------------------------------------- */
+    function loadStage(i) {
+      state.i = i;
+      state.st = stages[i];
+      state.misses = 0;
+      var st = state.st;
+      clearBoard();
+      brief.textContent = st.brief || '';
+      panel.textContent = '';
+      hint.textContent = '';
+      showOut('', 0, '');
+      after.hidden = true;
+      scene.svg.setAttribute('aria-label', root.dataset.restalt || 'The bench, ready.');
+      if (st.kind === 'build') setupBuild(st);
+      else if (st.kind === 'fault') setupFault(st);
+      else if (st.kind === 'quiz') setupQuiz(st);
+      else if (st.kind === 'tiles') setupTiles(st);
+      paintPicks();
+    }
+    bAgain.addEventListener('click', function () { loadStage(state.i); });
+    bNext.addEventListener('click', function () {
+      if (state.i < stages.length - 1) { loadStage(state.i + 1); picks.children[state.i].focus(); }
     });
 
-    cnt.textContent = 'Tried 0 of ' + cases.length;
-    rest();
+    loadStage(0);
   });
 })();
 

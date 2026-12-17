@@ -828,6 +828,192 @@ body.di-lock { overflow: hidden; }
   }
 }
 
+/* ---- "One Drop": the game layer on the same stage -------------------------------------- */
+.model[data-model="titrate"] .mpick {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.model[data-model="titrate"] .tg-pips {
+  letter-spacing: 2px;
+  color: var(--make, #b4541a);
+  white-space: nowrap;
+}
+
+.model[data-model="titrate"] .tg-pips.big {
+  font-size: 1.15em;
+  margin-right: 4px;
+}
+
+.model[data-model="titrate"] .tg-brief {
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.model[data-model="titrate"] .tg-memo {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--spark, #ffc65c);
+  background: var(--spark-soft, rgba(255, 198, 92, 0.16));
+  border-radius: 6px;
+}
+
+.model[data-model="titrate"] .tg-ask {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line, #d9d2c3);
+  border-radius: 10px;
+}
+
+.model[data-model="titrate"] .tg-askq {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.model[data-model="titrate"] .tg-askq:last-child {
+  margin-bottom: 0;
+}
+
+.model[data-model="titrate"] .tg-askrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.model[data-model="titrate"] .tg-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+
+.model[data-model="titrate"] .tg-vol {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.model[data-model="titrate"] .tg-controls {
+  flex-wrap: wrap;
+}
+
+.model[data-model="titrate"] .tg-pour {
+  min-width: 9.5em;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.model[data-model="titrate"] .tg-pour.on {
+  transform: translateY(1px);
+  filter: brightness(0.92);
+}
+
+.model[data-model="titrate"] .tg-rec {
+  margin-left: auto;
+}
+
+.model[data-model="titrate"] .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.model[data-model="titrate"] .tg-calc {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line, #d9d2c3);
+  border-radius: 12px;
+  background: var(--card, #fffdf8);
+}
+
+.model[data-model="titrate"] .tg-calcq {
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.model[data-model="titrate"] .tg-calcrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.model[data-model="titrate"] .tg-lab {
+  font-weight: 600;
+}
+
+.model[data-model="titrate"] .tg-in {
+  width: 7.5em;
+  padding: 8px 10px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink, #1f2a44);
+  background: #fff;
+  border: 2px solid var(--line, #d9d2c3);
+  border-radius: 8px;
+}
+
+.model[data-model="titrate"] .tg-in:focus {
+  outline: 3px solid var(--spark, #ffc65c);
+  outline-offset: 1px;
+}
+
+.model[data-model="titrate"] .tg-hint {
+  margin-top: 10px;
+  line-height: 1.5;
+  min-height: 1.5em;
+}
+
+.model[data-model="titrate"] .tg-there {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.model[data-model="titrate"] .tg-score {
+  margin: 0 0 8px;
+}
+
+.model[data-model="titrate"] .tg-teach {
+  margin: 0;
+}
+
+.model[data-model="titrate"] .tg-after {
+  margin-top: 12px;
+}
+
+@media (max-width: 560px) {
+  .model[data-model="titrate"] .tg-controls .btn {
+    flex: 1 1 calc(50% - 10px);
+  }
+  .model[data-model="titrate"] .tg-pour {
+    flex: 1 1 100%;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .model[data-model="titrate"] .tg-rec {
+    margin-left: 0;
+    flex: 1 1 100%;
+  }
+}
+
+/* The engine's flex rows would otherwise override the hidden attribute. */
+.model[data-model="titrate"] [hidden] {
+  display: none !important;
+}
+
+.model[data-model="titrate"] .tg-wk {
+  margin: 0 0 8px;
+}
+
+.model[data-model="titrate"] .tg-wklist {
+  margin: 0 0 10px;
+  padding-left: 1.4em;
+  line-height: 1.6;
+}
+
 </style>
 </head>
 <body class="band-high" data-lesson-key="chem1h-7-12" data-look="ember" data-guide-voice="deep" data-intro="dive" data-intro-eyebrow="Quarter 4 · Module 7 · Lesson" data-intro-title="One Drop, and You Have Your Number" data-intro-words="UNKNOWN|DROP|NOTHING|PINK|ANSWER" data-intro-dest="onedrop" data-intro-key="chem1h-7-12-intro" data-intro-journey="atom">
@@ -970,14 +1156,15 @@ body.di-lock { overflow: hidden; }
     </section>
 
     <section class="section">
-      <h2 id="sec-model">Try it · run the bench to the end</h2>
-      <p>Four runs on the bench you already know. The first does the titration; the second does the same titration and shows you the arithmetic as it goes; the third swaps the acid for a weak one and brings last lesson's columns back; the fourth asks why the indicator works at all.</p>
+      <h2 id="sec-model">Try it · one drop too many</h2>
+      <p>This time nobody runs the bench for you. You hold the stopcock, you decide when to stop, and your own buret reading goes into the equation. There is no pH meter: the colour in the flask is the only instrument you have, exactly as it is at a real bench. Stop at the first pink that stays. A few drops late, and you will see what that does to your answer.</p>
       <div class="confid" data-k="c712-pre"><span>Before you run it — how sure are you that you could find an unknown concentration from a buret reading?</span><button data-v="1">Guessing</button><button data-v="2">Fairly sure</button><button data-v="3">Certain</button></div>
       <div class="predict" data-answer="a" data-k="titrate-predict"><div class="pq">You are titrating 25.0 mL of an unknown acid with 0.100 M base, and the indicator turns after 30.0 mL. Before doing any arithmetic: is the acid more concentrated than the base, or less?</div><div class="popts"><button data-k="a">More concentrated — it took more base than there was acid</button><button data-k="b">Less concentrated — more volume means more dilute</button><button data-k="c">You cannot tell without the exact calculation</button></div><div class="pout">It took 30.0 mL of base to use up what was in 25.0 mL of acid, so the acid must have been packing more into each millilitre. You can see the direction before you touch a calculator, and it is worth doing: an answer that comes out <em>below</em> 0.100 M has gone wrong somewhere, and you now know that without checking the arithmetic.</div></div>
-      <div class="model" data-model="titrate" data-label="Open the stopcock and let it run" data-scene="titrationbench" data-restalt="The titration bench at rest: the buret full, the flask holding a colourless liquid, the two columns each about half full, and the chart empty." data-done="Four runs on one chart. Notice what the machine was never told: not one pH, and not the position of the equivalence point either. Every curve came out of one equation about what is in the flask, and the marker sits exactly where the equivalence equation puts it. That is why the picture and the arithmetic cannot disagree — they are the same thing seen twice." data-cases="[{&quot;k&quot;: &quot;ss&quot;, &quot;name&quot;: &quot;The unknown acid, titrated&quot;, &quot;ma&quot;: 0.12, &quot;va&quot;: 25.0, &quot;mb&quot;: 0.1, &quot;v1&quot;: 50.0, &quot;eqv&quot;: true, &quot;flask&quot;: &quot;25.0 mL of HCl · unknown M&quot;, &quot;alt&quot;: &quot;The buret drains steadily; the curve starts near pH 1, creeps upward, then rises almost vertically at 30 mL where a marked point appears, and levels off above pH 12. The flask floods pink as the curve passes through the vertical stretch.&quot;, &quot;t&quot;: &quot;Watch where the colour arrived: not gradually, but in a rush, exactly where the curve went vertical. For twenty-nine millilitres you were neutralising acid that had plenty left; by the thirtieth there was almost none, so each further drop had nothing to absorb it and the pH crossed several units at once. The marker went up when the buret passed 30.0 mL, which is the number you would write down.&quot;}, {&quot;k&quot;: &quot;solve&quot;, &quot;name&quot;: &quot;And here is the arithmetic&quot;, &quot;ma&quot;: 0.12, &quot;va&quot;: 25.0, &quot;mb&quot;: 0.1, &quot;v1&quot;: 50.0, &quot;eqv&quot;: true, &quot;flask&quot;: &quot;25.0 mL of HCl · unknown M&quot;, &quot;tour&quot;: [[&quot;0.100 M base, delivered from the buret&quot;, &quot;the only concentration you actually know&quot;], [&quot;30.0 mL at the equivalence point&quot;, &quot;0.100 x 0.0300 L = 0.00300 mol of base&quot;], [&quot;one-to-one, so 0.00300 mol of acid&quot;, &quot;that is the amount that was in the flask all along&quot;], [&quot;0.00300 mol / 0.0250 L&quot;, &quot;the acid was 0.120 M&quot;]], &quot;alt&quot;: &quot;The same run, with the readout stepping through the calculation: moles of base delivered, the one-to-one ratio, and the division by the acid&#x27;s volume to give 0.120 molar.&quot;, &quot;t&quot;: &quot;Four lines, and three of the numbers were things you set up or read off a tube. Check it the other way as well: Ma = MbVb / Va = (0.100 x 30.0) / 25.0 = 0.120 M, the same answer by a different route. And sanity-check the direction before you write it down: it took MORE base than there was acid, so the acid must be the more concentrated of the two — which 0.120 against 0.100 is.&quot;}, {&quot;k&quot;: &quot;ws&quot;, &quot;name&quot;: &quot;Now a weak acid instead&quot;, &quot;ma&quot;: 0.12, &quot;va&quot;: 25.0, &quot;mb&quot;: 0.1, &quot;ka&quot;: 1.8e-05, &quot;pka&quot;: 4.74, &quot;v1&quot;: 50.0, &quot;eqv&quot;: true, &quot;plateau&quot;: true, &quot;flask&quot;: &quot;25.0 mL of acetic acid · 0.120 M&quot;, &quot;alt&quot;: &quot;The columns come back and begin trading as the buret runs; the curve starts near pH 2.8, flattens through a shaded band, then rises steeply to a marked point above pH 8 before levelling off.&quot;, &quot;t&quot;: &quot;Same amount of acid, same titrant, same equivalence volume — and a completely different shape. The shaded stretch is last lesson, returned: un-neutralised acetic acid sitting beside the acetate made from it, which IS a buffer, and the two columns are the ones you drove in 7.11. Look at the midpoint of that band, at 15.0 mL: half the acid has been neutralised, so the pair is in equal amounts and the reading should be acetic acid&#x27;s pKa. It is. (The readout says 4.75 where the pKa is 4.744 — the chart solves the flask exactly while Henderson-Hasselbalch leaves the water&#x27;s own ions out, and the two part company in the third decimal. No buret ever built could tell them apart.) And the equivalence point does not land on 7: what is left in the flask is acetate, which is a base.&quot;}, {&quot;k&quot;: &quot;ind&quot;, &quot;name&quot;: &quot;Why phenolphthalein works&quot;, &quot;ma&quot;: 0.12, &quot;va&quot;: 25.0, &quot;mb&quot;: 0.1, &quot;v1&quot;: 50.0, &quot;eqv&quot;: true, &quot;window&quot;: true, &quot;flask&quot;: &quot;25.0 mL of HCl · unknown M&quot;, &quot;alt&quot;: &quot;The strong-acid run again, with a pink band drawn across the chart between pH 8.2 and pH 10; the curve crosses that band inside the narrow vertical stretch beside the equivalence marker.&quot;, &quot;t&quot;: &quot;The pink band is the whole range over which phenolphthalein turns, nothing hidden. Look at how little VOLUME the curve spends inside it: the colour change covers nearly two pH units, and the curve crosses all of them in a fraction of a millilitre. That is why a dye with a sloppy range still gives a sharp answer. Choose one whose band the steep part passes through, and the endpoint you see and the equivalence point you want are separated by less than a drop.&quot;}]"></div>
+      <div class="model" data-model="titrate" data-label="One Drop" data-scene="titrationbench" data-worked="sec-worked" data-restalt="The titration bench: the buret full, the flask holding a colourless liquid, and the chart empty." data-done="Three samples, one method. You never saw a pH meter: a colour told you when to stop, a buret told you how much, and one equation turned that into a concentration. And you have now felt the part no equation shows — that the last drop decides how good the number is." data-levels="[{&quot;k&quot;: &quot;known&quot;, &quot;name&quot;: &quot;1 · The lesson&#x27;s unknown&quot;, &quot;ma&quot;: 0.12, &quot;va&quot;: 25.0, &quot;mb&quot;: 0.1, &quot;flask&quot;: &quot;25.0 mL of HCl · unknown M&quot;, &quot;brief&quot;: &quot;25.0 mL of HCl of unknown concentration is in the flask with a few drops of phenolphthalein, and 0.100 M NaOH is in the buret. The worked titration told you roughly where this one turns, so use that: pour fast while you are far away, then go drop by drop. Stop at the first pink that stays, and record it.&quot;, &quot;alt&quot;: &quot;The buret has been run down and the flask is pink. The chart now shows the curve starting near pH 1, creeping upward, then rising almost vertically at the marked equivalence point.&quot;, &quot;t&quot;: &quot;Look at how the colour arrived: not gradually, but in a rush, exactly where the curve goes vertical. For twenty-nine millilitres you were neutralising acid that had plenty left; by the thirtieth there was almost none, so each further drop had nothing to absorb it. That is why the last millilitre is the only one that needs care, and why one drop past the mark is all it takes. Check your number the other way as well, Ma = MbVb / Va, and sanity-check the direction: it took MORE base than there was acid, so the acid must be the more concentrated of the two.&quot;}, {&quot;k&quot;: &quot;second&quot;, &quot;name&quot;: &quot;2 · A second sample&quot;, &quot;ma&quot;: 0.075, &quot;va&quot;: 20.0, &quot;mb&quot;: 0.15, &quot;window&quot;: true, &quot;flask&quot;: &quot;20.0 mL of acid · unknown M&quot;, &quot;brief&quot;: &quot;20.0 mL of an unknown acid this time, and the titrant is 0.150 M NaOH. Same technique: fast while you are far away, drop by drop once the pink starts to linger. When you have your number, the chart will show you why this indicator can be trusted.&quot;, &quot;alt&quot;: &quot;The buret has been run down and the flask is pink. The chart shows the strong-acid curve with a pink band drawn across it between pH 8.2 and pH 10; the curve crosses that band inside the narrow vertical stretch beside the equivalence marker.&quot;, &quot;t&quot;: &quot;The pink band is the whole range over which phenolphthalein turns, nothing hidden. Look at how little VOLUME the curve spends inside it: the colour change covers nearly two pH units, and the curve crosses all of them in a fraction of a millilitre. That is why a dye with a sloppy range still gives a sharp answer. Choose one whose band the steep part passes through, and the endpoint you see and the equivalence point you want are separated by less than a drop.&quot;}, {&quot;k&quot;: &quot;weak&quot;, &quot;name&quot;: &quot;3 · A weak acid (practice numbers)&quot;, &quot;ma&quot;: 0.165, &quot;va&quot;: 20.0, &quot;mb&quot;: 0.1, &quot;ka&quot;: 1.8e-05, &quot;pka&quot;: 4.74, &quot;plateau&quot;: true, &quot;ask&quot;: true, &quot;askq&quot;: &quot;Before you pour: this acid is weak. Where will the pH sit at the equivalence point?&quot;, &quot;opts&quot;: [[&quot;7&quot;, &quot;At 7&quot;], [&quot;above&quot;, &quot;Above 7&quot;], [&quot;below&quot;, &quot;Below 7&quot;]], &quot;flask&quot;: &quot;20.0 mL of acetic acid · unknown M&quot;, &quot;brief&quot;: &quot;20.0 mL of acetic acid, a weak acid, of unknown concentration, and 0.100 M NaOH in the buret. Nothing tells you where this one turns, so do what an analyst does: run it once quickly to find roughly where, refill, then run it again with care.&quot;, &quot;alt&quot;: &quot;The buret has been run down and the flask is pink. The two columns have come back, and the chart shows a curve that starts near pH 2.7, flattens through a shaded band, then rises steeply to a marked point above pH 8.&quot;, &quot;t&quot;: &quot;A completely different shape from the strong acid&#x27;s. The shaded stretch is last lesson, returned: un-neutralised acetic acid sitting beside the acetate made from it, which IS a buffer, and the two columns are the ones you drove in 7.11. Halfway to the equivalence point the pair is in equal amounts and the curve sits at acetic acid&#x27;s pKa. And the equivalence point does not land on 7: what is left in the flask is acetate, which is a base. Notice what did NOT change: your arithmetic. One acid for one base, MaVa = MbVb, exactly as before.&quot;}, {&quot;k&quot;: &quot;mystery&quot;, &quot;name&quot;: &quot;Free play · a new unknown each time&quot;, &quot;va&quot;: 25.0, &quot;mb&quot;: 0.1, &quot;ma&quot;: 0.108, &quot;random&quot;: true, &quot;optional&quot;: true, &quot;pool&quot;: [0.084, 0.131, 0.066, 0.152, 0.108], &quot;flask&quot;: &quot;25.0 mL of strong acid · unknown M&quot;, &quot;brief&quot;: &quot;25.0 mL of a strong acid nobody has told you anything about, and 0.100 M NaOH in the buret. These are practice samples. Run each one twice if you need to: once fast to find roughly where it turns, then again with care.&quot;, &quot;alt&quot;: &quot;The buret has been run down and the flask is pink. The chart shows the strong-acid curve with its equivalence point marked.&quot;, &quot;t&quot;: &quot;A different sample, the same two moves: stop at the first pink that stays, then MaVa = MbVb with your own reading. That is the whole method.&quot;}]"></div>
+      <p class="muted">A drawn model, not to scale. One drop is 0.05&nbsp;mL. Sample 3 and the free-play samples use practice numbers; samples 1 and 2 are the two titrations worked in this lesson. Your ratings stay in this browser and are not graded.</p>
       <h2 id="sec-flip">Flip cards · what is the pH at the equivalence point?</h2>
       <p>Predict each one, then turn the card. The hint is always the same: think about the salt that forms.</p>
-      <div class="reveals"><button class="reveal"><div class="front">Strong acid + strong base.</div><div class="hint">Decide, then tap</div><div class="back"><strong>pH = 7.</strong> The salt formed — NaCl, for instance — has only spectator ions, neither of which does anything to water, so the solution at the equivalence point is neutral.</div></button><button class="reveal"><div class="front">Weak acid + strong base.</div><div class="hint">Decide, then tap</div><div class="back"><strong>pH &gt; 7 (basic).</strong> The salt's anion is the conjugate base of a weak acid, so it is a capable base and hydrolyses, leaving the solution basic. The model's third run lands above 8.</div></button><button class="reveal"><div class="front">Strong acid + weak base.</div><div class="hint">Decide, then tap</div><div class="back"><strong>pH &lt; 7 (acidic).</strong> The salt's cation is the conjugate acid of a weak base, so it donates protons to water and leaves the solution acidic. Exactly the ammonium case from Lesson 7.10.</div></button><button class="reveal"><div class="front">Phenolphthalein.</div><div class="hint">Decide, then tap</div><div class="back"><strong>Colourless in acid, pink in base</strong>, turning around pH 8.2 to 10. Well suited to titrations that end near or above neutral — which is both of the first two cases above.</div></button></div>
+      <div class="reveals"><button class="reveal"><div class="front">Strong acid + strong base.</div><div class="hint">Decide, then tap</div><div class="back"><strong>pH = 7.</strong> The salt formed — NaCl, for instance — has only spectator ions, neither of which does anything to water, so the solution at the equivalence point is neutral.</div></button><button class="reveal"><div class="front">Weak acid + strong base.</div><div class="hint">Decide, then tap</div><div class="back"><strong>pH &gt; 7 (basic).</strong> The salt's anion is the conjugate base of a weak acid, so it is a capable base and hydrolyses, leaving the solution basic. The model's third sample lands above 8.</div></button><button class="reveal"><div class="front">Strong acid + weak base.</div><div class="hint">Decide, then tap</div><div class="back"><strong>pH &lt; 7 (acidic).</strong> The salt's cation is the conjugate acid of a weak base, so it donates protons to water and leaves the solution acidic. Exactly the ammonium case from Lesson 7.10.</div></button><button class="reveal"><div class="front">Phenolphthalein.</div><div class="hint">Decide, then tap</div><div class="back"><strong>Colourless in acid, pink in base</strong>, turning around pH 8.2 to 10. Well suited to titrations that end near or above neutral — which is both of the first two cases above.</div></button></div>
       <h2 id="sec-sort">Sort · evidence, or conclusion?</h2>
       <p>The equivalence point is never seen. Sort each item by whether it is something you <em>observe</em> or something you <em>work out</em>.</p>
       <div class="sort card" data-done="Everything in the left-hand column is a thing a person in a lab can point at. Everything in the right-hand column is a conclusion drawn from those things plus some chemistry. Keeping that line clear is what lets you say how confident you are in a result — and where the uncertainty actually lives."><div class="pool"><button class="token" data-a="see">The flask turns and stays pink</button><button class="token" data-a="see">The buret reads 30.0 mL</button><button class="token" data-a="see">The starting volume of acid was 25.0 mL</button><button class="token" data-a="see">A steep rise appears on the plotted curve</button><button class="token" data-a="infer">The moles of base now equal the moles of acid</button><button class="token" data-a="infer">The acid was 0.120 M</button><button class="token" data-a="infer">The equivalence point is at 30.0 mL</button><button class="token" data-a="infer">The salt formed has only spectator ions</button></div><div class="buckets"><button class="bucket" data-b="see"><span class="bname">Observed</span></button><button class="bucket" data-b="infer"><span class="bname">Inferred</span></button></div><div class="fb" aria-live="polite"></div><div class="actions"><button class="btn make sort-check">Check my sort</button><button class="reset sort-reset">Start over</button></div></div>
@@ -1875,58 +2062,44 @@ window.LessonIntro.dests.onedrop = function (ctx, p, t, k) {
 
 </script>
 <script>
-/* ---- Lesson 7.12 model · titrate (the second question asked of the titration bench):
+/* ---- Lesson 7.12 model · titrate, as a game: "One Drop".
        <div class="model" data-model="titrate" data-label="…" data-scene="titrationbench"
-            data-cases='[…]' data-restalt="…" data-done="…"></div>
+            data-levels='[…]' data-restalt="…" data-done="…" data-worked="sec-worked"></div>
 
-   ONE EQUATION FOR THE WHOLE CURVE, AND THAT IS THE DESIGN.
+   WHAT CHANGED, AND WHY. The first version of this model ran the titration FOR the student: pick
+   a case, press Run, watch the buret drain, read a paragraph. Nothing could go wrong, so nothing
+   was at stake. Here the student holds the stopcock. They pour, they stop, they read their own
+   buret, and they do MaVa = MbVb with their own reading. Stop a few drops late and the answer
+   comes out high by exactly that much -- technique error turning into answer error is the thing
+   a watched animation cannot teach.
 
-   The usual way to compute a titration curve is to split it into regions -- before the
-   equivalence point, at it, after it -- and write a different formula for each. It is how the
-   arithmetic is taught and it is perfectly correct in the middle of each region. It is also how
-   you get a curve with a SPIKE in it, because the formulas disagree slightly at the joins, and
-   the join that matters most is the equivalence point, which is the one place this lesson asks a
-   reader to look. (The weak-acid case is the bad one: the buffer formula goes to log(infinity)
-   as the last of the acid disappears, so approaching the join from the left overshoots, and the
-   excess-base formula approaching from the right undershoots. A curve drawn that way has a
-   visible notch at exactly the feature the lesson is about.)
-
-   So this model does not split anything. Every point on every curve comes from one statement of
-   charge balance in the flask:
+   THE CHEMISTRY IS THE SAME ENGINE AS BEFORE. Every pH comes from one statement of charge balance
+   in the flask, solved by bisection:
 
        [Na+] + [H3O+]  =  [OH-] + [A-]
 
-   with [Na+] the titrant delivered, [OH-] = Kw/[H3O+], and [A-] the fraction of the acid that
-   has given its proton up, which is F*Ka/(Ka + [H3O+]) for a weak acid and simply F for a strong
-   one -- that being what "strong" means, written as a limit rather than as a special case. One
-   bisection solves it for [H3O+] at any volume, and the curve is 180 of those in a row.
+   with [A-] = F for a strong acid and F*Ka/(Ka + [H3O+]) for a weak one. The equivalence volume
+   is Ma*Va/Mb -- the lesson's equation, rearranged. The flask's colour is computed from the pH
+   against phenolphthalein's range (8.2 to 10.0), so the indicator turns when the solution does.
 
-   The reward is that nothing on this chart is a special case. The initial pH, the buffer plateau
-   that Lesson 7.11 spent its whole time on, the vertical rise and the levelling off afterwards
-   are not four behaviours that were programmed; they are one equation evaluated at different
-   volumes. If the chemistry in it were wrong, every part of the curve would be wrong together,
-   which is the kind of wrong you can actually see.
+   THERE IS NO pH METER DURING A RUN. A student titrating with an indicator has a colour and a
+   buret, and that is all this game gives them. The chart stays empty until they have recorded
+   an endpoint and done the arithmetic; then the curve is drawn up to where they stopped, with
+   the true equivalence point marked, so they can see how far past it they went.
 
-   THE EQUIVALENCE POINT IS COMPUTED FROM THE QUESTION, NOT SEARCHED FOR. Its volume is
-   Ma*Va/Mb -- which is MaVa = MbVb rearranged, the equation this lesson exists to teach -- and
-   its pH comes from the same solver as every other point. So the marker's position on the chart
-   IS the answer to the problem, and run 2 can walk through the arithmetic knowing the picture
-   cannot disagree with it.
+   TWO THINGS THE SOURCE DOES NOT STATE, both flagged for teacher review in lesson.py:
+     1. The pink that flashes where the titrant lands and lingers longer as the endpoint nears.
+        It is what a real flask does and it is what makes stopping a skill rather than a guess.
+        It is also given in words in the status line, so the cue is never colour alone.
+     2. Refilling and running the same sample again, knowing roughly where it turned last time.
 
-   AND IT ONLY APPEARS ONCE YOU HAVE REACHED IT. A marker sitting on the chart from the first
-   drop would be the answer printed in advance. It goes up when the buret passes it.
+   NOTHING IS TIMED AND NOTHING IS GRADED. Unlimited refills; the rating is three pips for
+   stopping within two drops, two within half a millilitre, one otherwise; it lives in this
+   browser only.
 
-   THE INDICATOR IS COMPUTED TOO. Phenolphthalein is colourless below about pH 8.2 and fully pink
-   by about 10, so the flask's pink opacity is (pH - 8.2) / 1.8, clamped. It is not scheduled to
-   turn at a particular moment in the animation. It turns when the solution does, which is why in
-   the strong-strong run the colour arrives in a rush -- the pH crosses that whole window inside
-   a fraction of a millilitre -- and that rush is the observation the lesson opens with.
-
-   WHY RUN 3 BRINGS BACK THE TWO COLUMNS. They are the same columns from 7.11, driven the same
-   way, and in a weak-acid titration they are literally correct: before the equivalence point the
-   flask holds un-neutralised acid alongside the conjugate base that has been made from it, which
-   is a buffer. Seeing 7.11's instrument reappear in the flat part of this curve is the whole
-   reason these two lessons share a bench.
+   ROBUSTNESS. Pouring runs on setInterval, not requestAnimationFrame, so a hidden or throttled
+   frame cannot leave a run half-poured. All data keys are lowercase: a camelCase key in the
+   lesson module never reaches dataset.
    ---- */
 (function () {
   function h(tag, cls, text) {
@@ -1938,9 +2111,10 @@ window.LessonIntro.dests.onedrop = function (ctx, p, t, k) {
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var KEY = (document.body.dataset.lessonKey || location.pathname) + '::';
   function save(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
-  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
   function log10(x) { return Math.log(x) / Math.LN10; }
+  function r2(v) { return Math.round(v * 100) / 100; }
 
   var seq = 0;
   function cloneScene(name) {
@@ -1971,20 +2145,11 @@ window.LessonIntro.dests.onedrop = function (ctx, p, t, k) {
   var DASH = '—';
   var KW = 1e-14;
   var PINK_LO = 8.2, PINK_HI = 10.0;      /* phenolphthalein's range, from the lesson's source */
+  var DROP = 0.05;                        /* one drop from the buret, in mL */
+  var GOOD = 0.10, FAIR = 0.50;           /* three pips within two drops, two within half a mL */
 
-  /* ---- the solver ------------------------------------------------------------------------
-     Charge balance in the flask, written as a function of [H3O+] that is zero at the answer:
-
-         f(h) = Cb + h - Kw/h - F * aFrac(h)
-
-     Cb is the titrant delivered per litre of mixture, F the total acid per litre of mixture, and
-     aFrac the fraction of that acid which has let its proton go. f is strictly increasing in h
-     (every term rises with h or falls with 1/h), so plain bisection on log h converges without
-     any cleverness and without ever landing outside the physical range. Sixty halvings of the
-     interval from 1e-15 to 1 M leave an error far below anything a pH to two decimals can show.
-
-     ka === null means a STRONG acid, and aFrac is then 1 at every h -- which is the Ka to
-     infinity limit, written as what it is rather than faked with a large number. */
+  /* Charge balance as a function of [H3O+] that is zero at the answer; strictly increasing, so
+     plain bisection on log h converges. ka === null means a strong acid. */
   function solveH(F, Cb, ka) {
     var lo = 1e-15, hi = 1.0;
     function f(x) {
@@ -1992,115 +2157,178 @@ window.LessonIntro.dests.onedrop = function (ctx, p, t, k) {
       return Cb + x - KW / x - F * frac;
     }
     for (var i = 0; i < 60; i++) {
-      var mid = Math.sqrt(lo * hi);         /* geometric midpoint: we are bisecting in log h */
+      var mid = Math.sqrt(lo * hi);
       if (f(mid) > 0) hi = mid; else lo = mid;
     }
     return Math.sqrt(lo * hi);
   }
 
   document.querySelectorAll('.model[data-model="titrate"]').forEach(function (root) {
-    var cases;
-    try { cases = JSON.parse(root.dataset.cases || '[]'); } catch (e) { return; }
-    if (!cases.length) return;
+    var levels;
+    try { levels = JSON.parse(root.dataset.levels || '[]'); } catch (e) { return; }
+    if (!levels.length) return;
 
     var scene = cloneScene(root.dataset.scene || 'titrationbench');
     if (!scene) return;
 
-    /* The scene publishes its own geometry; see the long note in _shared/titrationbench.py. */
     var G;
     try { G = JSON.parse(scene.svg.getAttribute('data-geo') || 'null'); } catch (e) { G = null; }
     if (!G) G = { pair: { y0: 300, y1: 790, w: 68, lx: 470, rx: 582 },
                   plot: { x0: 800, x1: 1520, y0: 192, y1: 744, vmax: 50, phmax: 14 },
                   bur: { v0: 108, v1: 496, bottom: 516, vmax: 50 },
                   drop: { fall: 120 } };
+    var VMAX = G.bur.vmax;
 
     function px(v) { return G.plot.x0 + (G.plot.x1 - G.plot.x0) * clamp(v, 0, G.plot.vmax) / G.plot.vmax; }
     function py(ph) { return G.plot.y1 - (G.plot.y1 - G.plot.y0) * clamp(ph, 0, G.plot.phmax) / G.plot.phmax; }
 
+    /* ---- the page ------------------------------------------------------------------------- */
     var top = h('div', 'mtop');
-    top.appendChild(h('span', 'mlabel', root.dataset.label || 'Run the titration'));
+    top.appendChild(h('span', 'mlabel', root.dataset.label || 'One Drop'));
     var cnt = h('span', 'mcount');
     top.appendChild(cnt);
 
     var picks = h('div', 'mpicks');
+    var brief = h('p', 'tg-brief');
+    var memo = h('p', 'tg-memo');
+    memo.hidden = true;
+
+    var ask = h('div', 'tg-ask');
+    ask.hidden = true;
+
     var stage = h('div', 'mstage');
     stage.appendChild(scene.svg);
 
-    var nav = h('div', 'mnav');
-    var go = h('button', 'btn make', 'Run the titration');
-    go.type = 'button';
-    nav.appendChild(go);
-    var back = h('button', 'btn ghost', 'Clear the bench');
-    back.type = 'button';
-    nav.appendChild(back);
+    var status = h('div', 'tg-status');
+    var sVol = h('span', 'tg-vol');
+    var sFlask = h('span', 'tg-flask');
+    sFlask.setAttribute('aria-live', 'polite');
+    status.appendChild(sVol);
+    status.appendChild(sFlask);
+
+    function btn(cls, text) { var b = h('button', cls, text); b.type = 'button'; return b; }
+    var nav = h('div', 'mnav tg-controls');
+    var bPour = btn('btn make tg-pour', 'Hold to pour');
+    var bMl = btn('btn ghost', 'Add 1 mL');
+    var bDrop = btn('btn ghost', 'One drop');
+    var bRec = btn('btn make tg-rec', 'Record the endpoint');
+    var bRefill = btn('btn ghost', 'Refill the buret');
+    [bPour, bMl, bDrop, bRec, bRefill].forEach(function (b) { nav.appendChild(b); });
+
+    var calc = h('div', 'tg-calc');
+    calc.hidden = true;
+    var calcQ = h('p', 'tg-calcq');
+    var calcRow = h('div', 'tg-calcrow');
+    var inId = 'tg-in-' + (++seq);
+    var lab = h('label', 'tg-lab', 'Acid concentration');
+    lab.setAttribute('for', inId);
+    var inp = h('input', 'tg-in');
+    inp.id = inId;
+    inp.type = 'text';
+    inp.setAttribute('inputmode', 'decimal');
+    inp.setAttribute('autocomplete', 'off');
+    var unit = h('span', 'tg-unit', 'M');
+    var bCheck = btn('btn make', 'Check my number');
+    [lab, inp, unit, bCheck].forEach(function (x) { calcRow.appendChild(x); });
+    var hint = h('div', 'mhint tg-hint');
+    hint.setAttribute('aria-live', 'polite');
+    calc.appendChild(calcQ);
+    calc.appendChild(calcRow);
+    calc.appendChild(hint);
 
     var out = h('div', 'mverdict');
     out.setAttribute('aria-live', 'polite');
+    var after = h('div', 'mnav tg-after');
+    after.hidden = true;
+    var bAgain = btn('btn ghost', 'Titrate it again');
+    var bNext = btn('btn make', 'Next sample');
+    after.appendChild(bAgain);
+    after.appendChild(bNext);
     var done = h('div', 'mdone');
     done.hidden = true;
 
-    [top, picks, stage, nav, out, done].forEach(function (x) { root.appendChild(x); });
+    [top, picks, brief, memo, ask, stage, status, nav, calc, out, after, done].forEach(function (x) { root.appendChild(x); });
 
-    var state = { pick: null, tried: {}, raf: 0, watch: 0, settled: true };
+    /* ---- state ---------------------------------------------------------------------------- */
+    var best = {};
+    try { best = JSON.parse(load('titrate:best') || '{}') || {}; } catch (e) { best = {}; }
+    var state = {
+      i: 0, it: null, phase: 'play', v: 0, pouring: false, t0: 0, last: 0,
+      swirl: 0, swirlUntil: 0, dropT: 0, cat: '', pred: {}, misses: 0, vstop: 0,
+      lastturn: {}, pool: {}, reveal: 0
+    };
+    var required = levels.filter(function (l) { return !l.optional; });
 
-    cases.forEach(function (it) {
-      var b = h('button', 'mpick', it.name);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () {
-        state.pick = it;
-        picks.querySelectorAll('.mpick').forEach(function (x) {
-          x.classList.toggle('on', x === b);
-          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-        });
-        out.className = 'mverdict';
-        out.textContent = 'Ready. Keep an eye on the flask as well as the chart.';
+    function pips(n) {
+      var s = '';
+      for (var i = 0; i < 3; i++) s += i < n ? '●' : '○';
+      return s;
+    }
+    function paintPicks() {
+      Array.prototype.forEach.call(picks.children, function (b, i) {
+        var l = levels[i], n = best[l.k] || 0;
+        b.classList.toggle('on', i === state.i);
+        b.setAttribute('aria-pressed', i === state.i ? 'true' : 'false');
+        b.lastChild.textContent = n ? pips(n) : '';
+        b.lastChild.setAttribute('aria-label', n ? n + ' of 3' : '');
       });
+      var c = required.filter(function (l) { return best[l.k]; }).length;
+      cnt.textContent = 'Samples done ' + c + ' of ' + required.length;
+      if (c === required.length && root.dataset.done) {
+        done.textContent = root.dataset.done;
+        done.hidden = false;
+        save('titrate:done', '1');
+      }
+    }
+    levels.forEach(function (l, i) {
+      var b = btn('mpick', '');
+      b.appendChild(h('span', 'tg-pname', l.name));
+      b.appendChild(h('span', 'tg-pips', ''));
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { loadLevel(i); });
       picks.appendChild(b);
     });
 
-    /* ---- what the flask holds at a delivered volume ---------------------------------------- */
+    /* ---- chemistry ------------------------------------------------------------------------ */
     function phAt(it, v) {
       var vol = it.va + v;
-      var F = (it.ma * it.va) / vol;         /* total acid, per litre of the mixture it is in */
-      var Cb = (it.mb * v) / vol;            /* titrant delivered, likewise */
+      var F = (it.ma * it.va) / vol;
+      var Cb = (it.mb * v) / vol;
       return -log10(solveH(F, Cb, it.ka === undefined ? null : it.ka));
     }
-    /* MaVa = MbVb, rearranged. This one line is the lesson. */
-    function veqOf(it) { return (it.ma * it.va) / it.mb; }
+    function veqOf(it) { return (it.ma * it.va) / it.mb; }   /* MaVa = MbVb, rearranged */
+    function pinkOf(ph) { return clamp((ph - PINK_LO) / (PINK_HI - PINK_LO), 0, 1); }
+    function turned() { return pinkOf(phAt(state.it, state.v)) > 0.02; }
 
     function trace(it, upto) {
-      var d = [], N = 180;
+      var d = [], N = 200, top2 = Math.min(upto, VMAX);
       for (var i = 0; i <= N; i++) {
-        var v = it.v1 * i / N;
-        if (v > upto) break;
+        var v = top2 * i / N;
         d.push((i ? 'L' : 'M') + px(v).toFixed(1) + ' ' + py(phAt(it, v)).toFixed(1));
       }
       return d.join(' ');
     }
-
-    /* The buffer region, found by looking at the curve rather than by being told -- the same
-       rule 7.11's model used, so the band a reader saw there and the band they see here mean
-       the same thing. Only a weak acid has one. */
     function plateau(it) {
       if (it.ka === undefined || it.ka === null || !it.pka) return null;
       var lo = null, hi = null, N = 360;
       for (var i = 0; i <= N; i++) {
-        var v = it.v1 * i / N;
+        var v = VMAX * i / N;
         if (Math.abs(phAt(it, v) - it.pka) <= 1.0) { if (lo === null) lo = v; hi = v; }
       }
       return lo === null ? null : [lo, hi];
     }
 
+    /* ---- the bench ------------------------------------------------------------------------ */
     function setReadout(big, small) {
       var t = scene.layer('sc-readout-t'), sm = scene.layer('sc-readout-s');
       if (t) t.textContent = big || DASH;
       if (sm) sm.textContent = small || '';
+      op(scene.layer('sc-readout'), big ? 1 : 0);
     }
-    function setFlag(text, on) {
+    function setFlag(text) {
       var t = scene.layer('sc-flag-t');
-      if (t) t.textContent = on && text ? text : DASH;
-      op(scene.layer('sc-flag'), on && text ? 1 : 0);
+      if (t) t.textContent = text || DASH;
+      op(scene.layer('sc-flag'), text ? 1 : 0);
     }
     function setVol(v, on) {
       var t = scene.layer('sc-vol-t');
@@ -2118,28 +2346,26 @@ window.LessonIntro.dests.onedrop = function (ctx, p, t, k) {
       op(g, 1);
       if (t) { t.textContent = n.toFixed(2) + ' mmol'; op(t, 1); }
     }
-    function setBuret(v, on) {
+    function setBuret(v) {
       var g = scene.layer('sc-burliq'), r = scene.layer('sc-burliq-r');
       if (!g || !r) return;
-      if (!on) { op(g, 0); op(scene.layer('sg-burliq'), 1); return; }
-      var y = G.bur.v0 + (G.bur.v1 - G.bur.v0) * clamp(v, 0, G.bur.vmax) / G.bur.vmax;
+      var y = G.bur.v0 + (G.bur.v1 - G.bur.v0) * clamp(v, 0, VMAX) / VMAX;
       r.setAttribute('y', y.toFixed(1));
       r.setAttribute('height', Math.max(0, G.bur.bottom - y).toFixed(1));
       op(g, 1);
       op(scene.layer('sg-burliq'), 0);
     }
-    function setDrop(e, on) {
+    function setDrop(ph) {
       var g = scene.layer('sc-drop');
       if (!g) return;
-      if (!on || e <= 0 || e >= 1) { op(g, 0); g.removeAttribute('transform'); return; }
-      var ph = (e * 7) % 1;
+      if (ph === null || still) { op(g, 0); g.removeAttribute('transform'); return; }
       g.setAttribute('transform', 'translate(0,' + (G.drop.fall * ph).toFixed(1) + ')');
       op(g, 1 - ph * 0.5);
     }
-    function setCurve(d, on) {
+    function setCurve(d) {
       var c = scene.layer('sc-curve');
       if (!c) return;
-      if (!on || !d) { op(c, 0); return; }
+      if (!d) { op(c, 0); return; }
       c.setAttribute('d', d);
       op(c, 1);
     }
@@ -2150,18 +2376,16 @@ window.LessonIntro.dests.onedrop = function (ctx, p, t, k) {
       g.setAttribute('transform', 'translate(' + px(v).toFixed(1) + ',' + py(ph).toFixed(1) + ')');
       op(g, 1);
     }
-    function setPlateau(band, on) {
+    function setPlateau(band) {
       var g = scene.layer('sc-plateau'), r = scene.layer('sc-plateau-r');
       if (!g || !r) return;
-      if (!on || !band) { op(g, 0); return; }
+      if (!band) { op(g, 0); return; }
       r.setAttribute('x', px(band[0]).toFixed(1));
       r.setAttribute('width', Math.max(2, px(band[1]) - px(band[0])).toFixed(1));
       r.setAttribute('y', G.plot.y0);
       r.setAttribute('height', G.plot.y1 - G.plot.y0);
       op(g, 1);
     }
-    /* THE EQUIVALENCE MARKER, in two pieces that move differently -- the point at (volume, pH)
-       and the dropped rule at the volume alone. See the note in _shared/titrationbench.py. */
     function setEqv(veq, phe, label, on) {
       var g = scene.layer('sc-eqv'), ln = scene.layer('sc-eqvline'), t = scene.layer('sc-eqv-t');
       if (!on) {
@@ -2176,157 +2400,383 @@ window.LessonIntro.dests.onedrop = function (ctx, p, t, k) {
         op(g, 1);
       }
       if (ln) { ln.setAttribute('transform', 'translate(' + px(veq).toFixed(1) + ',0)'); op(ln, 1); }
-      if (t) t.textContent = label;
-    }
-    function setWindow(lo, hi, label, on) {
-      var g = scene.layer('sc-window'), r = scene.layer('sc-window-r'), t = scene.layer('sc-window-t');
-      if (!on) { op(g, 0); if (t) t.textContent = DASH; return; }
-      r.setAttribute('y', py(hi).toFixed(1));
-      r.setAttribute('height', Math.max(2, py(lo) - py(hi)).toFixed(1));
       if (t) {
+        /* Past about 31 mL the label would run off the chart, so it hangs to the left instead. */
+        var left = veq > 31;
         t.textContent = label;
-        t.setAttribute('y', (py(hi) + 20).toFixed(1));
+        t.setAttribute('text-anchor', left ? 'end' : 'start');
+        t.setAttribute('x', left ? -16 : 16);
       }
+    }
+    function setWindow(on) {
+      var g = scene.layer('sc-window'), r = scene.layer('sc-window-r'), t = scene.layer('sc-window-t');
+      if (!g || !r) return;
+      if (!on) { op(g, 0); if (t) t.textContent = DASH; return; }
+      r.setAttribute('y', py(PINK_HI).toFixed(1));
+      r.setAttribute('height', Math.max(2, py(PINK_LO) - py(PINK_HI)).toFixed(1));
+      if (t) { t.textContent = 'phenolphthalein turns in here'; t.setAttribute('y', (py(PINK_HI) + 20).toFixed(1)); }
       op(g, 1);
     }
-    /* THE FLASK'S COLOUR IS A READING, not a cue. It is worked out from the pH on every frame. */
-    function setPink(ph, on) {
-      var p0 = scene.layer('sc-pink');
-      if (!p0) return;
-      if (!on) { op(p0, 0); return; }
-      op(p0, clamp((ph - PINK_LO) / (PINK_HI - PINK_LO), 0, 1));
-    }
+    function setPink(a) { op(scene.layer('sc-pink'), a > 0.005 ? clamp(a, 0, 1) : 0); }
 
-    function rest() {
-      if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
-      if (state.watch) { clearTimeout(state.watch); state.watch = 0; }
-      state.settled = true;
+    function clearChart() {
+      setCurve('');
+      setDot(0, 7, false);
+      setPlateau(null);
+      setEqv(0, 7, '', false);
+      setWindow(false);
       setCol('sc-barL', 0, 1, false);
       setCol('sc-barR', 0, 1, false);
-      setBuret(0, false);
-      setDrop(0, false);
-      setCurve('', false);
-      setDot(0, 7, false);
-      setPlateau(null, false);
-      setEqv(0, 7, '', false);
-      setWindow(0, 1, '', false);
-      setPink(0, false);
-      setFlag(null, false);
-      setVol(0, false);
-      setReadout(null, null);
-      ['sc-readout', 'sc-steps', 'sc-step1', 'sc-step2', 'sc-step3'].forEach(function (id) {
-        op(scene.layer(id), 0);
-      });
-      ['sg-pair', 'sg-pairfill', 'sg-burliq'].forEach(function (id) {
-        op(scene.layer(id), 1);
-      });
-      scene.svg.setAttribute('aria-label', root.dataset.restalt
-        || 'The titration bench as it was, the buret full and the chart empty.');
+      ['sc-steps', 'sc-step1', 'sc-step2', 'sc-step3'].forEach(function (id) { op(scene.layer(id), 0); });
+      op(scene.layer('sg-pair'), 0);
+      op(scene.layer('sg-pairfill'), 0);
     }
 
-    function run() {
-      if (!state.pick) {
-        out.className = 'mverdict bad';
-        out.textContent = 'Choose a titration first, then run it.';
-        return;
+    /* ---- what the flask is doing, in words. The colour cue is never colour alone. ---------- */
+    var WORDS = {
+      clear: 'Flask: colourless.',
+      flash: 'Flask: a flash of pink where the base lands, gone at once.',
+      linger: 'Flask: the pink now lingers before it clears.',
+      turned: 'Flask: pink, and it is staying.',
+      empty: 'The buret is empty.'
+    };
+    function swirlOf() {
+      var f = state.v / veqOf(state.it);
+      return Math.pow(clamp((f - 0.7) / 0.3, 0, 1), 3);
+    }
+    function category() {
+      if (turned()) return 'turned';
+      var s = swirlOf();
+      if (s >= 0.45) return 'linger';
+      if (s > 0.01) return 'flash';
+      return 'clear';
+    }
+
+    function paint() {
+      var it = state.it, now = Date.now();
+      var lvl = pinkOf(phAt(it, state.v));
+      setBuret(state.v);
+      setVol(state.v, true);
+      setPink(Math.max(lvl, still ? 0 : state.swirl));
+      var dp = (now - state.dropT) / 260;
+      setDrop(state.pouring ? ((now % 260) / 260) : (dp < 1 ? dp : null));
+      sVol.textContent = 'Buret reading: ' + state.v.toFixed(2) + ' mL delivered';
+      var c = state.v >= VMAX - 0.001 && lvl <= 0.02 ? 'empty' : category();
+      if (c !== state.cat) { state.cat = c; sFlask.textContent = WORDS[c]; }
+      var playing = state.phase === 'play';
+      bRec.disabled = !(playing && lvl > 0.02);
+      bPour.disabled = bMl.disabled = bDrop.disabled = !playing || state.v >= VMAX - 0.001;
+      bRefill.disabled = state.phase === 'ask';
+    }
+
+    function add(dv) {
+      if (state.phase !== 'play') return;
+      state.v = r2(Math.min(VMAX, state.v + dv));
+      var now = Date.now();
+      state.dropT = now;
+      if (!turned()) {
+        var s = swirlOf();
+        if (s > 0.01) {
+          state.swirl = Math.max(state.swirl, 0.14 + 0.5 * s);
+          state.swirlUntil = now + 90 + 1500 * s * s;
+        }
+      } else {
+        state.swirl = 0;
       }
-      var it = state.pick, t0 = null, DUR = 5000;
-      var band = plateau(it);
-      var veq = veqOf(it), phe = phAt(it, veq);
-      var usesPair = !!it.pka;                       /* only a weak acid has a pair in the flask */
-      var total = it.ma * it.va;                     /* millimoles of acid the flask started with */
-      go.disabled = true;
-      state.settled = false;
+      if (state.v >= VMAX - 0.001) state.pouring = false;
+    }
+
+    /* The one clock in the model: pours while the button is held and lets the swirl fade. */
+    setInterval(function () {
+      if (state.phase !== 'play' && state.phase !== 'ask') return;
+      var now = Date.now();
+      if (state.pouring) {
+        var dt = Math.min(0.2, (now - state.last) / 1000), held = (now - state.t0) / 1000;
+        var rate = held < 0.5 ? 1.0 : Math.min(5, 1.0 + (held - 0.5) * 3.5);   /* mL per second */
+        state.last = now;
+        add(rate * dt);
+      }
+      if (state.swirl > 0 && now > state.swirlUntil) {
+        state.swirl *= 0.72;
+        if (state.swirl < 0.01) state.swirl = 0;
+      }
+      paint();
+    }, 50);
+
+    function startPour() {
+      if (state.phase !== 'play' || state.pouring || bPour.disabled) return;
+      state.pouring = true;
+      state.t0 = state.last = Date.now();
+      bPour.classList.add('on');
+    }
+    function stopPour() {
+      state.pouring = false;
+      bPour.classList.remove('on');
+    }
+    bPour.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      try { bPour.setPointerCapture(e.pointerId); } catch (x) {}
+      startPour();
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'].forEach(function (ev) {
+      bPour.addEventListener(ev, stopPour);
+    });
+    bPour.addEventListener('keydown', function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter' && e.key !== 'Spacebar') return;
+      e.preventDefault();
+      if (!e.repeat) startPour();
+    });
+    bPour.addEventListener('keyup', function (e) {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'Spacebar') stopPour();
+    });
+    bPour.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    bMl.addEventListener('click', function () { add(1.0); paint(); });
+    bDrop.addEventListener('click', function () { add(DROP); paint(); });
+
+    /* ---- a level, from the top ------------------------------------------------------------- */
+    function sample(l) {
+      /* A free-play level draws its unknown from a pool, in order from a random start, so two
+         runs in a row are never the same sample. Everything else about it is the level's own. */
+      if (!l.random || !l.pool || !l.pool.length) return l;
+      var p = state.pool[l.k];
+      if (p === undefined) p = Math.floor(Math.random() * l.pool.length);
+      state.pool[l.k] = p;
+      var it = {}, k;
+      for (k in l) it[k] = l[k];
+      it.ma = l.pool[p % l.pool.length];
+      return it;
+    }
+
+    function resetRun() {
+      stopPour();
+      state.v = 0; state.swirl = 0; state.cat = ''; state.misses = 0; state.vstop = 0;
+      if (state.reveal) { clearInterval(state.reveal); state.reveal = 0; }
+      clearChart();
+      setFlag(state.it.flask);
+      setReadout('no pH meter on this run', 'the colour in the flask is your only instrument');
+      calc.hidden = true;
+      hint.textContent = '';
+      inp.value = '';
       out.className = 'mverdict';
       out.textContent = '';
-      if (state.raf) cancelAnimationFrame(state.raf);
-
-      function step(now) {
-        if (t0 === null) t0 = now;
-        var p = still ? 1 : Math.min(1, (now - t0) / DUR);
-        var e = ease(p);
-        var v = it.v1 * e;
-        var ph = phAt(it, v);
-
-        setBuret(v, true);
-        setDrop(e, e > 0.03 && e < 0.98);
-        setVol(v, e > 0.03);
-        setCurve(trace(it, v), e > 0.02);
-        setDot(v, ph, e > 0.02);
-        setPink(ph, true);
-        setFlag(it.flask, !!it.flask && e > 0.08);
-        setPlateau(band, !!it.plateau && e > 0.2);
-        setWindow(PINK_LO, PINK_HI, 'phenolphthalein turns in here',
-                  !!it.window && e > 0.2);
-
-        /* THE MARKER GOES UP WHEN THE BURET PASSES IT, not before. You do not get to mark an
-           equivalence point you have not reached yet. */
-        setEqv(veq, phe, 'equivalence · ' + veq.toFixed(1) + ' mL · pH ' + phe.toFixed(2),
-               !!it.eqv && v >= veq);
-
-        /* 7.11's two columns, back where they are literally correct: un-neutralised weak acid
-           beside the conjugate base made from it, which is a buffer. A strong acid leaves none
-           of itself intact, so there is no pair and the columns stay down. */
-        if (usesPair) {
-          op(scene.layer('sg-pair'), 1);
-          op(scene.layer('sg-pairfill'), 0);
-          var nb = Math.min(it.mb * v, total);
-          setCol('sc-barL', Math.max(0, total - nb), total, true);
-          setCol('sc-barR', nb, total, true);
-        } else {
-          op(scene.layer('sg-pair'), 0);
-          op(scene.layer('sg-pairfill'), 0);
-          setCol('sc-barL', 0, 1, false);
-          setCol('sc-barR', 0, 1, false);
-        }
-
-        if (it.tour && it.tour.length) {
-          var tj = Math.min(it.tour.length - 1, Math.floor(e * it.tour.length));
-          setReadout(it.tour[tj][0], it.tour[tj][1]);
-        } else {
-          setReadout('pH ' + ph.toFixed(2), v.toFixed(2) + ' mL of titrant delivered');
-        }
-        op(scene.layer('sc-readout'), Math.min(1, e * 3));
-
-        if (p < 1) { state.raf = requestAnimationFrame(step); return; }
-        state.raf = 0;
-        if (state.watch) { clearTimeout(state.watch); state.watch = 0; }
-        if (state.settled) return;
-        state.settled = true;
-        setDrop(1, false);
-        go.disabled = false;
-        scene.svg.setAttribute('aria-label', it.alt || 'The bench after the titration.');
-        out.className = 'mverdict good';
-        out.textContent = it.t;
-        state.tried[it.k] = true;
-        var cntN = Object.keys(state.tried).length;
-        cnt.textContent = 'Tried ' + cntN + ' of ' + cases.length;
-        if (cntN === cases.length && root.dataset.done) {
-          done.textContent = root.dataset.done;
-          done.hidden = false;
-          save('titrate:done', '1');
-        }
-      }
-      state.raf = requestAnimationFrame(step);
-      /* rafWatchdog: finish the run even if requestAnimationFrame never fires again. */
-      if (state.watch) clearTimeout(state.watch);
-      state.watch = setTimeout(function () {
-        if (state.settled) return;
-        if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
-        t0 = 0;             /* pin it first, or step treats this call as the START of the run */
-        step(DUR + 50);
-      }, DUR + 400);
+      after.hidden = true;
+      var lt = state.lastturn[state.it.k + ':' + state.it.ma];
+      memo.hidden = !lt;
+      if (lt) memo.textContent = 'Last run on this sample, the pink stayed at ' + lt.toFixed(2) + ' mL.';
+      scene.svg.setAttribute('aria-label', root.dataset.restalt
+        || 'The titration bench: the buret full, the flask colourless, the chart empty.');
     }
 
-    go.addEventListener('click', run);
-    back.addEventListener('click', function () {
-      rest();
-      out.className = 'mverdict';
-      out.textContent = 'Bench cleared.';
+    function loadLevel(i) {
+      state.i = i;
+      state.it = sample(levels[i]);
+      brief.textContent = state.it.brief || '';
+      resetRun();
+      var it = state.it;
+      if (it.ask && !state.pred[it.k]) {
+        state.phase = 'ask';
+        ask.textContent = '';
+        ask.appendChild(h('p', 'tg-askq', it.askq || 'Before you pour: where will the pH sit at the equivalence point?'));
+        var row = h('div', 'tg-askrow');
+        (it.opts || []).forEach(function (o) {
+          var b = btn('btn ghost', o[1]);
+          b.addEventListener('click', function () {
+            state.pred[it.k] = o[0];
+            ask.textContent = '';
+            ask.appendChild(h('p', 'tg-askq', 'You said: ' + o[1].toLowerCase() + '. Now find out.'));
+            state.phase = 'play';
+            paint();
+            bPour.focus();
+          });
+          row.appendChild(b);
+        });
+        ask.appendChild(row);
+        ask.hidden = false;
+      } else {
+        state.phase = 'play';
+        ask.hidden = !it.ask;
+        if (it.ask) {
+          ask.textContent = '';
+          ask.appendChild(h('p', 'tg-askq', 'Your prediction for this sample is already locked in.'));
+        }
+      }
+      paintPicks();
+      paint();
+    }
+
+    bRefill.addEventListener('click', function () {
+      if (state.phase === 'ask') return;
+      state.phase = 'play';
+      resetRun();
+      paint();
+      sFlask.textContent = 'Buret refilled. Same sample.';
+      state.cat = 'refilled';
     });
 
-    cnt.textContent = 'Tried 0 of ' + cases.length;
-    rest();
+    /* ---- stop: read the buret, do the arithmetic ------------------------------------------- */
+    bRec.addEventListener('click', function () {
+      if (state.phase !== 'play' || !turned()) return;
+      stopPour();
+      var it = state.it;
+      state.phase = 'calc';
+      state.vstop = state.v;
+      state.lastturn[it.k + ':' + it.ma] = state.v;
+      memo.hidden = true;
+      calcQ.textContent = 'Endpoint recorded. You delivered ' + state.vstop.toFixed(2) + ' mL of '
+        + it.mb.toFixed(3) + ' M NaOH into ' + it.va.toFixed(1) + ' mL of acid, one base for one acid. '
+        + 'What was the acid’s concentration?';
+      calc.hidden = false;
+      hint.textContent = '';
+      inp.disabled = false;
+      bCheck.disabled = false;
+      paint();
+      inp.focus();
+    });
+
+    function near(x, y) { return y !== 0 && Math.abs(x - y) / Math.abs(y) <= 0.006; }
+
+    /* THE THIRD MISS GETS THE WORKING, with the student's own buret reading in it. Two hints
+       are enough to find out whether a nudge will do; after that, a stuck student learns more
+       from seeing the three lines done than from guessing a fourth time. Asked for by the
+       course builder, 2026-12-17: it is the one place this model shows an answer. */
+    function worked(want) {
+      var it = state.it, molb = it.mb * state.vstop / 1000, ans = parseFloat(want.toPrecision(3));
+      hint.textContent = '';
+      hint.appendChild(h('p', 'tg-wk', 'Here is the working, with your own buret reading in it.'));
+      var ol = h('ol', 'tg-wklist');
+      ol.appendChild(h('li', null, 'Moles of base delivered: ' + it.mb.toFixed(3) + ' M × '
+        + (state.vstop / 1000).toFixed(5) + ' L = ' + molb.toPrecision(4) + ' mol.'));
+      ol.appendChild(h('li', null, 'One base for one acid, so the flask held '
+        + molb.toPrecision(4) + ' mol of acid.'));
+      ol.appendChild(h('li', null, 'Concentration of the acid: ' + molb.toPrecision(4) + ' mol ÷ '
+        + (it.va / 1000).toFixed(4) + ' L = ' + ans + ' M.'));
+      hint.appendChild(ol);
+      hint.appendChild(h('p', 'tg-wk', 'Follow each line with your calculator before you go on. '
+        + 'The next sample is yours to do.'));
+      var go = btn('btn make', 'Show me the chart');
+      go.addEventListener('click', function () { result(ans, true); });
+      hint.appendChild(go);
+      inp.disabled = true;
+      bCheck.disabled = true;
+      go.focus();
+    }
+
+    function check() {
+      if (state.phase !== 'calc') return;
+      var it = state.it, raw = (inp.value || '').replace(',', '.').replace(/[^0-9.eE+-]/g, '');
+      var x = parseFloat(raw);
+      if (!isFinite(x) || x <= 0) {
+        hint.textContent = 'Type the concentration as a number, in moles per litre.';
+        return;
+      }
+      var want = it.mb * state.vstop / it.va;           /* from THEIR reading, not the true one */
+      if (near(x, want)) { result(x); return; }
+      state.misses++;
+      if (state.misses >= 3) { worked(want); return; }
+      var msg;
+      if (near(x, want * 1000) || near(x, want / 1000)) {
+        msg = 'Your digits look right but the size does not. Check millilitres against litres: both volumes have to be in the same unit before you divide.';
+      } else if (near(x, it.mb * it.va / state.vstop)) {
+        msg = 'The two volumes are the wrong way round. Use the direction check: it took '
+          + (state.vstop > it.va ? 'more' : 'less') + ' base than there was acid, so the acid must be the '
+          + (state.vstop > it.va ? 'more' : 'less') + ' concentrated of the two.';
+      } else if (near(x, it.mb * state.vstop / 1000) || near(x, it.mb * state.vstop)) {
+        msg = 'That is the amount of acid in the flask, not its concentration. Concentration is moles per litre, so one step is left: divide by the acid’s volume.';
+      } else if (state.misses === 1) {
+        msg = 'Start with the one solution you know for certain: the base. Its molarity times the volume you delivered, in litres, is the moles of base. One base for one acid, so that is also the moles of acid. Then divide by the acid’s volume in litres.';
+      } else {
+        msg = 'Work it in three lines, the way the worked titration does: moles of base delivered; the same number of moles of acid; then moles divided by the acid’s volume. Use your own buret reading, not the textbook’s.';
+      }
+      hint.textContent = msg;
+      if (state.misses >= 2 && root.dataset.worked) {
+        var a = h('a', 'tg-there', 'Take me to the worked titration');
+        a.href = '#' + root.dataset.worked;
+        hint.appendChild(document.createTextNode(' '));
+        hint.appendChild(a);
+      }
+    }
+    bCheck.addEventListener('click', check);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+
+    /* ---- the payoff: now you get the chart ------------------------------------------------- */
+    function result(x, shown) {
+      var it = state.it;
+      state.phase = 'result';
+      calc.hidden = true;
+      var veq = veqOf(it), phe = phAt(it, veq), vs = state.vstop;
+      var over = vs - veq, drops = Math.round(Math.abs(over) / DROP);
+      var n = Math.abs(over) <= GOOD + 1e-9 ? 3 : (Math.abs(over) <= FAIR + 1e-9 ? 2 : 1);
+      var pct = (x - it.ma) / it.ma * 100;
+
+      setReadout('equivalence at ' + veq.toFixed(2) + ' mL', 'you stopped at ' + vs.toFixed(2) + ' mL');
+      setWindow(!!it.window);
+      setPlateau(it.plateau ? plateau(it) : null);
+      if (it.pka) {
+        var total = it.ma * it.va, nb = Math.min(it.mb * vs, total);
+        op(scene.layer('sg-pair'), 1);
+        setCol('sc-barL', Math.max(0, total - nb), total, true);
+        setCol('sc-barR', nb, total, true);
+      }
+      function finish() {
+        setCurve(trace(it, vs));
+        setDot(vs, phAt(it, vs), true);
+        setEqv(veq, phe, 'equivalence · ' + veq.toFixed(2) + ' mL · pH ' + phe.toFixed(2), true);
+      }
+      if (still) finish();
+      else {
+        var t0 = Date.now(), DUR = 1400;
+        if (state.reveal) clearInterval(state.reveal);
+        state.reveal = setInterval(function () {
+          var p = Math.min(1, (Date.now() - t0) / DUR);
+          setCurve(trace(it, Math.max(0.2, vs * p)));
+          if (p >= 1) { clearInterval(state.reveal); state.reveal = 0; finish(); }
+        }, 40);
+      }
+
+      var where;
+      if (Math.abs(over) < DROP / 2) where = 'You stopped on the equivalence point itself.';
+      else if (over > 0) where = 'You stopped ' + over.toFixed(2) + ' mL past the equivalence point, about '
+        + drops + (drops === 1 ? ' drop.' : ' drops.');
+      else where = 'You stopped ' + Math.abs(over).toFixed(2) + ' mL before the equivalence point: the indicator turned a touch early.';
+      var how = (shown ? 'For your reading the working gives ' : 'Your arithmetic is right for your reading, and it gives ') + String(x) + ' M. The acid was '
+        + it.ma.toPrecision(3) + ' M, so your answer is '
+        + (Math.abs(pct) < 0.05 ? 'exact.' : Math.abs(pct).toFixed(1) + '% ' + (pct > 0 ? 'high.' : 'low.'));
+      var rate = n === 3 ? 'Within two drops: that is a titration you could sign.'
+        : (n === 2 ? 'Close, but every drop past the mark went straight into your answer.'
+          : 'That overshoot is the whole error in your answer. Refill and run this sample again: you now know roughly where it turns.');
+      var pred = '';
+      if (it.ask && state.pred[it.k]) {
+        var truth = phe > 7.2 ? 'above' : (phe < 6.8 ? 'below' : '7');
+        pred = state.pred[it.k] === truth
+          ? ' You predicted the equivalence pH correctly: the marker sits at ' + phe.toFixed(2) + '.'
+          : ' Check your prediction against the marker: the equivalence point sits at pH ' + phe.toFixed(2) + '.';
+      }
+
+      out.className = 'mverdict ' + (n >= 2 ? 'good' : 'bad');
+      out.textContent = '';
+      var p1 = h('p', 'tg-score');
+      var pp = h('span', 'tg-pips big', pips(n));
+      pp.setAttribute('aria-label', n + ' of 3');
+      p1.appendChild(pp);
+      p1.appendChild(document.createTextNode(' ' + where + ' ' + how + ' ' + rate + pred));
+      out.appendChild(p1);
+      if (it.t) out.appendChild(h('p', 'tg-teach', it.t));
+
+      if (!best[it.k] || n > best[it.k]) { best[it.k] = n; save('titrate:best', JSON.stringify(best)); }
+      if (it.random) state.pool[it.k] = (state.pool[it.k] || 0) + 1;
+      scene.svg.setAttribute('aria-label', (it.alt || 'The bench after the titration.') + ' ' + where);
+      bAgain.textContent = it.random ? 'Give me a new unknown' : 'Titrate it again';
+      bNext.hidden = state.i >= levels.length - 1;
+      after.hidden = false;
+      paintPicks();
+      paint();
+    }
+    bAgain.addEventListener('click', function () { loadLevel(state.i); bPour.focus(); });
+    bNext.addEventListener('click', function () {
+      if (state.i < levels.length - 1) { loadLevel(state.i + 1); picks.children[state.i].focus(); }
+    });
+
+    loadLevel(0);
   });
 })();
 

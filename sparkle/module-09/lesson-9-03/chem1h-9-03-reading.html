@@ -829,6 +829,141 @@ body.di-lock { overflow: hidden; }
   }
 }
 
+/* ---- "The Wager": the game layer on the same stage ------------------------------------- */
+.model[data-model="halflife"] [hidden] {
+  display: none !important;
+}
+
+.model[data-model="halflife"] .mpick {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.model[data-model="halflife"] .wg-pips {
+  letter-spacing: 2px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.model[data-model="halflife"] .wg-pips.big {
+  font-size: 1.15em;
+  margin-right: 4px;
+}
+
+.model[data-model="halflife"] .wg-brief {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.model[data-model="halflife"] .wg-panel {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line, #d9d2c3);
+  border-radius: 12px;
+  background: var(--card, #fffdf8);
+  color: var(--ink, #1f2a44);
+}
+
+.model[data-model="halflife"] .wg-ask {
+  margin: 0 0 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.model[data-model="halflife"] .wg-row,
+.model[data-model="halflife"] .wg-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.model[data-model="halflife"] .wg-lab {
+  font-weight: 600;
+}
+
+.model[data-model="halflife"] .wg-in {
+  width: 7.5em;
+  padding: 8px 10px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: #1f2a44;
+  background: #fff;
+  border: 2px solid var(--line, #d9d2c3);
+  border-radius: 8px;
+}
+
+.model[data-model="halflife"] .wg-in:focus {
+  outline: 3px solid var(--spark, #7dffcf);
+  outline-offset: 1px;
+}
+
+.model[data-model="halflife"] .btn:disabled,
+.model[data-model="halflife"] .wg-in:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.model[data-model="halflife"] .wg-hint {
+  margin-top: 10px;
+  line-height: 1.5;
+  min-height: 1.5em;
+}
+
+.model[data-model="halflife"] .wg-hint:empty {
+  display: none;
+}
+
+.model[data-model="halflife"] .wg-there {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.model[data-model="halflife"] .wg-wk {
+  margin: 0 0 8px;
+}
+
+.model[data-model="halflife"] .wg-wklist {
+  margin: 0 0 10px;
+  padding-left: 1.4em;
+  line-height: 1.6;
+}
+
+.model[data-model="halflife"] .wg-table {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.model[data-model="halflife"] .wg-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 6px;
+}
+
+.model[data-model="halflife"] .wg-score {
+  margin: 0 0 8px;
+}
+
+.model[data-model="halflife"] .wg-teach {
+  margin: 0;
+}
+
+.model[data-model="halflife"] .mverdict .btn {
+  margin-top: 4px;
+}
+
+.model[data-model="halflife"] .wg-after {
+  margin-top: 12px;
+}
+
+@media (max-width: 560px) {
+  .model[data-model="halflife"] .wg-choices .btn {
+    flex: 1 1 100%;
+  }
+}
+
 </style>
 </head>
 <body class="band-high" data-lesson-key="chem1h-9-03" data-look="cosmos" data-guide-voice="deep" data-intro="dive" data-intro-eyebrow="Quarter 4 · Module 9 · Lesson" data-intro-title="Nobody Can Say When. Everybody Can Say How Many." data-intro-words="RANDOM|YET|STEADY|HALVE|AGAIN" data-intro-dest="halving" data-intro-key="chem1h-9-03-intro" data-intro-journey="atom" data-look-glyphs="½¼⅛t½">
@@ -952,11 +1087,12 @@ body.di-lock { overflow: hidden; }
     </section>
 
     <section class="section">
-      <h2 id="sec-model">Try it · six clocks, and a sample that will not quite behave</h2>
-      <p>Each case hands the board a nuclide, its half-life, how long has gone by, and how much there was to start with. Nothing else. Everything the board then shows — the count, the fraction, the mass, the curve, the halvings — it works out. And it does it <em>twice</em>: once as the smooth population curve on the left, and once by flipping a coin for each of two hundred and fifty-six individual nuclei on the right. <strong>Watch those two disagree.</strong></p>
+      <h2 id="sec-model">Try it · the wager</h2>
+      <p>This time the board does nothing until you have bet on it. Five rounds. In the first you bet on a single nucleus, and you will find out what that is worth. In the rest you bet on the crowd, and that bet can be <em>won</em>: count the half-lives, then halve. The sample is two hundred and fifty-six nuclei, each decided by its own coin-flip, fresh every run. <strong>Watch how close the crowd comes to your arithmetic, and how it never quite lands on it.</strong></p>
       <div class="confid" data-k="c903-pre"><span>Before you run them — how sure are you that, given a half-life and an elapsed time, you could work out the mass remaining without being shown the steps?</span><button data-v="1">Guessing</button><button data-v="2">Fairly sure</button><button data-v="3">Certain</button></div>
       <div class="predict" data-answer="c" data-k="count-predict"><div class="pq">You have 40 g of a nuclide and three half-lives go by. How much is left?</div><div class="popts"><button data-k="a">0 g — three halves is the whole thing</button><button data-k="b">13.3 g — forty divided by three</button><button data-k="c">5 g — halve it three times</button></div><div class="pout">5 g: 40 → 20 → 10 → 5. The other two answers are the two classic wrong moves, and they are worth naming. One subtracts halves linearly, as though the sample lost the <em>same amount</em> each time. The other divides by n instead of halving n times. Both treat decay as a steady drain. It is not a drain — it is a fixed <em>fraction</em> lost in each equal stretch, which is a completely different shape.</div></div>
-      <div class="model" data-model="halflife" data-label="Run the clock" data-scene="decayclock" data-restalt="The board at rest: an empty plot with its axes named, a sample of 256 hollow circles, and a blank nuclide card." data-done="Six clocks, from six hours to four and a half billion years, and one piece of arithmetic served every one of them. Look back at the plots rather than the numbers: every curve is the same shape. Only the numbers on the time axis changed. That is what it means for the half-life to be constant — not that all nuclides share one, but that each one keeps its own, forever, and the shape that follows is always this." data-cases="[{&quot;k&quot;: &quot;i131&quot;, &quot;name&quot;: &quot;Iodine-131 · 24 days&quot;, &quot;elem&quot;: &quot;Iodine-131&quot;, &quot;nuc&quot;: &quot;¹³¹₅₃I&quot;, &quot;thalf&quot;: 8, &quot;elapsed&quot;: 24, &quot;unit&quot;: &quot;days&quot;, &quot;mass0&quot;: 80.0, &quot;munit&quot;: &quot;g&quot;, &quot;verdict&quot;: &quot;THREE HALVINGS, NOT THREE SUBTRACTIONS&quot;, &quot;why&quot;: &quot;eighty does not go to zero in three steps, it goes eighty, forty, twenty, ten — and that is the only move this lesson actually asks you to make&quot;, &quot;note&quot;: &quot;the worked example · count first, then halve&quot;, &quot;alt&quot;: &quot;The plot shows a curve falling from the top left and flattening as it goes, with three halving marks on it. The sample shows most of its circles dark and a scattering still lit. The strip reads 80.0 g times one eighth equals 10.0 g.&quot;, &quot;t&quot;: &quot;Start here. Twenty-four days, an eight-day half-life, so n is three — and three means halve three times, not subtract three halves. Watch the curve as it draws: the first eight days cost forty grams, the last eight days cost ten. Equal stretches of time, wildly unequal losses. That is the shape your straight-line sketch was missing.&quot;}, {&quot;k&quot;: &quot;tc99m&quot;, &quot;name&quot;: &quot;Technetium-99m · 24 hours&quot;, &quot;elem&quot;: &quot;Technetium-99m&quot;, &quot;nuc&quot;: &quot;⁹⁹ᵐ₄₃Tc&quot;, &quot;thalf&quot;: 6, &quot;elapsed&quot;: 24, &quot;unit&quot;: &quot;hours&quot;, &quot;mass0&quot;: 20.0, &quot;munit&quot;: &quot;g&quot;, &quot;verdict&quot;: &quot;FOUR HALVINGS IN A SINGLE DAY&quot;, &quot;why&quot;: &quot;short enough that a patient is not carrying it around tomorrow, long enough that the scan can be done today — and that balance is why this one nuclide dominates diagnostic imaging&quot;, &quot;note&quot;: &quot;the gamma emitter from the last lesson, now with a clock on it&quot;, &quot;alt&quot;: &quot;The plot shows a curve falling steeply and flattening, with four halving marks. The sample has only a handful of circles still lit. The strip reads 20.0 g times one sixteenth equals 1.25 g.&quot;, &quot;t&quot;: &quot;The same nuclide you met in Lesson 9.02, the one whose equation read the same on both sides. Here is the number that equation could not show you: six hours. Four of those fit in a day, so a sixteenth is left by this time tomorrow. Now you can see why hospitals use it — and why they cannot keep it on a shelf. A supply delivered on Monday is essentially gone by Tuesday.&quot;}, {&quot;k&quot;: &quot;co60&quot;, &quot;name&quot;: &quot;Cobalt-60 · 15.81 years&quot;, &quot;elem&quot;: &quot;Cobalt-60&quot;, &quot;nuc&quot;: &quot;⁶⁰₂₇Co&quot;, &quot;thalf&quot;: 5.27, &quot;elapsed&quot;: 15.81, &quot;unit&quot;: &quot;years&quot;, &quot;mass0&quot;: 8.0, &quot;munit&quot;: &quot;g&quot;, &quot;verdict&quot;: &quot;THE HALF-LIFE NEED NOT BE A ROUND NUMBER&quot;, &quot;why&quot;: &quot;nothing about the arithmetic cares that 5.27 is awkward — divide, get three, and halve three times, exactly as before&quot;, &quot;note&quot;: &quot;a half-life measured, not chosen&quot;, &quot;alt&quot;: &quot;The plot shows a curve with three halving marks, the time axis numbered in years at 5.27, 10.54 and 15.81. The strip reads 8.0 g times one eighth equals 1.00 g.&quot;, &quot;t&quot;: &quot;Look at the time axis. 5.27, 10.54, 15.81 — nobody picked those. A half-life is a measured quantity, not a chosen one, and it comes out however it comes out. The arithmetic does not mind in the least: 15.81 divided by 5.27 is three, and three halvings take eight grams to one. If a problem hands you an ugly half-life, that is a sign it is a real one.&quot;}, {&quot;k&quot;: &quot;c14bone&quot;, &quot;name&quot;: &quot;Carbon-14 · a bone at ¼&quot;, &quot;elem&quot;: &quot;Carbon-14&quot;, &quot;nuc&quot;: &quot;¹⁴₆C&quot;, &quot;thalf&quot;: 5730, &quot;elapsed&quot;: 11460, &quot;unit&quot;: &quot;years&quot;, &quot;mass0&quot;: 12.0, &quot;munit&quot;: &quot;g&quot;, &quot;verdict&quot;: &quot;A QUARTER LEFT MEANS TWO HALF-LIVES&quot;, &quot;why&quot;: &quot;dating runs the arithmetic backwards: you measure the fraction, read off how many halvings that is, and multiply by the half-life&quot;, &quot;note&quot;: &quot;this is the calculation that reads an age&quot;, &quot;alt&quot;: &quot;The plot shows a curve with two halving marks, the time axis numbered in years at 5730 and 11460. The strip reads 12.0 g times one quarter equals 3.00 g.&quot;, &quot;t&quot;: &quot;This one runs in the other direction, and it is the direction that matters. Nobody digs up a bone knowing how old it is; they measure how much carbon-14 is left. A quarter. A quarter is one half and then half again, so two half-lives have passed, so about eleven thousand four hundred and sixty years. The measurement gave you the fraction and the fraction gave you the time.&quot;}, {&quot;k&quot;: &quot;c14limit&quot;, &quot;name&quot;: &quot;Carbon-14 · 45,840 years&quot;, &quot;elem&quot;: &quot;Carbon-14&quot;, &quot;nuc&quot;: &quot;¹⁴₆C&quot;, &quot;thalf&quot;: 5730, &quot;elapsed&quot;: 45840, &quot;unit&quot;: &quot;years&quot;, &quot;mass0&quot;: 12.0, &quot;munit&quot;: &quot;g&quot;, &quot;verdict&quot;: &quot;THE ARITHMETIC IS FINE. THE SIGNAL IS NOT.&quot;, &quot;why&quot;: &quot;one surviving nucleus in two hundred and fifty-six is still a perfectly good answer on paper, and still far too few decays to pick out of the background in a laboratory&quot;, &quot;note&quot;: &quot;eight half-lives · just past where the method gives out&quot;, &quot;alt&quot;: &quot;The plot shows a curve pressed almost flat against the bottom axis with eight halving marks along it. The sample has a single circle still lit. The strip reads 12.0 g times one two-hundred-and-fifty-sixth equals 0.0469 g.&quot;, &quot;t&quot;: &quot;Eight half-lives. The curve is flat against the floor and the sample is down to one. Notice what has NOT happened: the arithmetic has not broken, the half-life has not drifted, (1/2) to the eighth is still exactly one two-hundred-and-fifty-sixth. What has run out is the signal. So few decays are left that they cannot be told from the background, which is why radiocarbon dating stops around fifty thousand years — a limit of the instrument, not of the chemistry.&quot;}, {&quot;k&quot;: &quot;u238&quot;, &quot;name&quot;: &quot;Uranium-238 · 4.5 billion years&quot;, &quot;elem&quot;: &quot;Uranium-238&quot;, &quot;nuc&quot;: &quot;²³⁸₉₂U&quot;, &quot;thalf&quot;: 4.5, &quot;elapsed&quot;: 4.5, &quot;unit&quot;: &quot;billion years&quot;, &quot;mass0&quot;: 80.0, &quot;munit&quot;: &quot;g&quot;, &quot;verdict&quot;: &quot;ONE HALF-LIFE, AND THE EARTH IS YOUNGER THAN IT&quot;, &quot;why&quot;: &quot;the same curve, the same rule, the same first move — and a unit on the time axis roughly six trillion times longer than technetium&#x27;s&quot;, &quot;note&quot;: &quot;run this straight after the technetium case&quot;, &quot;alt&quot;: &quot;The plot shows a curve with a single halving mark at the middle, the time axis numbered 4.5 and 9 billion years. Half the sample&#x27;s circles are still lit. The strip reads 80.0 g times one half equals 40.0 g.&quot;, &quot;t&quot;: &quot;Run this immediately after technetium-99m and let the contrast land. Same board, same arithmetic, same shape of curve — and the time axis has gone from hours to billions of years. Half the uranium-238 that existed when the Earth formed is still here, which is precisely why it can date rocks that carbon-14 could not touch. Pick the clock to match the age you are after: that is the whole skill.&quot;}]"></div>
+      <div class="model" data-model="halflife" data-label="The Wager" data-scene="decayclock" data-restalt="The board waiting for a wager: an empty plot with its axes named, a sample of 256 circles, and the nuclide&#x27;s card." data-done="Five rounds, and look at which bets you could win. Not the one on a single nucleus: nobody can call that, and nobody ever will. Every bet on the crowd, though, came down to the same two moves, count the half-lives and then halve, whether the clock ran for days or for billions of years. Random one at a time; a clock a crowd at a time." data-rounds="[{&quot;k&quot;: &quot;single&quot;, &quot;kind&quot;: &quot;single&quot;, &quot;name&quot;: &quot;1 · One nucleus&quot;, &quot;elem&quot;: &quot;Iodine-131&quot;, &quot;nuc&quot;: &quot;¹³¹₅₃I&quot;, &quot;thalf&quot;: 8, &quot;unit&quot;: &quot;days&quot;, &quot;bets&quot;: 3, &quot;ref&quot;: &quot;sec-first&quot;, &quot;note&quot;: &quot;one nucleus · one half-life · three bets&quot;, &quot;brief&quot;: &quot;Start small. One nucleus of iodine-131 is ringed in gold, and eight days, one half-life, are about to go by. Will it still be there? Place your bet, three times over, on three different nuclei.&quot;, &quot;verdict&quot;: &quot;ONE NUCLEUS CANNOT BE CALLED&quot;, &quot;why&quot;: &quot;its chance over one half-life is exactly one in two, whatever you know about it — and yet look at how close to half the crowd came every time&quot;, &quot;alt&quot;: &quot;The sample after one half-life, about half its circles dark, with one nucleus ringed in gold. The plot shows the curve falling to one half.&quot;, &quot;t&quot;: &quot;However your three calls went, you were guessing, and so is everybody else: over one half-life a single nucleus has exactly one chance in two, the same as a coin. But look back at the crowd. Three runs, and each time close to 128 of the 256 were left. One flip tells you nothing; a crowd of flips comes out near half every time. The next rounds let you bet on the crowd instead.&quot;}, {&quot;k&quot;: &quot;i131&quot;, &quot;kind&quot;: &quot;count&quot;, &quot;name&quot;: &quot;2 · The crowd&quot;, &quot;elem&quot;: &quot;Iodine-131&quot;, &quot;nuc&quot;: &quot;¹³¹₅₃I&quot;, &quot;thalf&quot;: 8, &quot;elapsed&quot;: 24, &quot;unit&quot;: &quot;days&quot;, &quot;ref&quot;: &quot;sec-half&quot;, &quot;note&quot;: &quot;count first, then halve&quot;, &quot;brief&quot;: &quot;Now bet on all 256 at once. Iodine-131 again, half-life 8 days, and this time 24 days go by. How many of the 256 will still be here? Work it out before you bet: the arithmetic gives one number, and that is the number to wager.&quot;, &quot;verdict&quot;: &quot;THREE HALVINGS, NOT THREE SUBTRACTIONS&quot;, &quot;why&quot;: &quot;two hundred and fifty-six does not go to zero in three steps, it goes to one hundred and twenty-eight, sixty-four, thirty-two — and that is the only move this lesson actually asks you to make&quot;, &quot;alt&quot;: &quot;The plot shows a curve falling from the top left and flattening as it goes, with three halving marks on it. The sample shows most of its circles dark and a scattering still lit.&quot;, &quot;t&quot;: &quot;Twenty-four days, an eight-day half-life, so n is three — and three means halve three times, not subtract three halves. Look at the curve: the first eight days cost half the sample, the last eight days cost only an eighth of it. Equal stretches of time, wildly unequal losses. A real sample holds something nearer 10²³ nuclei than 256, and there the gap between the crowd and the arithmetic all but disappears.&quot;}, {&quot;k&quot;: &quot;co60&quot;, &quot;kind&quot;: &quot;mass&quot;, &quot;name&quot;: &quot;3 · An awkward half-life&quot;, &quot;elem&quot;: &quot;Cobalt-60&quot;, &quot;nuc&quot;: &quot;⁶⁰₂₇Co&quot;, &quot;thalf&quot;: 5.27, &quot;elapsed&quot;: 15.81, &quot;unit&quot;: &quot;years&quot;, &quot;mass0&quot;: 8.0, &quot;munit&quot;: &quot;g&quot;, &quot;ref&quot;: &quot;sec-half&quot;, &quot;note&quot;: &quot;a half-life measured, not chosen&quot;, &quot;brief&quot;: &quot;Grams this time, and a half-life nobody would have chosen. You have 8.0 g of cobalt-60, half-life 5.27 years, and 15.81 years go by. How many grams are left?&quot;, &quot;verdict&quot;: &quot;THE HALF-LIFE NEED NOT BE A ROUND NUMBER&quot;, &quot;why&quot;: &quot;nothing about the arithmetic cares that 5.27 is awkward — divide, get three, and halve three times, exactly as before&quot;, &quot;alt&quot;: &quot;The plot shows a curve with three halving marks, the time axis numbered in years at 5.27, 10.54 and 15.81. The strip reads 8.00 g times one eighth equals 1.00 g.&quot;, &quot;t&quot;: &quot;Look at the time axis. 5.27, 10.54, 15.81 — nobody picked those. A half-life is a measured quantity, not a chosen one, and it comes out however it comes out. The arithmetic does not mind in the least: 15.81 divided by 5.27 is three, and three halvings take eight grams to one. If a problem hands you an ugly half-life, that is a sign it is a real one.&quot;}, {&quot;k&quot;: &quot;c14bone&quot;, &quot;kind&quot;: &quot;age&quot;, &quot;name&quot;: &quot;4 · Read the age&quot;, &quot;elem&quot;: &quot;Carbon-14&quot;, &quot;nuc&quot;: &quot;¹⁴₆C&quot;, &quot;thalf&quot;: 5730, &quot;unit&quot;: &quot;years&quot;, &quot;left&quot;: 64, &quot;ref&quot;: &quot;sec-use&quot;, &quot;note&quot;: &quot;this is the calculation that reads an age&quot;, &quot;brief&quot;: &quot;Now run it backwards, which is the direction that matters. Nobody digs up a bone knowing how old it is; they measure how much carbon-14 is left. The sample on the board is the bone as it is today. Wager its age, and the board will run a fresh sample for exactly that long so you can compare.&quot;, &quot;verdict&quot;: &quot;A QUARTER LEFT MEANS TWO HALF-LIVES&quot;, &quot;why&quot;: &quot;dating runs the arithmetic backwards: you measure the fraction, read off how many halvings that is, and multiply by the half-life&quot;, &quot;alt&quot;: &quot;The plot shows a curve with two halving marks, the time axis numbered in years at 5730 and 11460. About a quarter of the sample&#x27;s circles are still lit.&quot;, &quot;t&quot;: &quot;A quarter is one half and then half again, so two half-lives have passed, so about eleven thousand four hundred and sixty years. The measurement gave you the fraction and the fraction gave you the time. This works on once-living material out to roughly fifty thousand years; past that, so little carbon-14 is left that its decays cannot be told from the background.&quot;}, {&quot;k&quot;: &quot;sizes&quot;, &quot;kind&quot;: &quot;sizes&quot;, &quot;name&quot;: &quot;5 · How big a crowd?&quot;, &quot;elem&quot;: &quot;Uranium-238&quot;, &quot;nuc&quot;: &quot;²³⁸₉₂U&quot;, &quot;thalf&quot;: 4.5, &quot;unit&quot;: &quot;billion years&quot;, &quot;sizes&quot;: [16, 256, 4096], &quot;trials&quot;: 10, &quot;ref&quot;: &quot;sec-first&quot;, &quot;note&quot;: &quot;one half-life · three sizes of sample&quot;, &quot;brief&quot;: &quot;Last bet. Three samples of uranium-238 — 16 nuclei, 256, and 4,096 — each left for one half-life, four and a half billion years. Each should end with half. None will hit it exactly. Which one comes closest, run after run?&quot;, &quot;verdict&quot;: &quot;THE BIGGER THE CROWD, THE BETTER THE CLOCK&quot;, &quot;why&quot;: &quot;every nucleus is as unpredictable as ever, but the misses shrink as a share of the sample when there are more nuclei to average over&quot;, &quot;alt&quot;: &quot;The plot shows a curve with a single halving mark, the time axis numbered 4.5 and 9 billion years. About half the sample&#x27;s circles are still lit, and a table below compares the three sample sizes.&quot;, &quot;t&quot;: &quot;This is the coin again. One flip is unpredictable; a million flips come out almost exactly half. Sixteen nuclei can easily miss half by a tenth of the sample, and 4,096 rarely miss by a hundredth. A real sample holds something nearer 10²³, and there the miss is far too small to measure. That is why a half-life can be trusted as a clock even though no single decay can be predicted. And half the uranium-238 that existed when the Earth formed is still here, which is why it can date rocks that carbon-14 could not touch.&quot;}, {&quot;k&quot;: &quot;free&quot;, &quot;kind&quot;: &quot;count&quot;, &quot;name&quot;: &quot;Free play · another clock&quot;, &quot;optional&quot;: true, &quot;random&quot;: true, &quot;elem&quot;: &quot;Technetium-99m&quot;, &quot;nuc&quot;: &quot;⁹⁹ᵐ₄₃Tc&quot;, &quot;thalf&quot;: 6, &quot;elapsed&quot;: 24, &quot;unit&quot;: &quot;hours&quot;, &quot;ref&quot;: &quot;sec-half&quot;, &quot;note&quot;: &quot;practice · count first, then halve&quot;, &quot;brief&quot;: &quot;More clocks from the lesson&#x27;s table, a different one each time. The bet is always the same: how many of the 256 will still be here?&quot;, &quot;verdict&quot;: &quot;COUNT, THEN HALVE&quot;, &quot;why&quot;: &quot;the same two moves on every clock, whatever the unit on the time axis&quot;, &quot;alt&quot;: &quot;The plot shows the decay curve with its halving marks, and the sample with the surviving nuclei still lit.&quot;, &quot;t&quot;: &quot;The same two moves on every clock: count the half-lives, then halve.&quot;, &quot;pool&quot;: [{&quot;elem&quot;: &quot;Technetium-99m&quot;, &quot;nuc&quot;: &quot;⁹⁹ᵐ₄₃Tc&quot;, &quot;thalf&quot;: 6, &quot;elapsed&quot;: 24, &quot;unit&quot;: &quot;hours&quot;, &quot;t&quot;: &quot;Six hours, so four half-lives fit in a day and a sixteenth is left by this time tomorrow. That is why hospitals can use technetium-99m for a scan today and why they cannot keep it on a shelf: a supply delivered on Monday is essentially gone by Tuesday.&quot;}, {&quot;elem&quot;: &quot;Iodine-131&quot;, &quot;nuc&quot;: &quot;¹³¹₅₃I&quot;, &quot;thalf&quot;: 8, &quot;elapsed&quot;: 16, &quot;unit&quot;: &quot;days&quot;, &quot;t&quot;: &quot;Sixteen days is two half-lives of iodine-131, so one quarter is left: half, then half again.&quot;}, {&quot;elem&quot;: &quot;Carbon-14&quot;, &quot;nuc&quot;: &quot;¹⁴₆C&quot;, &quot;thalf&quot;: 5730, &quot;elapsed&quot;: 45840, &quot;unit&quot;: &quot;years&quot;, &quot;t&quot;: &quot;Eight half-lives. Notice what has NOT happened: the arithmetic has not broken, and (1/2) to the eighth is still exactly one two-hundred-and-fifty-sixth. What has run out is the signal. So few decays are left that they cannot be told from the background, which is why radiocarbon dating stops around fifty thousand years — a limit of the instrument, not of the chemistry.&quot;}, {&quot;elem&quot;: &quot;Cobalt-60&quot;, &quot;nuc&quot;: &quot;⁶⁰₂₇Co&quot;, &quot;thalf&quot;: 5.27, &quot;elapsed&quot;: 10.54, &quot;unit&quot;: &quot;years&quot;, &quot;t&quot;: &quot;10.54 divided by 5.27 is two, so two halvings: a quarter of the cobalt-60 is left.&quot;}]}]"></div>
+      <p class="muted">A drawn model. Every run is a fresh set of coin-flips, so your counts will differ from a classmate&rsquo;s. Your results stay in this browser and are not graded.</p>
       <h3>Sort · what halves, what holds still, and what grows</h3>
       <p>A sample is decaying. Some quantities about it halve every half-life, some do not change at all, and some get bigger. Sorting them is the quickest way to find out whether you have really understood what is going on.</p>
       <div class="sort card" data-done="Read the middle column again, because it is the one that does the work. The half-life, the decay constant and the chance that any one nucleus goes in the next half-life are all &lt;strong&gt;fixed&lt;/strong&gt; — and the third of those is the deepest. A nucleus that has sat there for ten half-lives is not “due”; its chance over the next one is still exactly one half, the same as a nucleus made this morning. &lt;strong&gt;Nuclei do not age.&lt;/strong&gt; Everything in the first column falls only because there are fewer of them left to fall, never because the survivors have grown tired."><div class="pool"><button class="token" data-a="a">the number of radioactive nuclei left</button><button class="token" data-a="a">the mass of the radioactive nuclide left</button><button class="token" data-a="a">the activity, in becquerels</button><button class="token" data-a="b">the half-life</button><button class="token" data-a="b">the decay constant k</button><button class="token" data-a="b">the chance one nucleus decays in the next half-life</button><button class="token" data-a="c">the number of nuclei that have already decayed</button><button class="token" data-a="c">the amount of the daughter product</button></div><div class="buckets"><button class="bucket" data-b="a"><span class="bname">Halves every half-life</span></button><button class="bucket" data-b="b"><span class="bname">Does not change at all</span></button><button class="bucket" data-b="c"><span class="bname">Grows</span></button></div><div class="fb" aria-live="polite"></div><div class="actions"><button class="btn make sort-check">Check my sort</button><button class="reset sort-reset">Start over</button></div></div>
@@ -976,7 +1112,7 @@ body.di-lock { overflow: hidden; }
       <p>The arithmetic is unambiguous: halve a number as many times as you like and you never get to zero. So in principle every bone that ever lived still holds some carbon-14, and in principle every one of them could be dated. In practice the method gives out at around fifty thousand years. Five beats on where the principle and the practice part company.</p>
       <div class="steps">
         <div class="step open"><button aria-expanded="true"><span class="num">1</span>Observe · the arithmetic really does go on forever<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">80 &rarr; 40 &rarr; 20 &rarr; 10 &rarr; 5 &rarr; 2.5 &rarr; 1.25 &hellip; Each step takes half of what is there, and half of something is never nothing. (&frac12;)<sup>n</sup> gets as small as you like and stays positive. On paper, there is no last half-life.</div></div>
-        <div class="step"><button aria-expanded="false"><span class="num">2</span>Compare · but a sample is not a number, it is a count of atoms<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">A gram of carbon holds something on the order of 10<sup>23</sup> atoms. Halve that about <strong>seventy-six times</strong> and you are down to one atom, and one atom cannot be halved — it either decays or it does not. So the smooth curve is an approximation that gets worse as the numbers shrink, and you have already watched this happen: the board's sample of 256 matched the curve closely at one halving and visibly missed it by the third.</div></div>
+        <div class="step"><button aria-expanded="false"><span class="num">2</span>Compare · but a sample is not a number, it is a count of atoms<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">A gram of carbon holds something on the order of 10<sup>23</sup> atoms. Halve that about <strong>seventy-six times</strong> and you are down to one atom, and one atom cannot be halved — it either decays or it does not. So the smooth curve is an approximation that gets worse as the numbers shrink, and you have already watched this happen: the board's sample of 256 landed near the arithmetic and almost never on it, and a sample of 16 missed by far more.</div></div>
         <div class="step"><button aria-expanded="false"><span class="num">3</span>Identify patterns · and what you actually measure is not the amount<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">Nobody weighs the carbon-14 in a bone. They count <strong>decays</strong> — the activity, in becquerels. And activity is proportional to the number of nuclei, so it halves right alongside everything else. A sample with a thousandth of its original carbon-14 gives you a thousandth of the clicks.</div></div>
         <div class="step"><button aria-expanded="false"><span class="num">4</span>Explain · so the signal sinks into the background<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">Fifty thousand years is about <strong>8.7 half-lives</strong> of carbon-14, which leaves roughly one four-hundredth of what was there. The decays are now so rare that they cannot be reliably told apart from the background radiation that is always present — from cosmic rays, from the rock around you, from the apparatus itself. <strong>The clock has not stopped. The listener has gone deaf.</strong> That is an instrument limit, not a chemical one, and the two are worth never confusing.</div></div>
         <div class="step"><button aria-expanded="false"><span class="num">5</span>Extend · which is why you choose the clock to fit the question<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="body">Dating a 4-billion-year-old rock with carbon-14 would be like timing a season with a stopwatch: you need a clock whose half-life is somewhere near the age you are after. So rocks go to uranium-238 at 4.5 billion years, and a thyroid scan goes to technetium-99m at six hours. And notice the open edge here &mdash; the limit is set by how well decays can be counted, so better detectors push it outward without anyone changing a single thing about the chemistry. Scientists are still working on exactly that.</div></div>
@@ -1815,45 +1951,41 @@ window.LessonIntro.dests.halving = function (ctx, p, t, k) {
 
 </script>
 <script>
-/* ---- Lesson 9.03 · the model "halflife" ---------------------------------------------------
+/* ---- Lesson 9.03 · the model "halflife", as a game: "The Wager" ---------------------------
 
-   WHAT THE CASES SUPPLY: a nuclide's name, its notation, its half-life, how much time has
-   gone by, and how much of it there was to begin with. Six numbers and two strings. That is
-   all, and it is deliberate.
+   WHAT CHANGED, AND WHY. The first version ran six clocks FOR the student: pick a nuclide,
+   press Run, watch the board fill in, read a paragraph. Here the student bets before anything
+   happens, and the board settles the bet.
 
-   WHAT THE BOARD WORKS OUT: everything else. How many half-lives that elapsed time comes to
-   (n = time / t-half), the fraction still there ((1/2) to the n), the mass that survives, the
-   activity, where the curve runs, where each halving line falls, and what becomes of two
-   hundred and fifty-six individual nuclei. Not one of those numbers is written into a case.
-   A reader who changes the elapsed time changes every line on the board.
+   THE LESSON'S CLAIM HAS TWO HALVES, AND EACH IS A KIND OF BET.
+     - One nucleus is unpredictable. Round 1 asks the student to call a single nucleus, three
+       times. Nobody can do better than a coin, and finding that out by losing is the point.
+     - A crowd of them is very predictable. Rounds 2 to 4 ask for a number -- how many of 256
+       are left, how many grams, how old the bone is -- and that bet can be WON, by counting the
+       half-lives and then halving. Round 5 asks which size of crowd keeps time best.
 
-   THE TWO HALVES OF THE CLAIM, DRAWN TOGETHER. The left of the board is the population: a
-   smooth curve, halving at equal intervals, exactly as the arithmetic says. The right is the
-   sample: two hundred and fifty-six nuclei, each of which survives or does not on its OWN
-   COIN-FLIP. The flip is a seeded pseudo-random draw, so the same case gives the same picture
-   every time and a teacher can rely on it -- but the draws are independent of each other, so
-   the surviving count does NOT land exactly on the curve's prediction. It lands near it.
+   THE SAMPLE IS NOW GENUINELY RANDOM. The first version seeded its draws so one case gave one
+   picture every time. A wager needs a result that is not known in advance, so every run draws
+   afresh: each of the 256 nuclei gets its own number between 0 and 1, and it is still here
+   after n half-lives when that number is below (1/2)^n. The threshold only ever falls, so a
+   nucleus that has gone stays gone. The count lands NEAR the arithmetic and almost never on
+   it, differently each time -- which is the statistical half of the lesson, now something the
+   student watches happen rather than something they are told.
 
-   THAT NEAR-MISS IS THE LESSON, NOT A BUG. A board that fudged the sample to agree with the
-   curve would be teaching the opposite of what this lesson says: that the regularity is
-   statistical, that it emerges from randomness rather than overruling it, and that it gets
-   better as the sample grows. So the board prints BOTH numbers -- how many are actually left
-   and how many the arithmetic predicted -- and a fact line says in words that a real sample
-   holds something nearer 10^23 nuclei, where the gap all but disappears.
+   WHAT COUNTS AS WINNING. A wager is "called" when it matches the arithmetic, not when it
+   happens to match the sample: the sample's own miss is chance, and the board says so. The
+   pips record how many wagers it took (three for the first, two for the second, one after).
 
-   THE HALVING IS NESTED. A nucleus that has decayed stays decayed: survival at n half-lives
-   is "my draw is below (1/2)^n", and that threshold only ever falls. Running the same case
-   again, or a longer one, can never bring a nucleus back.
+   A WRONG WAGER GETS EVIDENCE BEFORE IT GETS WORDS. The board runs the clock for the FIRST
+   half-life only and stops, so the student sees one halving happen and has to carry on from
+   there. Then a hint aimed at the slip the number suggests. The third miss shows the working
+   (the same rule the course builder asked for in Lesson 7.12).
 
-   WHAT THE BOARD WILL NOT DO. It will not read a half-life off a chart or invent one. Every
-   half-life here is supplied by the case and taken from the lesson's own source table. The
-   board's job is the arithmetic, and arithmetic is the one thing it can be trusted with.
+   WHAT THE BOARD STILL WILL NOT DO. It will not invent a half-life. Every one comes from the
+   lesson module, which takes them from the source's own table.
 
-   THE DEAD BEAT at 0.38 is sized in ease(p), not p -- near the middle of a run de/dp is about
-   2, so a gap that looks generous on paper collapses on screen. This one is 0.12 wide in e.
-   It lands with the curve drawn, the halvings marked, and the sample still whole. That is the
-   moment a reader can count the half-lives and say what fraction is coming, before the board
-   darkens a single nucleus.
+   ROBUSTNESS. Animation runs on setInterval, not requestAnimationFrame, so a hidden or
+   throttled frame cannot leave a run half-drawn. All data keys are lowercase.
    ---- */
 (function () {
   function h(tag, cls, text) {
@@ -1865,6 +1997,7 @@ window.LessonIntro.dests.halving = function (ctx, p, t, k) {
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var KEY = (document.body.dataset.lessonKey || location.pathname) + '::';
   function save(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
   function seg(e, lo, hi) { return ease(clamp((e - lo) / (hi - lo), 0, 1)); }
@@ -1906,58 +2039,30 @@ window.LessonIntro.dests.halving = function (ctx, p, t, k) {
   var COOL = '#8fb8ff';
   var WARM = '#ff9f6e';
   var DIM = '#6f7bb0';
+  var GOLD = '#ffd76b';
 
   var FALLBACK = {
     plot: { x0: 140, x1: 840, y0: 150, y1: 480, nhl: 8 },
     grid: { x0: 902, y0: 152, cols: 16, rows: 16, pitch: 17, r: 5.6, n: 256 },
-    card: { x0: 1218, x1: 1540, y0: 150, y1: 400 },
-    facts: { x: 902, y0: 468, dy: 34, n: 4 },
-    eqn: { x0: 140, x1: 1540, y0: 614, y1: 682, cx: 840, cy: 659 },
-    read: { x: 140, y: 760 }
+    facts: { x: 902, y0: 468, dy: 34, n: 4 }
   };
 
-  /* One fixed draw per nucleus, the same every run. A nucleus survives n half-lives when its
-     own draw is below (1/2)^n, so survival is nested: whatever has gone stays gone. */
-  function draws(count) {
-    /* mulberry32, because a textbook LCG written in JS loses its low bits: the multiply
-       overflows 2^53 and the "random" draws come out in visible stripes. */
-    var out = [], s = 20250903 | 0, i, t;
-    for (i = 0; i < count; i++) {
-      s = (s + 0x6D2B79F5) | 0;
-      t = Math.imul(s ^ (s >>> 15), 1 | s);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      out.push(((t ^ (t >>> 14)) >>> 0) / 4294967296);
-    }
-    return out;
-  }
-
-  /* Three significant figures throughout, so 10.0 g and 0.0469 g are read the same way. */
+  /* Three significant figures, so 10.0 g and 0.0469 g are read the same way. */
   function amount(v) {
     if (!isFinite(v)) return DASH;
     if (v >= 1000 || (v > 0 && v < 0.001)) return v.toExponential(2);
     var s = v.toPrecision(3);
     return s.indexOf('e') >= 0 ? v.toExponential(2) : s;
   }
-
-  /* The fraction as the reader would write it: 1/8, not 0.125 -- but only while the
-     denominator is a whole power of two, which is the only case the lesson teaches. */
   function fractionWord(n) {
     if (Math.abs(n - Math.round(n)) > 0.001) return '(1/2)^' + n.toFixed(2);
     var k = Math.round(n);
-    if (k === 0) return '1 (all of it)';
-    return '1/' + Math.pow(2, k);
+    return k === 0 ? '1 (all of it)' : '1/' + Math.pow(2, k);
   }
-
   function superN(n) {
     var SUP = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
-    if (Math.abs(n - Math.round(n)) > 0.001) return '';
     return String(Math.round(n)).split('').map(function (d) { return SUP[+d]; }).join('');
   }
-
-  function plural(v, unit) {
-    return timeNum(v) + ' ' + unit;
-  }
-
   /* Axis numbers, not laboratory results: 5730 reads as 5730, never as 5.73e+3. */
   function timeNum(v) {
     var n = +v;
@@ -1965,25 +2070,31 @@ window.LessonIntro.dests.halving = function (ctx, p, t, k) {
     if (Math.abs(n - Math.round(n)) < 1e-9 && Math.abs(n) < 1e9) return String(Math.round(n));
     return String(+n.toPrecision(4));
   }
-
-  /* Everything the board shows, from the six numbers a case supplies. */
-  function analyse(it) {
-    var th = +it.thalf, el = +it.elapsed;
-    var n = el / th;
-    var frac = Math.pow(0.5, n);
-    var left = (+it.mass0) * frac;
-    var gone = (+it.mass0) - left;
-    return {
-      n: n, whole: Math.abs(n - Math.round(n)) < 0.001,
-      frac: frac, left: left, gone: gone,
-      th: th, el: el
-    };
+  function span(v, unit) { return timeNum(v) + ' ' + unit; }
+  function nWord(n) {
+    var whole = Math.abs(n - Math.round(n)) < 0.001;
+    return (whole ? String(Math.round(n)) : n.toFixed(2))
+      + (whole && Math.round(n) === 1 ? ' half-life' : ' half-lives');
+  }
+  function near(x, y, tol) { return y !== 0 && Math.abs(x - y) / Math.abs(y) <= (tol || 0.04); }
+  function pips(n) {
+    var s = '';
+    for (var i = 0; i < 3; i++) s += i < n ? '●' : '○';
+    return s;
+  }
+  function wrap2(str) {
+    var LINE = 86;
+    if (!str || str.length <= LINE) return [str || '', ''];
+    var cut = str.lastIndexOf(' ', LINE);
+    if (cut < LINE * 0.5) cut = str.indexOf(' ', LINE);
+    if (cut < 0) return [str, ''];
+    return [str.slice(0, cut), str.slice(cut + 1)];
   }
 
   document.querySelectorAll('.model[data-model="halflife"]').forEach(function (root) {
-    var cases;
-    try { cases = JSON.parse(root.dataset.cases || '[]'); } catch (e) { return; }
-    if (!cases.length) return;
+    var rounds;
+    try { rounds = JSON.parse(root.dataset.rounds || '[]'); } catch (e) { return; }
+    if (!rounds.length) return;
 
     var scene = cloneScene(root.dataset.scene || 'decayclock');
     if (!scene) return;
@@ -1996,407 +2107,723 @@ window.LessonIntro.dests.halving = function (ctx, p, t, k) {
     var PL = geo.plot || FALLBACK.plot;
     var GR = geo.grid || FALLBACK.grid;
     var FA = geo.facts || FALLBACK.facts;
-    var EQ = geo.eqn || FALLBACK.eqn;
+    var N = GR.n;
 
-    var D = draws(GR.n);
+    /* ---- the page ------------------------------------------------------------------------- */
+    function btn(cls, text) { var b = h('button', cls, text); b.type = 'button'; return b; }
 
     var top = h('div', 'mtop');
-    top.appendChild(h('span', 'mlabel', root.dataset.label || 'Run the clock'));
+    top.appendChild(h('span', 'mlabel', root.dataset.label || 'The Wager'));
     var cnt = h('span', 'mcount');
     top.appendChild(cnt);
-
     var picks = h('div', 'mpicks');
+    var brief = h('p', 'wg-brief');
     var stage = h('div', 'mstage');
     stage.appendChild(scene.svg);
 
-    var nav = h('div', 'mnav');
-    var go = h('button', 'btn make', 'Run the clock');
-    go.type = 'button';
-    nav.appendChild(go);
-    var back = h('button', 'btn ghost', 'Clear the board');
-    back.type = 'button';
-    nav.appendChild(back);
+    var panel = h('div', 'wg-panel');
+    var ask = h('p', 'wg-ask');
+    var row = h('div', 'wg-row');
+    var inId = 'wg-in-' + (++seq);
+    var lab = h('label', 'wg-lab', 'Your wager');
+    lab.setAttribute('for', inId);
+    var inp = h('input', 'wg-in');
+    inp.id = inId;
+    inp.type = 'text';
+    inp.setAttribute('inputmode', 'decimal');
+    inp.setAttribute('autocomplete', 'off');
+    var unit = h('span', 'wg-unit', '');
+    var bBet = btn('btn make', 'Place the wager');
+    var choices = h('div', 'wg-choices');
+    [lab, inp, unit, bBet].forEach(function (x) { row.appendChild(x); });
+    var hint = h('div', 'mhint wg-hint');
+    hint.setAttribute('aria-live', 'polite');
+    [ask, row, choices, hint].forEach(function (x) { panel.appendChild(x); });
 
+    var table = h('div', 'wg-table');
+    table.hidden = true;
     var out = h('div', 'mverdict');
     out.setAttribute('aria-live', 'polite');
+    var after = h('div', 'mnav wg-after');
+    after.hidden = true;
+    var bAgain = btn('btn ghost', 'Wager again');
+    var bNext = btn('btn make', 'Next round');
+    after.appendChild(bAgain);
+    after.appendChild(bNext);
     var done = h('div', 'mdone');
     done.hidden = true;
 
-    [top, picks, stage, nav, out, done].forEach(function (x) { root.appendChild(x); });
+    [top, picks, brief, stage, panel, table, out, after, done].forEach(function (x) { root.appendChild(x); });
 
-    var state = { pick: null, tried: {}, raf: 0, watch: 0, settled: true };
+    /* ---- state ---------------------------------------------------------------------------- */
+    var best = {};
+    try { best = JSON.parse(load('halflife:best') || '{}') || {}; } catch (e) { best = {}; }
+    var state = { i: 0, it: null, tries: 0, busy: false, timer: 0, D: null, pool: {},
+                  hi: -1, bets: 0, wins: 0 };
+    var required = rounds.filter(function (r) { return !r.optional; });
 
-    cases.forEach(function (it) {
-      var b = h('button', 'mpick', it.name);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () {
-        state.pick = it;
-        picks.querySelectorAll('.mpick').forEach(function (x) {
-          x.classList.toggle('on', x === b);
-          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-        });
-        out.className = 'mverdict';
-        out.textContent = 'Ready. Count the half-lives yourself while the board pauses.';
+    function paintPicks() {
+      Array.prototype.forEach.call(picks.children, function (b, i) {
+        var r = rounds[i], n = best[r.k] || 0;
+        b.classList.toggle('on', i === state.i);
+        b.setAttribute('aria-pressed', i === state.i ? 'true' : 'false');
+        b.lastChild.textContent = n ? (r.kind === 'single' ? '✓' : pips(n)) : '';
+        b.lastChild.setAttribute('aria-label', n ? (r.kind === 'single' ? 'done' : n + ' of 3') : '');
       });
+      var c = required.filter(function (r) { return best[r.k]; }).length;
+      cnt.textContent = 'Rounds won ' + c + ' of ' + required.length;
+      if (c === required.length && root.dataset.done) {
+        done.textContent = root.dataset.done;
+        done.hidden = false;
+        save('halflife:done', '1');
+      }
+    }
+    rounds.forEach(function (r, i) {
+      var b = btn('mpick', '');
+      b.appendChild(h('span', 'wg-pname', r.name));
+      b.appendChild(h('span', 'wg-pips', ''));
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { loadRound(i); });
       picks.appendChild(b);
     });
-
-    /* ---- the plot -------------------------------------------------------------------------- */
-
-    /* How many half-lives the time axis has to cover: the run itself, plus a little, and
-       never more than the scene has marks for. */
-    function spanFor(R) {
-      var want = Math.ceil(R.n) + 1;
-      return clamp(want, 2, PL.nhl);
+    function win(k) {
+      var n = state.tries <= 1 ? 3 : (state.tries === 2 ? 2 : 1);
+      if (!best[k] || n > best[k]) { best[k] = n; save('halflife:best', JSON.stringify(best)); }
+      paintPicks();
+      return n;
     }
 
-    function hx(u, span) { return PL.x0 + (PL.x1 - PL.x0) * clamp(u / span, 0, 1); }
-    function fy(f) { return PL.y1 - (PL.y1 - PL.y0) * clamp(f, 0, 1); }
-
-    function drawCurve(amt, span) {
-      var el = scene.layer('sc-curve');
-      if (!el) return;
-      if (amt <= 0.02) { el.setAttribute('d', ''); op(el, 0); return; }
-      var pts = [], i, u, steps = 160;
-      for (i = 0; i <= steps; i++) {
-        u = span * amt * i / steps;
-        pts.push(hx(u, span).toFixed(1) + ' ' + fy(Math.pow(0.5, u)).toFixed(1));
-      }
-      el.setAttribute('d', 'M' + pts.join(' L'));
-      op(el, amt * 0.95);
+    /* ---- chance ---------------------------------------------------------------------------- */
+    function draws() {
+      var out2 = [], i;
+      for (i = 0; i < N; i++) out2.push(Math.random());
+      return out2;
     }
-
-    function drawNow(amt, R, span) {
-      var line = scene.layer('sc-now'), dot = scene.layer('sc-nowd');
-      if (amt <= 0.02) {
-        if (line) { line.setAttribute('d', ''); op(line, 0); }
-        op(dot, 0);
-        return;
-      }
-      var x = hx(R.n, span), y = fy(R.frac);
-      if (line) {
-        var top = PL.y0 - 4;
-        line.setAttribute('d', 'M' + x.toFixed(1) + ' ' + PL.y1.toFixed(1)
-          + ' L' + x.toFixed(1) + ' ' + (PL.y1 - (PL.y1 - top) * amt).toFixed(1));
-        op(line, amt * 0.85);
-      }
-      if (dot) {
-        dot.setAttribute('cx', x.toFixed(1));
-        dot.setAttribute('cy', y.toFixed(1));
-        op(dot, amt);
-      }
+    function survivors(D, thr) {
+      var c = 0, i;
+      for (i = 0; i < D.length; i++) if (D[i] < thr) c++;
+      return c;
     }
-
-    /* ---- the sample ------------------------------------------------------------------------ */
-
-    /* How many of the 256 are still here after n half-lives, and which ones. */
-    function survivors(n) {
-      var thr = Math.pow(0.5, n), i, c = 0;
-      for (i = 0; i < GR.n; i++) if (D[i] < thr) c++;
+    function binomHalf(size) {
+      var c = 0, i;
+      for (i = 0; i < size; i++) if (Math.random() < 0.5) c++;
       return c;
     }
 
-    var painted = null;
-    function paintSample(amt, n) {
-      var key = Math.round(amt * 50) + ':' + Math.round(n * 50);
-      if (key === painted) return;
-      painted = key;
-      var thr = Math.pow(0.5, n), i, el, lives;
-      for (i = 0; i < GR.n; i++) {
-        el = scene.layer('sc-g' + i);
-        if (!el) continue;
-        lives = D[i] < thr;
-        if (amt <= 0.02) {
-          el.setAttribute('fill', 'none');
-          el.setAttribute('stroke', DIM);
-          el.setAttribute('opacity', '0.28');
-          continue;
-        }
-        if (lives) {
-          el.setAttribute('fill', COOL);
-          el.setAttribute('stroke', COOL);
-          el.setAttribute('opacity', (0.28 + 0.67 * amt).toFixed(2));
-        } else {
-          /* gone, but not erased: a reader has to be able to see that the sample is the
-             same size and that what left it is still accounted for. */
-          el.setAttribute('fill', 'none');
-          el.setAttribute('stroke', WARM);
-          el.setAttribute('opacity', (0.28 - 0.14 * amt).toFixed(2));
-        }
-      }
-    }
+    /* ---- the board ------------------------------------------------------------------------- */
+    function hx(u, sp) { return PL.x0 + (PL.x1 - PL.x0) * clamp(u / sp, 0, 1); }
+    function fy(f) { return PL.y1 - (PL.y1 - PL.y0) * clamp(f, 0, 1); }
 
-    function clearBoard() {
-      ['sc-curve', 'sc-now'].forEach(function (id) {
-        var el = scene.layer(id);
-        if (el) { el.setAttribute('d', ''); op(el, 0); }
-      });
-      op(scene.layer('sc-nowd'), 0);
-      var i;
-      for (i = 0; i < PL.nhl; i++) {
-        ['sc-hv' + i, 'sc-hh' + i].forEach(function (id) {
-          var el = scene.layer(id);
-          if (el) { el.setAttribute('d', ''); op(el, 0); }
-        });
-        op(scene.layer('sc-mk' + i), 0);
-        var t = scene.layer('sc-hl' + i + '-t');
-        if (t) { txt(t, DASH); op(t, 0); }
+    function drawCurve(upto, sp) {
+      var el = scene.layer('sc-curve');
+      if (!el) return;
+      if (upto <= 0.001) { el.setAttribute('d', ''); op(el, 0); return; }
+      var pts = [], i, u, steps = 160;
+      for (i = 0; i <= steps; i++) {
+        u = upto * i / steps;
+        pts.push(hx(u, sp).toFixed(1) + ' ' + fy(Math.pow(0.5, u)).toFixed(1));
       }
-      for (i = 0; i <= PL.nhl; i++) {
+      el.setAttribute('d', 'M' + pts.join(' L'));
+      op(el, 0.95);
+    }
+    function drawAxis(th, sp) {
+      for (var i = 0; i <= PL.nhl; i++) {
         var tx = scene.layer('sc-tx' + i + '-t');
-        if (tx) { txt(tx, DASH); op(tx, 0); }
+        if (!tx) continue;
+        if (i > sp) { op(tx, 0); continue; }
+        txt(tx, i === 0 ? '0' : timeNum(th * i));
+        at(tx, hx(i, sp), PL.y1 + 30, 'middle');
+        op(tx, 0.85);
       }
-      paintSample(0, 0);
-      ['sc-now-t', 'sc-gread-t', 'sc-verdict-t', 'sc-why-t', 'sc-why2-t', 'sc-note-t']
-        .forEach(function (id) {
-          var el = scene.layer(id);
-          if (el) { txt(el, DASH); op(el, 0); }
-        });
-      ['sc-cnuc-t', 'sc-cname-t', 'sc-chl-t', 'sc-eqn-t', 'sc-rate-t']
-        .forEach(function (id) { txt(scene.layer(id), DASH); });
-      for (i = 0; i < FA.n; i++) {
-        txt(scene.layer('sc-f' + i + '-t'), '');
-        op(scene.layer('sc-f' + i + '-t'), 0);
-      }
-      txt(scene.layer('sc-eql-t'), DASH);
-      txt(scene.layer('sc-rlab-t'), '');
-      op(scene.layer('sc-note'), 0);
     }
-
-    function rest() {
-      if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
-      if (state.watch) { clearTimeout(state.watch); state.watch = 0; }
-      state.settled = true;
-      painted = null;
-      clearBoard();
-      go.disabled = false;
-      scene.svg.setAttribute('aria-label',
-        root.dataset.restalt || 'The board at rest, with nothing plotted on it.');
-    }
-
-    /* Two lines, split at the last space that fits. A greedy word-by-word fill reorders the
-       sentence: once a long word overflows, a shorter word after it still fits and jumps the
-       queue. */
-    function wrap2(str) {
-      var LINE = 86;
-      if (!str || str.length <= LINE) return [str || '', ''];
-      var cut = str.lastIndexOf(' ', LINE);
-      if (cut < LINE * 0.5) cut = str.indexOf(' ', LINE);
-      if (cut < 0) return [str, ''];
-      return [str.slice(0, cut), str.slice(cut + 1)];
-    }
-
-    var DUR = 11000;
-
-    function run() {
-      var it = state.pick;
-      if (!it) {
-        out.className = 'mverdict warn';
-        out.textContent = 'Choose a nuclide first.';
+    function drawNow(n, sp, label, dot) {
+      var line = scene.layer('sc-now'), d = scene.layer('sc-nowd'), t = scene.layer('sc-now-t');
+      if (n === null) {
+        if (line) { line.setAttribute('d', ''); op(line, 0); }
+        op(d, 0);
+        if (t) { txt(t, DASH); op(t, 0); }
         return;
       }
-      if (state.watch) { clearTimeout(state.watch); state.watch = 0; }
-      painted = null;
-      clearBoard();
-      state.settled = false;
-      go.disabled = true;
-      out.className = 'mverdict';
-      out.textContent = 'Working…';
-
-      var R = analyse(it);
-      var span = spanFor(R);
-      var marks = Math.min(PL.nhl, Math.floor(span));
-      var sv = survivors(R.n);
-      var expect = GR.n * R.frac;
-      var t0 = null;
-
-      function step(now) {
-        if (t0 === null) t0 = now;
-        var p = still ? 1 : Math.min(1, (now - t0) / DUR);
-        var e = ease(p);
-        var i, u, x, y;
-
-        /* 1 · which nuclide this is */
-        var b1 = seg(e, 0.00, 0.08);
-        if (b1 > 0.3) {
-          txt(scene.layer('sc-cnuc-t'), it.nuc);
-          txt(scene.layer('sc-cname-t'), it.elem || it.name);
-          txt(scene.layer('sc-chl-t'), plural(it.thalf, it.unit));
-          txt(scene.layer('sc-rlab-t'), 'COUNT THE HALF-LIVES, THEN HALVE');
-          txt(scene.layer('sc-f0-t'),
-            'start · ' + amount(+it.mass0) + ' ' + (it.munit || 'g')
-            + ' · half-life ' + plural(it.thalf, it.unit));
+      var x = hx(n, sp);
+      if (line) {
+        line.setAttribute('d', 'M' + x.toFixed(1) + ' ' + PL.y1.toFixed(1) + ' L' + x.toFixed(1) + ' ' + (PL.y0 - 4).toFixed(1));
+        op(line, 0.85);
+      }
+      if (d) {
+        d.setAttribute('cx', x.toFixed(1));
+        d.setAttribute('cy', fy(Math.pow(0.5, n)).toFixed(1));
+        op(d, dot ? 1 : 0);
+      }
+      if (t) {
+        txt(t, label);
+        at(t, clamp(x, PL.x0 + 110, PL.x1 - 110), PL.y0 - 16, 'middle');
+        op(t, 0.95);
+      }
+    }
+    function drawHalvings(count, sp, labels) {
+      for (var i = 1; i <= PL.nhl; i++) {
+        var slot = i - 1, on = i <= count;
+        var x = hx(i, sp), y = fy(Math.pow(0.5, i));
+        var hv = scene.layer('sc-hv' + slot), hh = scene.layer('sc-hh' + slot);
+        var mk = scene.layer('sc-mk' + slot), lb = scene.layer('sc-hl' + slot + '-t');
+        if (hv) {
+          hv.setAttribute('d', on ? 'M' + x.toFixed(1) + ' ' + PL.y1.toFixed(1) + ' L' + x.toFixed(1) + ' ' + y.toFixed(1) : '');
+          op(hv, on ? 0.55 : 0);
         }
-        op(scene.layer('sc-f0-t'), b1 * 0.95);
-        /* the group AND the line inside it: clearBoard() hides the line itself, so raising
-           the group's opacity alone left the note invisible. */
-        op(scene.layer('sc-note'), b1);
-        op(scene.layer('sc-note-t'), b1);
-        if (b1 > 0.3) txt(scene.layer('sc-note-t'), it.note || DASH);
-
-        /* 2 · the whole sample, lit: nothing has happened yet */
-        var b2 = seg(e, 0.06, 0.18);
-        paintSample(b2, 0);
-        op(scene.layer('sc-gread-t'), b2 * 0.9);
-        if (b2 > 0.3) {
-          txt(scene.layer('sc-gread-t'), GR.n + ' of ' + GR.n + ' still here');
-          at(scene.layer('sc-gread-t'), GR.x0, GR.y0 + GR.rows * GR.pitch + 14, 'start');
+        if (hh) {
+          hh.setAttribute('d', on ? 'M' + PL.x0.toFixed(1) + ' ' + y.toFixed(1) + ' L' + x.toFixed(1) + ' ' + y.toFixed(1) : '');
+          op(hh, on ? 0.55 : 0);
         }
-
-        /* 3 · the time axis, numbered in this nuclide's own units */
-        var b3 = seg(e, 0.14, 0.26);
-        for (i = 0; i <= marks; i++) {
-          var tx = scene.layer('sc-tx' + i + '-t');
-          if (!tx) continue;
-          op(tx, b3 * 0.75);
-          if (b3 > 0.3) {
-            txt(tx, i === 0 ? '0' : timeNum(R.th * i));
-            at(tx, hx(i, span), PL.y1 + 30, 'middle');
-          }
-        }
-
-        /* 4 · the curve */
-        var b4 = seg(e, 0.20, 0.36);
-        drawCurve(b4, span);
-
-        /* 5 · the halvings: one vertical line per half-life, one horizontal per fraction,
-               and the fraction named where they cross */
-        var b5 = seg(e, 0.26, 0.38);
-        for (i = 1; i <= marks; i++) {
-          var slot = i - 1;
-          var open = clamp((b5 - (slot / (marks + 2))) * 2.2, 0, 1);
-          u = i;
-          x = hx(u, span);
-          y = fy(Math.pow(0.5, u));
-          var hv = scene.layer('sc-hv' + slot), hh = scene.layer('sc-hh' + slot);
-          if (hv) {
-            hv.setAttribute('d', 'M' + x.toFixed(1) + ' ' + PL.y1.toFixed(1)
-              + ' L' + x.toFixed(1) + ' ' + y.toFixed(1));
-            op(hv, open * 0.55);
-          }
-          if (hh) {
-            hh.setAttribute('d', 'M' + PL.x0.toFixed(1) + ' ' + y.toFixed(1)
-              + ' L' + x.toFixed(1) + ' ' + y.toFixed(1));
-            op(hh, open * 0.55);
-          }
-          var mk = scene.layer('sc-mk' + slot);
-          if (mk) {
-            mk.setAttribute('cx', x.toFixed(1));
-            mk.setAttribute('cy', y.toFixed(1));
-            op(mk, open * 0.9);
-          }
-          var lab = scene.layer('sc-hl' + slot + '-t');
-          op(lab, open * 0.95);
-          if (open > 0.3) {
-            txt(lab, '1/' + Math.pow(2, i));
-            /* above the mark while there is room, below it once the curve is near the
-               floor and an upward label would sit on the curve itself */
-            at(lab, x, y - 14 < PL.y0 + 10 ? y + 26 : y - 14, 'middle');
-          }
-        }
-
-        /* ---- DEAD BEAT · 0.38 to 0.50 ----------------------------------------------------
-           The curve is drawn and every halving is marked, and not one nucleus has gone
-           dark. A reader who divides the elapsed time by the half-life here knows the
-           fraction before the board shows it. ------------------------------------------- */
-
-        /* 6 · the sample decays */
-        var b6 = seg(e, 0.50, 0.64);
-        paintSample(1, R.n * b6);
-        if (b6 > 0.3) {
-          var nowN = R.n * b6;
-          txt(scene.layer('sc-gread-t'),
-            survivors(nowN) + ' of ' + GR.n + ' still here');
-        }
-
-        /* 7 · where the elapsed time falls on the curve */
-        var b7 = seg(e, 0.60, 0.72);
-        drawNow(b7, R, span);
-        op(scene.layer('sc-now-t'), b7 * 0.9);
-        if (b7 > 0.3) {
-          txt(scene.layer('sc-now-t'), 'AFTER ' + plural(it.elapsed, it.unit));
-          x = hx(R.n, span);
-          at(scene.layer('sc-now-t'),
-            clamp(x, PL.x0 + 110, PL.x1 - 110), PL.y0 - 16, 'middle');
-        }
-
-        /* 8 · the three fact lines the reader could have written themselves */
-        var b8 = seg(e, 0.66, 0.80);
-        [1, 2, 3].forEach(function (n) { op(scene.layer('sc-f' + n + '-t'), b8 * 0.95); });
-        if (b8 > 0.3) {
-          txt(scene.layer('sc-f1-t'),
-            'n = ' + plural(R.el, it.unit) + ' ÷ ' + plural(R.th, it.unit) + ' = '
-            + (R.whole ? String(Math.round(R.n)) : R.n.toFixed(2))
-            + (R.whole && Math.round(R.n) === 1 ? ' half-life' : ' half-lives'));
-          txt(scene.layer('sc-f2-t'),
-            'fraction left = ' + fractionWord(R.n) + ' = ' + R.frac.toPrecision(3));
-          txt(scene.layer('sc-f3-t'),
-            'the sample · ' + sv + ' of ' + GR.n + ' left, against '
-            + expect.toFixed(1) + ' predicted');
-        }
-
-        /* 9 · the arithmetic, written out */
-        var b9 = seg(e, 0.76, 0.88);
-        if (b9 > 0.3) {
-          txt(scene.layer('sc-eql-t'), 'COUNT, THEN HALVE');
-          txt(scene.layer('sc-eqn-t'),
-            amount(+it.mass0) + ' ' + (it.munit || 'g') + ' × ' + fractionWord(R.n)
-            + ' = ' + amount(R.left) + ' ' + (it.munit || 'g'));
-          txt(scene.layer('sc-rate-t'),
-            '(1/2)' + (R.whole ? superN(R.n) : '^' + R.n.toFixed(2))
-            + ' = ' + fractionWord(R.n));
-        }
-
-        /* 10 · the verdict */
-        var b10 = seg(e, 0.86, 1.00);
-        op(scene.layer('sc-verdict-t'), b10 * 0.95);
-        op(scene.layer('sc-why-t'), b10 * 0.9);
-        op(scene.layer('sc-why2-t'), b10 * 0.9);
-        if (b10 > 0.3) {
-          txt(scene.layer('sc-verdict-t'), it.verdict || DASH);
-          var wl = wrap2(it.why || '');
-          txt(scene.layer('sc-why-t'), wl[0]);
-          txt(scene.layer('sc-why2-t'), wl[1]);
-        }
-
-        if (p < 1) { state.raf = requestAnimationFrame(step); return; }
-        state.raf = 0;
-        state.settled = true;
-        if (state.watch) { clearTimeout(state.watch); state.watch = 0; }
-        go.disabled = false;
-        scene.svg.setAttribute('aria-label', it.alt || 'The board with a decay run on it.');
-        out.className = 'mverdict good';
-        out.textContent = it.t;
-        state.tried[it.k] = true;
-        var ntried = Object.keys(state.tried).length;
-        cnt.textContent = 'Tried ' + ntried + ' of ' + cases.length;
-        if (ntried === cases.length && root.dataset.done) {
-          done.textContent = root.dataset.done;
-          done.hidden = false;
-          save('halflife:done', '1');
+        if (mk) { mk.setAttribute('cx', x.toFixed(1)); mk.setAttribute('cy', y.toFixed(1)); op(mk, on ? 0.9 : 0); }
+        if (lb) {
+          if (on && labels) {
+            txt(lb, '1/' + Math.pow(2, i));
+            at(lb, x, y - 14 < PL.y0 + 10 ? y + 26 : y - 14, 'middle');
+            op(lb, 0.95);
+          } else { txt(lb, DASH); op(lb, 0); }
         }
       }
-      state.raf = requestAnimationFrame(step);
-      /* rafWatchdog: finish the run even if requestAnimationFrame never fires again. */
-      if (state.watch) clearTimeout(state.watch);
-      state.watch = setTimeout(function () {
-        if (state.settled) return;
-        if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
-        t0 = 0;            /* pin it first, or step treats this call as the START of the run */
-        step(DUR + 50);
-      }, DUR + 400);
+    }
+    /* The sample. D is one draw per nucleus; a nucleus is still here while its draw is below
+       thr. hi marks the single nucleus a round-1 bet is riding on. */
+    function paintSample(D, thr) {
+      for (var i = 0; i < N; i++) {
+        var el = scene.layer('sc-g' + i);
+        if (!el) continue;
+        var lives = !D || D[i] < thr, mine = i === state.hi;
+        el.setAttribute('r', mine ? (GR.r * 1.7).toFixed(1) : GR.r);
+        el.setAttribute('stroke-width', mine ? '3' : '1.4');
+        if (!D) {
+          el.setAttribute('fill', 'none'); el.setAttribute('stroke', DIM); el.setAttribute('opacity', '0.28');
+        } else if (lives) {
+          el.setAttribute('fill', mine ? GOLD : COOL);
+          el.setAttribute('stroke', mine ? GOLD : COOL);
+          el.setAttribute('opacity', '0.95');
+        } else {
+          el.setAttribute('fill', 'none');
+          el.setAttribute('stroke', mine ? GOLD : WARM);
+          el.setAttribute('opacity', mine ? '0.95' : '0.16');
+        }
+      }
+    }
+    function gread(s) {
+      var t = scene.layer('sc-gread-t');
+      if (!t) return;
+      txt(t, s || DASH);
+      at(t, GR.x0, GR.y0 + GR.rows * GR.pitch + 14, 'start');
+      op(t, s ? 0.95 : 0);
+    }
+    function fact(i, s) {
+      var t = scene.layer('sc-f' + i + '-t');
+      txt(t, s || '');
+      op(t, s ? 0.95 : 0);
+    }
+    function strip(labelText, eqn, rate) {
+      txt(scene.layer('sc-eql-t'), labelText || DASH);
+      txt(scene.layer('sc-eqn-t'), eqn || DASH);
+      txt(scene.layer('sc-rate-t'), rate || DASH);
+      txt(scene.layer('sc-rlab-t'), rate ? 'COUNT THE HALF-LIVES, THEN HALVE' : '');
+    }
+    function verdict(v, why) {
+      var a = scene.layer('sc-verdict-t'), b = scene.layer('sc-why-t'), c = scene.layer('sc-why2-t');
+      var w = wrap2(why || '');
+      txt(a, v || DASH); op(a, v ? 0.95 : 0);
+      txt(b, w[0] || DASH); op(b, w[0] ? 0.9 : 0);
+      txt(c, w[1] || DASH); op(c, w[1] ? 0.9 : 0);
+    }
+    function card(it) {
+      txt(scene.layer('sc-cnuc-t'), it ? it.nuc : DASH);
+      txt(scene.layer('sc-cname-t'), it ? it.elem : DASH);
+      txt(scene.layer('sc-chl-t'), it ? span(it.thalf, it.unit) : DASH);
+      var nt = scene.layer('sc-note-t');
+      txt(nt, it && it.note ? it.note : DASH);
+      op(nt, it && it.note ? 1 : 0);
+      op(scene.layer('sc-note'), it && it.note ? 1 : 0);
+    }
+    function clearBoard() {
+      drawCurve(0, 2);
+      drawNow(null);
+      drawHalvings(0, 2, false);
+      for (var i = 0; i <= PL.nhl; i++) { var tx = scene.layer('sc-tx' + i + '-t'); if (tx) { txt(tx, DASH); op(tx, 0); } }
+      state.hi = -1;
+      paintSample(null, 1);
+      gread('');
+      for (i = 0; i < FA.n; i++) fact(i, '');
+      strip('', '', '');
+      verdict('', '');
+      card(null);
     }
 
-    go.addEventListener('click', run);
-    back.addEventListener('click', function () {
-      rest();
+    /* One clock for every animation in the model. */
+    function animate(dur, frame, end) {
+      if (state.timer) { clearInterval(state.timer); state.timer = 0; }
+      if (still || dur <= 0) { frame(1); end(); return; }
+      var t0 = Date.now();
+      state.busy = true;
+      state.timer = setInterval(function () {
+        var p = Math.min(1, (Date.now() - t0) / dur);
+        frame(p);
+        if (p >= 1) { clearInterval(state.timer); state.timer = 0; state.busy = false; end(); }
+      }, 40);
+    }
+
+    /* ---- shared pieces of a round ---------------------------------------------------------- */
+    function spanFor(n) { return clamp(Math.ceil(n - 0.001) + 1, 2, PL.nhl); }
+    function parse() {
+      var x = parseFloat((inp.value || '').replace(/[,\s]/g, '').replace(/[^0-9.eE+-]/g, ''));
+      return isFinite(x) ? x : NaN;
+    }
+    function setHint(msg, link) {
+      hint.textContent = msg || '';
+      if (msg && link && state.it.ref) {
+        var a = h('a', 'wg-there', 'Take me there');
+        a.href = '#' + state.it.ref;
+        hint.appendChild(document.createTextNode(' '));
+        hint.appendChild(a);
+      }
+    }
+    function lock(on) {
+      inp.disabled = on;
+      bBet.disabled = on;
+      Array.prototype.forEach.call(choices.querySelectorAll('button'), function (b) { b.disabled = on; });
+    }
+    function showOut(cls, lines) {
+      out.className = 'mverdict ' + cls;
+      out.textContent = '';
+      lines.forEach(function (l) { if (l) out.appendChild(l); });
+    }
+    function scoreLine(n, text) {
+      var p = h('p', 'wg-score');
+      if (n) {
+        var pp = h('span', 'wg-pips big', pips(n));
+        pp.setAttribute('aria-label', n + ' of 3');
+        p.appendChild(pp);
+        p.appendChild(document.createTextNode(' '));
+      }
+      p.appendChild(document.createTextNode(text));
+      return p;
+    }
+    function finish(it, againText) {
+      bAgain.textContent = againText || 'Play this round again';
+      bNext.hidden = state.i >= rounds.length - 1;
+      after.hidden = false;
+      lock(true);
+      scene.svg.setAttribute('aria-label', it.alt || 'The board after the wager.');
+    }
+    function tryWord() {
+      return state.tries === 1 ? 'Called on the first wager.' : 'Called on wager ' + state.tries + '.';
+    }
+    /* The third miss shows the working. */
+    function worked(lines, onGo) {
+      hint.textContent = '';
+      hint.appendChild(h('p', 'wg-wk', 'Here is the working.'));
+      var ol = h('ol', 'wg-wklist');
+      lines.forEach(function (l) { ol.appendChild(h('li', null, l)); });
+      hint.appendChild(ol);
+      hint.appendChild(h('p', 'wg-wk', 'Follow each line yourself before you go on. The next round is yours to call.'));
+      var go = btn('btn make', 'Run the clock on it');
+      go.addEventListener('click', function () { hint.textContent = ''; onGo(); });
+      hint.appendChild(go);
+      lock(true);
+      go.focus();
+    }
+
+    /* ---- round kind: single · bet on ONE nucleus ------------------------------------------- */
+    function setupSingle(it) {
+      ask.textContent = '';
+      row.hidden = true;
+      choices.hidden = false;
+      choices.textContent = '';
+      var bS = btn('btn ghost', 'Still here'), bD = btn('btn ghost', 'Decayed');
+      bS.addEventListener('click', function () { betSingle(it, true); });
+      bD.addEventListener('click', function () { betSingle(it, false); });
+      choices.appendChild(bS);
+      choices.appendChild(bD);
+      state.bets = 0; state.wins = 0;
+      nextSingle(it);
+    }
+    function nextSingle(it) {
+      state.hi = Math.floor(Math.random() * N);
+      state.D = draws();
+      paintSample(state.D, 2);
+      gread(N + ' of ' + N + ' still here');
+      drawCurve(0, 2);
+      drawHalvings(0, 2, false);
+      drawNow(1, 2, 'AFTER ' + span(it.thalf, it.unit), false);
+      ask.textContent = 'Bet ' + (state.bets + 1) + ' of ' + it.bets + '. One nucleus is ringed in gold (row '
+        + (Math.floor(state.hi / GR.cols) + 1) + ', column ' + (state.hi % GR.cols + 1) + '). After '
+        + span(it.thalf, it.unit) + ', one half-life, will it still be here?';
+      lock(false);
+    }
+    function betSingle(it, saysAlive) {
+      if (state.busy) return;
+      lock(true);
+      var D = state.D;
+      animate(1500, function (p) {
+        var n = seg(p, 0, 1);
+        drawCurve(n, 2);
+        paintSample(D, Math.pow(0.5, n));
+        gread(survivors(D, Math.pow(0.5, n)) + ' of ' + N + ' still here');
+      }, function () {
+        var alive = D[state.hi] < 0.5, left = survivors(D, 0.5);
+        state.bets++;
+        if (alive === saysAlive) state.wins++;
+        drawHalvings(1, 2, true);
+        fact(1, 'your nucleus · ' + (alive ? 'still here' : 'decayed'));
+        fact(2, 'the crowd · ' + left + ' of ' + N + ' left, against ' + (N / 2) + ' predicted');
+        fact(3, 'your calls · ' + state.wins + ' right out of ' + state.bets);
+        var line = 'Your nucleus ' + (alive ? 'is still here' : 'decayed') + '. '
+          + (alive === saysAlive ? 'You called it.' : 'You called it wrong.')
+          + ' Calls so far: ' + state.wins + ' right out of ' + state.bets + '.';
+        if (state.bets < it.bets) {
+          showOut('', [scoreLine(0, line + ' Look at the crowd while you are here: ' + left + ' of ' + N + ' left.')]);
+          var nb = btn('btn make', 'Next bet');
+          nb.addEventListener('click', function () {
+            out.textContent = ''; out.className = 'mverdict';
+            fact(1, ''); fact(2, ''); fact(3, '');
+            nextSingle(it);
+            choices.querySelector('button').focus();
+          });
+          out.appendChild(nb);
+          nb.focus();
+          return;
+        }
+        best[it.k] = 3;
+        save('halflife:best', JSON.stringify(best));
+        paintPicks();
+        verdict(it.verdict, it.why);
+        showOut('good', [scoreLine(0, line), h('p', 'wg-teach', it.t)]);
+        finish(it, 'Place three more bets');
+      });
+    }
+
+    /* ---- round kinds: count and mass · bet on the crowd ------------------------------------ */
+    function sample(r) {
+      if (!r.random || !r.pool || !r.pool.length) return r;
+      var p = state.pool[r.k];
+      if (p === undefined) p = Math.floor(Math.random() * r.pool.length);
+      state.pool[r.k] = p;
+      var it = {}, k, o = r.pool[p % r.pool.length];
+      for (k in r) it[k] = r[k];
+      for (k in o) it[k] = o[k];
+      return it;
+    }
+    function setupCrowd(it) {
+      var n = it.elapsed / it.thalf, sp = spanFor(n), mass = it.kind === 'mass';
+      row.hidden = false;
+      choices.hidden = true;
+      unit.textContent = mass ? (it.munit || 'g') + ' left' : 'of ' + N + ' still here';
+      ask.textContent = mass
+        ? 'You start with ' + amount(it.mass0) + ' ' + it.munit + ' of ' + it.elem.toLowerCase() + ', half-life '
+          + span(it.thalf, it.unit) + '. How many ' + (it.munit === 'g' ? 'grams' : it.munit)
+          + ' are left after ' + span(it.elapsed, it.unit) + '?'
+        : N + ' nuclei of ' + it.elem.toLowerCase() + ', half-life ' + span(it.thalf, it.unit)
+          + '. How many will still be here after ' + span(it.elapsed, it.unit) + '?';
+      state.D = null;
+      paintSample(draws(), 2);
+      gread(N + ' of ' + N + ' still here');
+      fact(0, 'start · ' + (mass ? amount(it.mass0) + ' ' + it.munit : N + ' nuclei')
+        + ' · half-life ' + span(it.thalf, it.unit));
+      drawAxis(it.thalf, sp);
+      drawNow(n, sp, 'AFTER ' + span(it.elapsed, it.unit), false);
+      lock(false);
+    }
+    function betCrowd(it) {
+      var mass = it.kind === 'mass', w = parse();
+      var n = it.elapsed / it.thalf, frac = Math.pow(0.5, n), sp = spanFor(n);
+      var whole0 = mass ? +it.mass0 : N, P = whole0 * frac;
+      if (isNaN(w) || w < 0 || (!mass && (w > N || Math.abs(w - Math.round(w)) > 1e-9))) {
+        setHint(mass ? 'Type a mass as a number, in ' + it.munit + '.'
+          : 'Type a whole number of nuclei, from 0 to ' + N + '.');
+        return;
+      }
+      if (w > whole0 * 1.0001) { setHint('A sample cannot end with more than it started with. Decay only removes.'); return; }
+      state.tries++;
+      var called = mass ? near(w, P, 0.02) : Math.abs(w - P) <= Math.max(1, 0.1 * P);
+      var D = draws();
+      lock(true);
+      setHint('');
+      [1, 2, 3].forEach(function (i) { fact(i, ''); });
+      drawHalvings(0, sp, false);
+
+      if (called) {
+        animate(3000, function (p) {
+          var u = n * seg(p, 0, 1);
+          drawCurve(u, sp);
+          paintSample(D, Math.pow(0.5, u));
+          gread(survivors(D, Math.pow(0.5, u)) + ' of ' + N + ' still here');
+        }, function () {
+          var S = survivors(D, frac), EP = N * frac, k = win(it.k);
+          drawHalvings(Math.min(PL.nhl, Math.floor(n + 0.001)), sp, true);
+          drawNow(n, sp, 'AFTER ' + span(it.elapsed, it.unit), true);
+          fact(1, 'n = ' + span(it.elapsed, it.unit) + ' ÷ ' + span(it.thalf, it.unit) + ' = ' + nWord(n));
+          fact(2, 'fraction left = ' + fractionWord(n) + ' = ' + frac.toPrecision(3));
+          fact(3, 'the sample · ' + S + ' of ' + N + ' left, against ' + (+EP.toFixed(1)) + ' predicted');
+          strip('COUNT, THEN HALVE',
+            (mass ? amount(it.mass0) + ' ' + it.munit : String(N)) + ' × ' + fractionWord(n) + ' = '
+            + (mass ? amount(P) + ' ' + it.munit : String(+P.toFixed(1))),
+            '(1/2)' + superN(n) + ' = ' + fractionWord(n));
+          verdict(it.verdict, it.why);
+          var miss = Math.abs(S - EP);
+          var chance = miss < 0.5
+            ? 'This time the sample of ' + N + ' landed exactly on the arithmetic. Run it again and it probably will not.'
+            : 'The sample of ' + N + ' came out at ' + S + ', ' + (+miss.toFixed(1)) + ' away from the arithmetic\'s '
+              + (+EP.toFixed(1)) + '. That gap is chance, not a mistake in your sums: run it again and it lands somewhere else.';
+          showOut('good', [scoreLine(k, tryWord() + ' ' + chance), h('p', 'wg-teach', it.t)]);
+          if (it.random) state.pool[it.k] = (state.pool[it.k] || 0) + 1;
+          finish(it, it.random ? 'Give me another' : 'Play this round again');
+        });
+        return;
+      }
+
+      /* A wrong wager: the first half-life only, then a hint. */
+      var one = Math.min(1, n);
+      animate(1500, function (p) {
+        var u = one * seg(p, 0, 1);
+        drawCurve(u, sp);
+        paintSample(D, Math.pow(0.5, u));
+        gread(survivors(D, Math.pow(0.5, u)) + ' of ' + N + ' still here');
+      }, function () {
+        var S1 = survivors(D, Math.pow(0.5, one));
+        if (n > 1.001) drawHalvings(1, sp, false);
+        var msg, seen = n > 1.001
+          ? 'The board has run the first half-life only: ' + S1 + ' of ' + N + ' are left, about half. '
+          : '';
+        if (state.tries >= 3) {
+          var lines = ['Count the half-lives: ' + span(it.elapsed, it.unit) + ' ÷ ' + span(it.thalf, it.unit) + ' = ' + nWord(n) + '.'];
+          var chain = [], v = whole0, i;
+          for (i = 0; i <= Math.round(n); i++) { chain.push(mass ? amount(v) : String(+v.toFixed(1))); v /= 2; }
+          lines.push('Halve once for each: ' + chain.join(' → ') + (mass ? ' ' + it.munit : '') + '.');
+          lines.push('So the fraction left is ' + fractionWord(n) + ', and the wager to place is '
+            + (mass ? amount(P) + ' ' + it.munit : String(+P.toFixed(1)) + ' nuclei') + '.');
+          showOut('bad', [scoreLine(0, seen)]);
+          worked(lines, function () {
+            inp.value = mass ? amount(P) : String(Math.round(P));
+            betCrowd(it);
+          });
+          return;
+        }
+        if (w === 0 || w < P * 0.2) {
+          msg = 'Halving never reaches zero, and it shrinks more slowly than you think. Each half-life takes half of what is LEFT, not half of what you started with.';
+        } else if (n > 1.5 && near(w, whole0 / n, 0.06)) {
+          msg = 'That looks like the starting amount divided by the number of half-lives. Halving that many times is a different move from dividing by that number.';
+        } else if (near(w, whole0 - P, 0.04)) {
+          msg = 'That is about how much will have DECAYED. The wager is on what is still here.';
+        } else if (n > 1.5 && near(w, whole0 / 2, 0.06)) {
+          msg = 'That is what ONE half-life leaves. How many half-lives fit into ' + span(it.elapsed, it.unit) + '?';
+        } else if (state.tries === 1) {
+          msg = 'Count first: how many half-lives fit into ' + span(it.elapsed, it.unit) + '? Then halve the starting amount that many times.';
+        } else {
+          msg = 'Two steps, in order. Divide the elapsed time by the half-life to get n. Then halve the starting amount once for each half-life, writing every step down.';
+        }
+        showOut('bad', [scoreLine(0, seen + 'Carry on from there in your head, then wager again.')]);
+        setHint(msg, state.tries >= 2);
+        lock(false);
+        inp.focus();
+        inp.select();
+      });
+    }
+
+    /* ---- round kind: age · run the arithmetic backwards ------------------------------------ */
+    function setupAge(it) {
+      row.hidden = false;
+      choices.hidden = true;
+      unit.textContent = it.unit + ' old';
+      ask.textContent = 'This is the bone today: ' + it.left + ' of every ' + N + ' carbon-14 nuclei it started with are left. '
+        + 'The half-life is ' + span(it.thalf, it.unit) + '. How old is the bone?';
+      var D = draws(), sorted = D.slice().sort(function (a, b) { return a - b; });
+      paintSample(D, (sorted[it.left - 1] + sorted[it.left]) / 2);
+      gread(it.left + ' of ' + N + ' still here · the bone today');
+      fact(0, 'the bone · ' + it.left + ' of ' + N + ' left · half-life ' + span(it.thalf, it.unit));
+      drawAxis(it.thalf, 5);
+      lock(false);
+    }
+    function betAge(it) {
+      var w = parse(), want = it.thalf * Math.log(N / it.left) / Math.LN2;
+      if (isNaN(w) || w <= 0) { setHint('Type an age as a number of ' + it.unit + '.'); return; }
+      if (w > it.thalf * PL.nhl) {
+        setHint('The board\'s time axis ends at ' + span(it.thalf * PL.nhl, it.unit) + ', and by then almost nothing is left. This bone still has a good share of its carbon-14.');
+        return;
+      }
+      state.tries++;
+      var n = w / it.thalf, sp = clamp(Math.ceil(n - 0.001) + 1, 5, PL.nhl), frac = Math.pow(0.5, n);
+      var called = near(w, want, 0.02), D = draws();
+      lock(true);
+      setHint('');
+      [1, 2, 3].forEach(function (i) { fact(i, ''); });
+      drawHalvings(0, sp, false);
+      drawAxis(it.thalf, sp);
+      animate(3000, function (p) {
+        var u = n * seg(p, 0, 1);
+        drawCurve(u, sp);
+        paintSample(D, Math.pow(0.5, u));
+        gread(survivors(D, Math.pow(0.5, u)) + ' of ' + N + ' still here · a fresh sample');
+      }, function () {
+        var S = survivors(D, frac);
+        drawNow(n, sp, 'AFTER ' + span(w, it.unit), called);
+        fact(3, 'a fresh sample, run for your age · ' + S + ' left; the bone has ' + it.left);
+        var seen = 'The board ran a fresh sample for ' + span(w, it.unit) + ' and ' + S + ' of ' + N + ' were left. The bone has ' + it.left + '. ';
+        if (called) {
+          var k = win(it.k), nh = Math.round(want / it.thalf);
+          drawHalvings(nh, sp, true);
+          fact(1, 'fraction left = ' + it.left + ' ÷ ' + N + ' = ' + fractionWord(nh));
+          fact(2, fractionWord(nh) + ' is ' + nWord(nh));
+          strip('READ THE FRACTION, THEN COUNT BACK',
+            nh + ' × ' + span(it.thalf, it.unit) + ' = ' + span(want, it.unit),
+            '(1/2)' + superN(nh) + ' = ' + fractionWord(nh));
+          verdict(it.verdict, it.why);
+          showOut('good', [scoreLine(k, tryWord() + ' ' + seen + 'A sample this small rarely lands on it exactly; the difference is chance.'),
+            h('p', 'wg-teach', it.t)]);
+          finish(it);
+          return;
+        }
+        if (state.tries >= 3) {
+          var nh2 = Math.round(want / it.thalf), chain = [], v = N, i;
+          for (i = 0; i <= nh2; i++) { chain.push(String(v)); v /= 2; }
+          showOut('bad', [scoreLine(0, seen)]);
+          worked(['Read the fraction: ' + it.left + ' of ' + N + ' is ' + fractionWord(nh2) + '.',
+            'Count the halvings that leave it: ' + chain.join(' → ') + ', which is ' + nWord(nh2) + '.',
+            'Turn half-lives into time: ' + nh2 + ' × ' + span(it.thalf, it.unit) + ' = ' + span(want, it.unit) + '.'],
+            function () { inp.value = timeNum(want); betAge(it); });
+          return;
+        }
+        var msg;
+        if (near(w, it.thalf, 0.03)) {
+          msg = 'One half-life leaves half: ' + (N / 2) + ' of ' + N + '. The bone is down to ' + it.left + ', so more time than that has gone by.';
+        } else if (near(w, it.thalf * N / it.left, 0.03)) {
+          msg = 'A quarter left does not mean four half-lives. Start from the whole and halve until you reach the bone\'s fraction, counting as you go.';
+        } else if (w < it.thalf) {
+          msg = 'That is less than one half-life, and after less than one half-life MORE than half would still be here. The bone has less than half.';
+        } else if (state.tries === 1) {
+          msg = 'Run the arithmetic backwards. What fraction is ' + it.left + ' of ' + N + '? How many halvings leave that fraction? Then turn half-lives into ' + it.unit + '.';
+        } else {
+          msg = 'Halve ' + N + ' step by step until you land on the bone\'s count, and count the steps. Each step is one half-life of ' + span(it.thalf, it.unit) + '.';
+        }
+        showOut('bad', [scoreLine(0, seen + (S > it.left ? 'Your sample has too many left: the bone is older than that.' : 'Your sample has too few left: the bone is younger than that.'))]);
+        setHint(msg, state.tries >= 2);
+        lock(false);
+        inp.focus();
+        inp.select();
+      });
+    }
+
+    /* ---- round kind: crowd · which size of sample keeps time best -------------------------- */
+    function setupSizes(it) {
+      row.hidden = true;
+      choices.hidden = false;
+      choices.textContent = '';
+      ask.textContent = 'Three samples of ' + it.elem.toLowerCase() + ', each left for one half-life, run ' + it.trials
+        + ' times over. Which one lands closest to exactly half, run after run?';
+      it.sizes.forEach(function (s) {
+        var b = btn('btn ghost', s.toLocaleString('en-US') + ' nuclei');
+        b.addEventListener('click', function () { betSizes(it, s); });
+        choices.appendChild(b);
+      });
+      var nb = btn('btn ghost', 'No difference: chance is chance');
+      nb.addEventListener('click', function () { betSizes(it, 0); });
+      choices.appendChild(nb);
+      paintSample(draws(), 2);
+      gread(N + ' of ' + N + ' still here');
+      fact(0, 'start · three samples · half-life ' + span(it.thalf, it.unit));
+      drawAxis(it.thalf, 2);
+      drawNow(1, 2, 'AFTER ' + span(it.thalf, it.unit), false);
+      lock(false);
+    }
+    function betSizes(it, pick) {
+      if (state.busy) return;
+      state.tries++;
+      lock(true);
+      setHint('');
+      var rows = it.sizes.map(function (s) {
+        var sum = 0, first = 0, i, c;
+        for (i = 0; i < it.trials; i++) { c = binomHalf(s); if (i === 0) first = c; sum += Math.abs(c - s / 2) / s; }
+        return { s: s, first: first, miss: 100 * sum / it.trials };
+      });
+      var D = draws();
+      animate(1800, function (p) {
+        var u = seg(p, 0, 1);
+        drawCurve(u, 2);
+        paintSample(D, Math.pow(0.5, u));
+        gread(survivors(D, Math.pow(0.5, u)) + ' of ' + N + ' still here');
+      }, function () {
+        drawHalvings(1, 2, true);
+        var bestRow = rows.slice().sort(function (a, b) { return a.miss - b.miss; })[0];
+        var biggest = Math.max.apply(null, it.sizes);
+        table.textContent = '';
+        var tb = h('table', 'mtable');
+        var cap = h('caption', null, 'One half-life, ' + it.trials + ' runs of each sample');
+        tb.appendChild(cap);
+        var hr = h('tr');
+        ['Sample', 'Half would be', 'First run left', 'Typical miss'].forEach(function (c) {
+          var th = h('th', null, c); th.scope = 'col'; hr.appendChild(th);
+        });
+        tb.appendChild(hr);
+        rows.forEach(function (r) {
+          var tr = h('tr');
+          [r.s.toLocaleString('en-US') + ' nuclei', (r.s / 2).toLocaleString('en-US'),
+            r.first.toLocaleString('en-US'), r.miss.toFixed(1) + '% of the sample'].forEach(function (c) { tr.appendChild(h('td', null, c)); });
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        table.hidden = false;
+        fact(1, 'smallest sample · typical miss ' + rows[0].miss.toFixed(1) + '%');
+        fact(2, 'largest sample · typical miss ' + rows[rows.length - 1].miss.toFixed(1) + '%');
+        if (pick === biggest && bestRow.s === biggest) {
+          var k = win(it.k);
+          verdict(it.verdict, it.why);
+          showOut('good', [scoreLine(k, tryWord() + ' Read down the last column: the bigger the crowd, the smaller its typical miss.'),
+            h('p', 'wg-teach', it.t)]);
+          finish(it, 'Run the three samples again');
+          return;
+        }
+        var msg = pick === 0
+          ? 'Chance is chance for each nucleus, yes. But read the last column of the table: do the three samples miss by the same share?'
+          : 'Read the last column of the table. Which sample\'s typical miss is the smallest share of itself?';
+        showOut('bad', [scoreLine(0, 'The table has the evidence. Fresh runs will come out a little differently, so read the pattern, not one number.')]);
+        setHint(msg, state.tries >= 2);
+        lock(false);
+      });
+    }
+
+    /* ---- loading a round ------------------------------------------------------------------- */
+    function loadRound(i) {
+      if (state.timer) { clearInterval(state.timer); state.timer = 0; }
+      state.busy = false;
+      state.i = i;
+      state.it = sample(rounds[i]);
+      state.tries = 0;
+      var it = state.it;
+      clearBoard();
+      card(it);
+      brief.textContent = it.brief || '';
+      inp.value = '';
+      setHint('');
+      table.hidden = true;
+      table.textContent = '';
       out.className = 'mverdict';
-      out.textContent = 'Board cleared.';
+      out.textContent = '';
+      after.hidden = true;
+      scene.svg.setAttribute('aria-label', root.dataset.restalt || 'The board, waiting for a wager.');
+      if (it.kind === 'single') setupSingle(it);
+      else if (it.kind === 'age') setupAge(it);
+      else if (it.kind === 'sizes') setupSizes(it);
+      else setupCrowd(it);
+      paintPicks();
+    }
+    function bet() {
+      if (state.busy) return;
+      var it = state.it;
+      if (it.kind === 'age') betAge(it);
+      else if (it.kind === 'count' || it.kind === 'mass') betCrowd(it);
+    }
+    bBet.addEventListener('click', bet);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); bet(); } });
+    bAgain.addEventListener('click', function () { loadRound(state.i); });
+    bNext.addEventListener('click', function () {
+      if (state.i < rounds.length - 1) { loadRound(state.i + 1); picks.children[state.i].focus(); }
     });
 
-    cnt.textContent = 'Tried 0 of ' + cases.length;
-    rest();
+    loadRound(0);
   });
 })();
 
